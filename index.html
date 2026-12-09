@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고려 역사 복원대</title>
+<meta name="claude:search" content="초등 5학년 사회 고려 단원 복습용 웹 게임. 청자 요정과 다람쥐 탐험가와 함께 고려 지도의 다섯 장소를 돌며 단원평가 문제를 풀어 지워진 역사 조각을 되찾고, 마지막에 까먹깨비와 O/X 보스전을 벌인다. 그림판 낙서풍 캐릭터와 한지·비색 색감의 퀴즈 어드벤처이며 인증서와 오답 노트를 보여 준다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* VOICE: 초등 5학년 복습 게임, 그림판 낙서풍의 명랑한 모험
+   IDEA: 까먹깨비가 지운 고려 두루마리 지도를 다시 칠해 가는 탐험 일지
+   PICTURE: 청자 요정 비색이·다람쥐 토리·까먹깨비가 등장하는 낙서풍 장면
+   COLOUR and TYPE: 한지 크림, 비색 청록, 주홍 포인트 / Jua + Gowun Dodum
+   LAYOUT: 1280×720 무대를 화면 크기에 맞춰 확대·축소 */
+:root{color-scheme:light;--ink:#2E2A24;--paper:#F7EEDB;--cel:#8EC3AC;--celD:#4F8F78;--red:#D9533B;--sun:#FFD45C;--sky:#CFE8EE}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#E9D9B6;overflow:hidden;font-family:"Gowun Dodum",sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
+
+<style>
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:var(--paper);border-radius:18px;box-shadow:0 10px 40px rgba(60,40,10,.25)}
+.scr{position:absolute;inset:0;display:none}.scr.on{display:block}
+.bg{position:absolute;inset:0}.bg svg{width:100%;height:100%;display:block}
+.btn{font-family:Jua,sans-serif;font-size:30px;padding:12px 34px;border:5px solid var(--ink);border-radius:18px;background:var(--sun);box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.btn.w{background:#fff}.btn.g{background:var(--cel)}.btn.r{background:#F3A08F}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:0 6px 0 var(--ink)}
+.sm{font-size:22px;padding:8px 20px;border-width:4px;box-shadow:0 4px 0 var(--ink)}
+.chip{font-family:Jua,sans-serif;display:inline-block;background:#fff;border:4px solid var(--ink);border-radius:14px;padding:4px 16px;font-size:22px}
+.topbtn{position:absolute;top:18px;z-index:5}
+[hidden]{display:none!important}
+</style>
+<div id="stage">
+
+<!-- 타이틀 -->
+<style>
+#title h1{position:absolute;left:0;right:0;top:92px;margin:0;text-align:center;font:72px/1.05 Jua,sans-serif;color:var(--ink);text-shadow:4px 4px 0 #fff}
+#title h1 b{color:var(--celD);font-weight:400}
+#title .sub{position:absolute;left:50%;top:40px;transform:translateX(-50%);font:22px Jua,sans-serif;background:#fff;border:4px solid var(--ink);border-radius:30px;padding:4px 22px;white-space:nowrap}
+#title .rib{position:absolute;left:50%;top:186px;transform:translateX(-50%) rotate(-2deg);background:var(--red);color:#fff;font:30px Jua,sans-serif;padding:8px 34px;border:5px solid var(--ink);border-radius:10px;white-space:nowrap}
+#title .cast{position:absolute;left:0;right:0;top:250px;height:300px;display:flex;justify-content:center;align-items:flex-end;gap:30px}
+#title .cast div{width:220px;height:280px;animation:bob 2.4s ease-in-out infinite}
+#title .cast div:nth-child(2){animation-delay:.4s}#title .cast div:nth-child(3){animation-delay:.8s;width:250px}
+#title .row{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;gap:22px}
+#title .reset{position:absolute;right:20px;bottom:14px;font:16px "Gowun Dodum";background:none;border:0;text-decoration:underline;cursor:pointer;opacity:.6}
+@keyframes bob{50%{transform:translateY(-10px)}}
+</style>
+<section class="scr on" id="title">
+  <div class="bg" id="titleBg"></div>
+  <div class="sub">사회 5-2 · 1단원 (3) 고려 사회와 사람들의 생활 모습</div>
+  <h1><b>비색이</b>와 고려 역사 복원대</h1>
+  <div class="rib">까먹깨비가 지운 고려의 역사를 되찾아라!</div>
+  <div class="cast"><div id="tC1"></div><div id="tC2"></div><div id="tC3"></div></div>
+  <div class="row" id="titleBtns"></div>
+  <button class="reset" id="resetBtn">기록 지우기</button>
+  <button class="btn w sm" id="snd" style="position:absolute;left:20px;bottom:14px;font-size:18px;padding:4px 12px">소리 켜짐</button>
+</section>
+
+<!-- 대화 -->
+<style>
+#talk .cast{position:absolute;left:0;right:0;top:120px;height:380px;display:flex;justify-content:center;align-items:flex-end;gap:40px}
+#talk .cast>div{width:240px;height:320px;transition:transform .2s,opacity .2s,filter .2s;opacity:.55;filter:saturate(.6)}
+#talk .cast>div.on{opacity:1;filter:none;transform:scale(1.08) translateY(-8px)}
+#talk .cast>div.k{width:320px;height:360px}
+.dlg{position:absolute;left:170px;right:40px;bottom:28px;min-height:150px;background:#FFFBF2;border:5px solid var(--ink);border-radius:22px;padding:34px 40px 26px;font-size:30px;line-height:1.45;cursor:pointer;box-shadow:0 6px 0 var(--ink)}
+.dlg .tag{position:absolute;top:-24px;left:26px;background:var(--celD);color:#fff;font:24px Jua,sans-serif;padding:3px 18px;border:4px solid var(--ink);border-radius:12px}
+.dlg .tag.k{background:#6F6A86}.dlg .tag.t{background:#B8763C}
+.dlg .more{position:absolute;right:20px;bottom:10px;font-size:16px;opacity:.6;animation:bob 1s infinite}
+.por{position:absolute;left:24px;bottom:30px;width:150px;height:180px;pointer-events:none}
+#skip{right:22px}
+</style>
+<section class="scr" id="talk">
+  <div class="bg" id="talkBg"></div>
+  <button class="btn w sm topbtn" id="skip">건너뛰기 ▶▶</button>
+  <div class="cast" id="talkCast"></div>
+  <div class="por" id="talkPor"></div>
+  <div class="dlg" id="dlg"><span class="tag" id="dlgTag"></span><span id="dlgTxt"></span><span class="more">눌러서 계속 ▼</span></div>
+</section>
+
+<!-- 지도 -->
+<style>
+#map .head{position:absolute;left:24px;top:20px;background:#FFFBF2;border:5px solid var(--ink);border-radius:20px;padding:10px 24px;box-shadow:0 5px 0 var(--ink)}
+#map .head h2{margin:0;font:34px/1.1 Jua,sans-serif}
+#map .head p{margin:4px 0 0;font-size:18px}
+#map .prog{position:absolute;right:24px;top:20px;width:330px;background:#FFFBF2;border:5px solid var(--ink);border-radius:20px;padding:12px 20px;box-shadow:0 5px 0 var(--ink);font:22px Jua,sans-serif}
+#map .bar{height:22px;border:4px solid var(--ink);border-radius:12px;background:#eee;margin-top:6px;overflow:hidden}
+#map .bar i{display:block;height:100%;background:var(--cel);transition:width .6s}
+.node{position:absolute;transform:translate(-50%,-50%);width:150px;text-align:center;cursor:pointer;background:none;border:0;padding:0}
+.node .ic{width:116px;height:116px;margin:0 auto;border:5px solid var(--ink);border-radius:50%;background:#fff;box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;transition:transform .15s}
+.node:hover .ic{transform:scale(1.06)}
+.node .ic svg{width:84px;height:84px}
+.node .nm{display:inline-block;margin-top:8px;font:22px Jua,sans-serif;background:#FFFBF2;border:4px solid var(--ink);border-radius:12px;padding:1px 12px;white-space:nowrap}
+.node .st{font-size:22px;color:#E8A317;letter-spacing:2px;text-shadow:0 0 3px #fff,0 0 3px #fff;height:26px}
+.node.lock{cursor:default}.node.lock .ic{background:#cfc8b8;filter:grayscale(1)}.node.lock .nm{opacity:.7}
+.node.next .ic{animation:pulse 1.2s ease-in-out infinite}
+.node.done .ic{background:#E7F4EC}
+.node.boss .ic{width:136px;height:136px;background:#5C5874}
+@keyframes pulse{50%{transform:scale(1.1);box-shadow:0 6px 0 var(--ink),0 0 0 12px rgba(255,212,92,.6)}}
+#map .hint{position:absolute;left:20px;bottom:10px;width:170px;height:210px}
+#map .bub{position:absolute;left:180px;bottom:120px;max-width:300px;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:12px 16px;font-size:20px;line-height:1.35}
+#map .bub::before{content:"";position:absolute;left:-18px;bottom:22px;border:10px solid transparent;border-right:14px solid var(--ink)}
+#map .tools{position:absolute;right:24px;bottom:22px;display:flex;gap:12px}
+</style>
+<section class="scr" id="map">
+  <div class="bg" id="mapBg"></div>
+  <div class="head"><h2>고려 두루마리 지도</h2><p>순서대로 탐험하며 역사 조각을 모아요</p></div>
+  <div class="prog">되찾은 역사 조각 <span id="pieceN">0</span> / 20<div class="bar"><i id="pieceBar" style="width:0"></i></div></div>
+  <div id="nodes"></div>
+  <div class="hint" id="mapTori"></div>
+  <div class="bub" id="mapBub"></div>
+  <div class="tools"><button class="btn w sm" id="toTitle">처음 화면</button><button class="btn sm" id="toCert" hidden>인증서 보기</button></div>
+</section>
+
+<!-- 문제 -->
+<style>
+#quiz .top{position:absolute;left:24px;right:24px;top:16px;height:56px;display:flex;align-items:center;gap:14px}
+#quiz .top .t{font:28px Jua,sans-serif;background:#FFFBF2;border:4px solid var(--ink);border-radius:14px;padding:3px 16px}
+#quiz .dots{display:flex;gap:8px;margin-left:auto;margin-right:12px}
+#quiz .dots i{width:26px;height:26px;border:4px solid var(--ink);border-radius:50%;background:#fff}
+#quiz .dots i.ok{background:var(--cel)}#quiz .dots i.no{background:#F3A08F}#quiz .dots i.cur{background:var(--sun);transform:scale(1.2)}
+.card{position:absolute;left:44px;right:44px;top:86px;bottom:22px;background:#FFFBF2;border:5px solid var(--ink);border-radius:26px;padding:26px 40px 24px;box-shadow:0 7px 0 var(--ink);display:flex;flex-direction:column}
+.qh{display:flex;gap:16px;align-items:flex-start}
+.qn{flex:none;font:26px Jua,sans-serif;background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:14px;padding:2px 14px;margin-top:2px}
+.qt{font-size:29px;line-height:1.4;font-weight:700}
+.box{margin:16px 0 0 4px;border:4px dashed var(--celD);border-radius:16px;padding:12px 22px;background:#F0F8F3;font-size:24px;line-height:1.5;white-space:pre-line;position:relative}
+.box b{position:absolute;top:-17px;left:18px;background:#F0F8F3;font:20px Jua,sans-serif;padding:0 10px;color:var(--celD)}
+.ans{flex:1;margin-top:16px;display:flex;flex-direction:column;gap:9px;justify-content:center}
+.ans.grid{display:grid;grid-template-columns:repeat(3,1fr);align-content:center;gap:14px}
+.op{display:flex;align-items:center;gap:14px;text-align:left;font-size:25px;line-height:1.3;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:8px 18px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:background .12s}
+.op .m{flex:none;font:26px Jua,sans-serif;width:40px;height:40px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--paper)}
+.op.sel{background:#FFF0B8}.op.sel .m{background:var(--sun)}
+.op.right{background:#CFEBDD}.op.wrong{background:#F8C9BE}
+.oxrow{display:flex;align-items:center;gap:18px;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:12px 18px;font-size:25px;line-height:1.35}
+.oxrow span{flex:1}
+.oxb{flex:none;width:76px;height:64px;font:38px Jua,sans-serif;border:4px solid var(--ink);border-radius:14px;background:var(--paper);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.oxb.sel{background:var(--sun)}.oxb.right{background:#CFEBDD}.oxb.wrong{background:#F8C9BE}
+.sent{font-size:28px;line-height:2.1;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:14px 24px;white-space:pre-line}
+.slot{display:inline-block;min-width:150px;text-align:center;border-bottom:5px solid var(--ink);margin:0 6px;padding:0 10px;font:28px Jua,sans-serif;color:var(--celD);cursor:pointer;line-height:1.35;background:#FFF7DA;border-radius:8px 8px 0 0}
+.slot.empty{color:#b9ab8e}.slot.focus{background:#FFE48A}
+.bank{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:16px}
+.bank button{font:26px Jua,sans-serif;background:#fff;border:4px solid var(--ink);border-radius:14px;padding:6px 20px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.bank button.used{opacity:.35}
+.foot{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:12px}
+.foot .tip{margin-right:auto;font-size:19px;opacity:.75}
+</style>
+<section class="scr" id="quiz">
+  <div class="bg" id="quizBg"></div>
+  <div class="top"><span class="t" id="qStage"></span><span class="chip" id="qRound" hidden>다시 도전</span><div class="dots" id="qDots"></div><button class="btn w sm" id="qHome">지도</button></div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- 정답 확인 패널 -->
+<style>
+#fb{position:absolute;inset:0;background:rgba(46,42,36,.5);display:none;z-index:20}
+#fb.on{display:block}
+#fb .pn{position:absolute;left:90px;right:90px;bottom:40px;min-height:300px;background:#FFFBF2;border:6px solid var(--ink);border-radius:28px;padding:30px 40px 28px 270px;box-shadow:0 8px 0 var(--ink);animation:up .25s ease-out}
+#fb .ch{position:absolute;left:24px;bottom:20px;width:230px;height:290px}
+#fb h3{margin:0;font:48px/1.1 Jua,sans-serif}
+#fb h3.ok{color:var(--celD)}#fb h3.no{color:var(--red)}
+#fb .an{margin-top:10px;font:26px Jua,sans-serif;background:#F0F8F3;border:4px solid var(--celD);border-radius:14px;padding:6px 16px;display:inline-block}
+#fb p{font-size:24px;line-height:1.5;margin:14px 0 0}
+#fb .rt{font-size:19px;color:var(--red);margin-top:8px}
+#fb .btn{position:absolute;right:28px;bottom:24px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+</style>
+<div id="fb"><div class="pn"><div class="ch" id="fbCh"></div><h3 id="fbH"></h3><div class="an" id="fbAn"></div><p id="fbE"></p><div class="rt" id="fbR"></div><button class="btn" id="fbNext">다음 ▶</button></div></div>
+
+<!-- 스테이지 클리어 -->
+<style>
+#clear{position:absolute;inset:0;background:rgba(46,42,36,.55);display:none;z-index:25}
+#clear.on{display:block}
+#clear .pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:720px;background:#FFFBF2;border:6px solid var(--ink);border-radius:30px;padding:34px 40px;text-align:center;box-shadow:0 8px 0 var(--ink);animation:up .3s ease-out}
+#clear h3{margin:0;font:50px Jua,sans-serif;color:var(--celD)}
+#clear .stars{font-size:76px;color:#E8A317;letter-spacing:10px;line-height:1.1;margin:8px 0}
+#clear .stars i{font-style:normal;color:#D8CDB4}
+#clear .badge{display:inline-flex;align-items:center;gap:16px;background:#F0F8F3;border:4px solid var(--celD);border-radius:18px;padding:10px 24px;font:28px Jua,sans-serif}
+#clear .badge svg{width:70px;height:70px}
+#clear p{font-size:24px;margin:16px 0 22px}
+</style>
+<div id="clear"><div class="pn"><h3 id="clH"></h3><div class="stars" id="clS"></div><div class="badge" id="clB"></div><p id="clP"></p><button class="btn" id="clBtn">지도로 돌아가기</button></div></div>
+
+<!-- 보스전 -->
+<style>
+#boss .bossC{position:absolute;right:40px;top:90px;width:380px;height:430px;transition:transform .1s}
+#boss .bossC.hit{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-18px) rotate(-4deg)}40%{transform:translateX(16px) rotate(3deg)}60%{transform:translateX(-10px)}80%{transform:translateX(6px)}}
+#boss .hp{position:absolute;right:40px;top:30px;width:400px;font:24px Jua,sans-serif;color:#fff;text-shadow:2px 2px 0 var(--ink)}
+#boss .hp .bar{height:30px;border:5px solid var(--ink);border-radius:14px;background:#3B3850;overflow:hidden;margin-top:4px}
+#boss .hp .bar i{display:block;height:100%;background:linear-gradient(#F07A6A,#D9533B);transition:width .4s}
+#boss .hearts{position:absolute;left:36px;top:30px;font-size:46px;letter-spacing:6px;color:#F06A6A;text-shadow:3px 3px 0 var(--ink)}
+#boss .hearts i{font-style:normal;color:#5c5874}
+#boss .qc{position:absolute;left:40px;top:120px;width:770px;min-height:250px;background:#FFFBF2;border:6px solid var(--ink);border-radius:26px;padding:30px 36px;box-shadow:0 7px 0 var(--ink)}
+#boss .qc .lb{font:24px Jua,sans-serif;color:#6F6A86}
+#boss .qc .tx{font-size:36px;line-height:1.4;font-weight:700;margin-top:10px}
+#boss .tm{height:16px;border:4px solid var(--ink);border-radius:10px;background:#fff;margin-top:20px;overflow:hidden}
+#boss .tm i{display:block;height:100%;background:var(--sun)}
+#boss .oxs{position:absolute;left:40px;top:420px;width:770px;display:flex;gap:30px}
+#boss .oxs button{flex:1;height:150px;font:100px/1 Jua,sans-serif;border:6px solid var(--ink);border-radius:26px;cursor:pointer;box-shadow:0 8px 0 var(--ink)}
+#boss .oxs .o{background:#BFE3F2}#boss .oxs .x{background:#F8C9BE}
+#boss .oxs button:active{transform:translateY(5px);box-shadow:0 3px 0 var(--ink)}
+#boss .res{position:absolute;left:40px;top:420px;width:770px;min-height:150px;background:#FFFBF2;border:6px solid var(--ink);border-radius:26px;padding:20px 30px;display:none;box-shadow:0 7px 0 var(--ink)}
+#boss .res.on{display:block}
+#boss .res h4{margin:0;font:38px Jua,sans-serif}
+#boss .res p{margin:6px 0 0;font-size:24px;line-height:1.4;padding-right:170px}
+#boss .res .btn{position:absolute;right:20px;bottom:20px}
+</style>
+<section class="scr" id="boss">
+  <div class="bg" id="bossBg"></div>
+  <div class="hearts" id="bHearts"></div>
+  <div class="hp">까먹깨비 체력<div class="bar"><i id="bHp" style="width:100%"></i></div></div>
+  <div class="bossC" id="bossC"></div>
+  <div class="qc"><div class="lb" id="bLb"></div><div class="tx" id="bTx"></div><div class="tm"><i id="bTm"></i></div></div>
+  <div class="oxs" id="bOx"><button class="o" data-v="1">O</button><button class="x" data-v="0">X</button></div>
+  <div class="res" id="bRes"><h4 id="bRh"></h4><p id="bRp"></p><button class="btn sm" id="bNext">다음 ▶</button></div>
+</section>
+
+<!-- 인증서 -->
+<style>
+#cert .paper{position:absolute;left:40px;top:28px;width:640px;bottom:28px;background:#FFFDF6;border:6px double var(--ink);outline:5px solid var(--celD);outline-offset:-20px;border-radius:10px;padding:46px 50px;text-align:center}
+#cert h2{margin:0;font:46px Jua,sans-serif;color:var(--celD)}
+#cert .nm{margin:20px 0 8px;font-size:26px}
+#cert input{font:32px Jua,sans-serif;width:260px;text-align:center;border:0;border-bottom:4px solid var(--ink);background:transparent;color:var(--ink);padding:2px}
+#cert input:focus{outline:none;background:#FFF7DA}
+#cert .body{font-size:23px;line-height:1.6;margin:14px 0}
+#cert .score{font:64px Jua,sans-serif;color:var(--red);line-height:1}
+#cert .score small{font-size:28px;color:var(--ink)}
+#cert .bdg{display:flex;justify-content:center;gap:10px;margin-top:18px}
+#cert .bdg svg{width:74px;height:74px}
+#cert .seal{position:absolute;right:52px;bottom:46px;width:100px;height:100px;border:5px solid var(--red);border-radius:12px;color:var(--red);font:26px/1.1 Jua,sans-serif;display:grid;place-items:center;transform:rotate(-8deg)}
+#cert .note{position:absolute;left:710px;right:36px;top:28px;bottom:118px;background:#FFFBF2;border:5px solid var(--ink);border-radius:22px;padding:20px 24px;overflow:auto;-webkit-user-select:text;user-select:text}
+#cert .note h3{margin:0 0 10px;font:30px Jua,sans-serif}
+#cert .wn{border-top:3px dashed #d8cdb4;padding:10px 0;font-size:19px;line-height:1.45}
+#cert .wn b{font-family:Jua,sans-serif;font-weight:400;color:var(--red)}
+#cert .wn em{font-style:normal;color:var(--celD);font-weight:700}
+#cert .act{position:absolute;left:710px;right:36px;bottom:30px;display:flex;gap:12px;flex-wrap:wrap}
+#cert .act .btn{flex:1;font-size:22px;padding:10px 8px}
+</style>
+<section class="scr" id="cert">
+  <div class="bg" id="certBg"></div>
+  <div class="paper">
+    <h2>고려 역사 복원 인증서</h2>
+    <div class="nm">이름 <input id="cName" maxlength="10" placeholder="이름 쓰기"></div>
+    <div class="body">위 어린이는 비색이와 함께 고려의 다섯 장소를 탐험하고<br>까먹깨비를 물리쳐 지워진 고려의 역사를<br>모두 되찾았으므로 이 인증서를 줍니다.</div>
+    <div>단원평가 첫 도전 점수</div>
+    <div class="score" id="cScore"></div>
+    <div class="bdg" id="cBdg"></div>
+    <div class="seal">고려<br>복원대</div>
+  </div>
+  <div class="note" id="cNote"></div>
+  <div class="act"><button class="btn g" id="cReview">오답 다시 풀기</button><button class="btn w" id="cMap">지도로</button><button class="btn r" id="cReset">처음부터 다시</button></div>
+</section>
+
+<!-- 게임 설명 -->
+<style>
+#help{position:absolute;inset:0;background:rgba(46,42,36,.55);display:none;z-index:30}
+#help.on{display:block}
+#help .pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:820px;background:#FFFBF2;border:6px solid var(--ink);border-radius:28px;padding:32px 44px;box-shadow:0 8px 0 var(--ink)}
+#help h3{margin:0 0 12px;font:40px Jua,sans-serif}
+#help ol{margin:0;padding-left:30px;font-size:25px;line-height:1.65}
+#help .btn{margin-top:18px;float:right}
+</style>
+<div id="help"><div class="pn"><h3>게임 설명</h3><ol>
+<li>지도에서 다섯 장소를 순서대로 탐험해요.</li>
+<li>문제를 맞히면 지워진 역사 조각이 돌아와요.</li>
+<li>처음에 맞힌 문제만 점수가 돼요. (한 문제 5점, 100점 만점)</li>
+<li>틀린 문제는 장소 마지막에 다시 풀어야 통과할 수 있어요.</li>
+<li>다섯 곳을 모두 되찾으면 까먹깨비와 O/X 대결!</li>
+<li>마지막에 인증서와 오답 노트를 확인해요.</li>
+</ol><button class="btn" id="helpX">알겠어요!</button></div></div>
+
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const K='#2E2A24';
+const S=(w=5)=>`stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const W=b=>`<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><g filter="url(#wob)">${b}</g></svg>`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CIR=['①','②','③','④','⑤'];
+
+/* ---------- 문제 데이터 (단원평가 20문항) ---------- */
+const Q={
+1:{t:'multi',q:'통일신라 말의 상황으로 알맞은 것을 두 가지 고르세요.',o:['지방에서 호족이 성장했다.','왕권이 강해 나라가 안정됐다.','모든 사람들이 어려움 없이 잘 살았다.','지배층의 권력 다툼으로 나라가 혼란했다.','신분 차별이 없어져 모든 사람이 평등했다.'],a:[0,3],e:'통일신라 말에는 지배층이 서로 권력 다툼을 벌여 나라가 혼란했고, 지방에서는 호족이 힘을 키웠어요.'},
+2:{t:'fill',q:'고려의 건국과 후삼국 통일 과정이에요. ㉠, ㉡에 들어갈 말을 골라 넣으세요.',s:'⦁ 후삼국 성립: 견훤이 {0}, 궁예가 {1}을/를 세워\n   신라와 함께 후삼국 시대 시작\n⦁ 고려 건국: 왕건이 궁예를 몰아내고 고려 건국\n⦁ 후삼국 통일: 신라의 항복과 {0}의 멸망으로 고려가 후삼국 통일',lb:['㉠','㉡'],a:['후백제','후고구려'],bank:['후백제','후고구려','발해','고구려','가야'],e:'견훤은 후백제를, 궁예는 후고구려를 세웠어요. 왕건은 신라의 항복을 받고 후백제를 무너뜨려 후삼국을 통일했어요.'},
+3:{t:'single',q:'고려를 세운 왕건이 펼친 노력으로 알맞지 <u>않은</u> 것은 어느 것일까요?',o:['세금을 줄였다.','발해 유민을 받아들였다.','고구려의 옛 땅을 모두 차지했다.','가난한 백성이 굶주리지 않도록 힘썼다.','호족 세력을 우대하면서도 적절히 견제했다.'],a:2,e:'왕건은 고구려를 잇겠다는 뜻으로 북쪽으로 땅을 넓히려 했지만, 고구려의 옛 땅을 모두 차지하지는 못했어요.'},
+4:{t:'single',q:'다음 훈요 10조의 내용으로 보아 왕건이 생각한 고려의 모습은 무엇일까요?',bt:'훈요 10조',box:'중국의 제도를 억지로 따르지 말고, 거란의 풍습을 본받지 말 것',o:['왕이 없는 나라','불교문화가 크게 발전한 나라','고구려의 옛 땅을 회복한 나라','백성이 편안하게 살아갈 수 있는 나라','고려 고유의 제도와 풍습을 지켜 나가는 나라'],a:4,e:'다른 나라의 제도와 풍습을 그대로 따르지 말라는 것은 고려만의 제도와 풍습을 지켜 나가라는 뜻이에요.'},
+5:{t:'single',q:'왕건의 뒤를 이은 왕들이 새롭게 펼친 정책이 <u>아닌</u> 것은 어느 것일까요?',o:['과거제를 실시했다.','주요 지방에 관청을 두었다.','주요 지방에 관리를 보냈다.','억울하게 노비가 된 백성을 풀어 주었다.','신분에 따라 오를 수 있는 관직을 정해 두었다.'],a:4,e:'신분에 따라 오를 수 있는 관직을 정한 것은 신라의 골품제예요. 고려의 왕들은 과거제를 실시하고, 억울한 노비를 풀어 주고, 지방에 관청과 관리를 두었어요.'},
+6:{t:'ox',q:'고려의 신분과 그에 따른 고려 사회의 모습에 대한 설명이 맞으면 O, 틀리면 X를 고르세요.',it:[['신분은 크게 양인과 천인으로 구분되었다.',true],['신분제 사회였지만 신분에 상관없이 생활 모습은 비슷했다.',false]],e:'고려의 신분은 크게 양인과 천인으로 나뉘었고, 신분에 따라 하는 일과 생활 모습이 서로 달랐어요.'},
+7:{t:'single',q:'고려 시대 여성의 지위에 대해 바르게 말한 사람은 누구일까요?',o:['진영: 재혼이 불가능했어.','예린: 사회 활동이 자유롭지 않았어.','우민: 집안의 가장이 여성인 경우는 없었어.','채이: 가정생활에서 남성보다 지위가 낮았어.','지유: 결혼 후 무조건 남자의 집에서 살았어.'],a:1,e:'고려 여성은 재혼할 수 있었고, 가정에서 남성과 비슷한 지위를 누렸으며 집안의 가장이 되기도 했어요. 하지만 관리가 되는 등 사회 활동은 자유롭지 않았어요.'},
+8:{t:'single',q:'고려 시대의 불교 행사로, 매년 초에 전국 곳곳에 수많은 등불을 밝히며 진행되는 행사는 무엇일까요?',o:['연등회','팔관회','바자회','화랑도','성탄절'],a:0,e:'연등회는 해마다 초에 등불을 밝혀 부처에게 복을 비는 고려의 대표적인 불교 행사예요.'},
+9:{t:'single',q:'고려 전기에 고려가 거란을 적대시한 까닭은 무엇일까요?',o:['송나라와 전쟁을 벌였기 때문','고려에 불교를 처음 전해 주었기 때문','고구려를 이은 발해를 멸망시켰기 때문','고려와 함께 몽골에 맞서 싸웠기 때문','고려의 수도를 강화도로 옮기게 했기 때문'],a:2,e:'거란이 발해를 멸망시켰기 때문에, 고구려를 잇는다고 생각한 고려는 거란을 적대시했어요.'},
+10:{t:'fill',q:'거란의 1차 침입 때 서희의 외교 담판으로 얻어 낸 지역을 골라 넣으세요.',s:'서희가 외교 담판으로 얻어 낸 지역: {0}',lb:['지역'],a:['강동 6주'],bank:['강동 6주','강화도','벽란도','귀주','개경'],e:'서희는 거란 장수 소손녕과 담판을 벌여 싸우지 않고 거란군을 돌려보내고 강동 6주를 얻었어요.'},
+11:{t:'fill',q:'거란의 3차 침입 때 고려는 누가 중심이 되어 어떻게 대응했을까요? 알맞은 말을 골라 문장을 완성하세요.',s:'{0}을/를 중심으로 전쟁에 대비하던 고려군은\n거란군을 {1}에서 크게 물리쳤다.',lb:['인물','장소'],a:['강감찬','귀주'],bank:['강감찬','서희','왕건','귀주','강화도','벽란도'],e:'강감찬을 중심으로 대비하던 고려군은 귀주에서 거란군을 크게 물리쳤어요. 이것을 귀주 대첩이라고 해요.'},
+12:{t:'single',q:'고려의 대외 교류 모습으로 알맞지 <u>않은</u> 것은 어느 것일까요?',o:['벽란도가 국제 교류의 중심지였다.','송, 거란, 여진, 일본 등과 교류했다.','고려는 화문석, 도자기, 인삼 등을 수출했다.','고려가 다른 나라에서 수입한 물품은 없었다.','고려에 온 아라비아 상인들에 의해 우리나라가 ‘코리아’라는 이름으로 불리게 됐다.'],a:3,e:'고려는 송에서 비단, 책, 약재 등을 들여오는 등 여러 나라의 물건을 수입했어요.'},
+13:{t:'single',q:'고려가 몽골의 침입에 맞서 수도를 옮긴 곳은 어디일까요?',o:['진도','독도','울릉도','강화도','제주도'],a:3,e:'몽골군이 바다 전투에 약하다는 점을 이용해, 고려는 개경에서 가까운 섬인 강화도로 수도를 옮겼어요.'},
+14:{t:'multi',all:1,q:'고려와 몽골이 서로 주고받은 영향으로 알맞은 것을 <보기>에서 모두 고르세요.',mk:['㉠','㉡','㉢','㉣'],o:['고려에 몽골식 변발을 한 사람들이 생겨났다.','몽골에서 나팔 모양의 고려 악기인 태평소가 유행했다.','고려에서 전통 혼례 때 신부가 머리에 쓰는 족두리가 유행했다.','상추쌈, 유밀과, 시루떡 등 고려 음식이 몽골에서 큰 인기를 끌었다.'],a:[0,2,3],e:'고려에는 변발, 족두리 같은 몽골 풍습이, 몽골에는 상추쌈, 유밀과 같은 고려 풍습이 유행했어요. 태평소는 몽골에서 고려로 들어온 악기예요.'},
+15:{t:'fill',q:'다음 글의 빈칸에 들어갈 알맞은 말을 골라 넣으세요.',s:'{0} 기법은 겉면에 무늬를 새겨 파내고 다른 색의 흙으로\n그 자리를 메꾼 뒤 유약을 발라 구워 내는 기법입니다.\n고려는 이 기법으로 고려만의 독창적인 청자를 만들었습니다.',lb:['기법'],a:['상감'],bank:['상감','목판','비색','금속','연등'],e:'상감 기법은 무늬를 파낸 자리를 다른 색 흙으로 메워 구워 내는, 고려 사람들이 만든 독창적인 기법이에요.'},
+16:{t:'single',q:'다음 <보기>에서 고려 사람들이 팔만대장경을 만든 까닭으로 알맞은 것을 두 가지 고른 것은 어느 것일까요?',bt:'보기',box:'㉠ 몽골군을 물리치고자 하는 마음\n㉡ 고려가 멸망하기를 바라는 마음\n㉢ 전쟁이 계속되기를 바라는 마음\n㉣ 나라 안팎으로 편안해지기를 바라는 마음',o:['㉠, ㉡','㉠, ㉣','㉡, ㉢','㉡, ㉣','㉢, ㉣'],a:1,e:'고려 사람들은 부처의 힘을 빌려 몽골군을 물리치고 나라가 편안해지기를 바라며 팔만대장경을 만들었어요.'},
+17:{t:'ox',q:'합천 해인사 장경판전의 우수성과 가치에 대한 설명이 맞으면 O, 틀리면 X를 고르세요.',it:[['팔만대장경을 보관하려고 고려 시대에 만들었다.',false],['과학적 원리에 따라 온도와 습도가 일정하게 유지될 수 있도록 만들었다.',true]],e:'장경판전은 팔만대장경을 보관하려고 조선 시대에 지은 건물이에요. 바람이 잘 통해 온도와 습도가 알맞게 유지돼요.'},
+18:{t:'fill',q:'다음에서 설명하는 인쇄 방법을 <보기>에서 골라 넣으세요.',bt:'설명',box:'쉽게 변하지 않고 보관이 편리하며, 활자를 조합하여 여러 종류의 책을 인쇄할 수 있습니다.',s:'설명하는 인쇄 방법: {0}',lb:['인쇄 방법'],a:['금속 활자'],bank:['목판 인쇄','금속 활자'],e:'금속 활자는 쉽게 닳지 않고 보관이 편하며, 활자를 조합해 여러 종류의 책을 찍을 수 있어요.'},
+19:{t:'single',q:'『직지』에 대한 설명으로 알맞은 것은 어느 것일까요?',o:['현재 우리나라에 있다.','오늘날 남아 있지 않다는 한계가 있다.','세계 최초로 만들어진 목판 인쇄본이다.','세계 최초로 만들어진 금속 활자 인쇄본이다.','오늘날 남아 있는 세계에서 가장 오래된 금속 활자 인쇄본이다.'],a:4,e:'『직지』는 오늘날 남아 있는 세계에서 가장 오래된 금속 활자 인쇄본이에요. 지금은 프랑스 국립 도서관에 있어요.'},
+20:{t:'single',q:'목화씨를 들여와서 고려 사람들이 부드럽고 따뜻한 무명옷을 입을 수 있게 한 사람은 누구일까요?',o:['왕건','문익점','이순신','진흥왕','박혁거세'],a:1,e:'문익점은 원나라에서 목화씨를 들여와 백성들이 따뜻한 무명옷을 입을 수 있게 했어요.'}
+};
+
+const STAGES=[
+{id:'s1',name:'개경',title:'고려의 건국',ic:'palace',bg:'palace',x:560,y:230,qs:[1,2,3,4,5],badge:'건국 탐험가',
+ intro:[['b','surp','여기는 고려의 수도 개경이야. 그런데 궁궐 기록이 하얗게 지워졌어!'],['t','normal','고려가 어떻게 세워졌는지 문제를 풀어서 되찾자!']],
+ end:[['b','happy','왕건이 고려를 세우고 후삼국을 통일한 이야기가 돌아왔어!']]},
+{id:'s2',name:'고려 마을',title:'고려 사람들의 생활',ic:'house',bg:'village',x:700,y:365,qs:[6,7,8],badge:'생활 탐구왕',
+ intro:[['t','surp','마을 사람들이 자기 신분도, 연등회도 다 잊어버렸대!'],['b','normal','고려 사람들의 생활 모습을 떠올려 보자.']],
+ end:[['t','happy','마을에 다시 등불이 환하게 켜졌어!']]},
+{id:'s3',name:'벽란도',title:'거란 침입과 대외 교류',ic:'ship',bg:'port',x:395,y:215,qs:[9,10,11,12],badge:'외교 대장',
+ intro:[['b','normal','벽란도는 여러 나라 상인들이 오가던 국제 무역항이야.'],['t','conf','그런데 거란과 싸운 기록까지 사라졌어. 서희와 강감찬은 어디 갔지?']],
+ end:[['b','happy','서희의 담판과 귀주 대첩 기록이 돌아왔어!']]},
+{id:'s4',name:'강화도',title:'몽골의 침입',ic:'island',bg:'island',x:325,y:400,qs:[13,14],badge:'강화도 수비대',
+ intro:[['t','surp','몽골군이 쳐들어왔을 때 고려는 어디로 갔더라?'],['b','normal','몽골과 주고받은 영향도 함께 떠올려 보자!']],
+ end:[['t','happy','강화도 성벽이 다시 튼튼해졌어!']]},
+{id:'s5',name:'해인사',title:'고려의 문화유산',ic:'temple',bg:'temple',x:715,y:590,qs:[15,16,17,18,19,20],badge:'문화유산 지킴이',
+ intro:[['b','surp','내 고향인 청자 이야기도, 팔만대장경도 지워졌어!'],['t','normal','고려의 자랑스러운 문화유산을 하나씩 되찾자!']],
+ end:[['b','happy','청자, 팔만대장경, 금속 활자, 목화씨까지 모두 돌아왔어!']]}
+];
+
+const OXP=[
+['왕건은 신라의 항복을 받고 후백제를 무너뜨려 후삼국을 통일했다.',true,'왕건이 후삼국을 통일했어요.'],
+['고려를 세운 사람은 궁예이다.',false,'고려를 세운 사람은 왕건이에요.'],
+['서희는 외교 담판으로 강동 6주를 얻었다.',true,'서희는 싸우지 않고 말로 강동 6주를 얻었어요.'],
+['귀주 대첩을 승리로 이끈 사람은 서희이다.',false,'귀주 대첩은 강감찬이 이끌었어요.'],
+['벽란도는 여러 나라 상인들이 오가던 고려의 국제 무역항이었다.',true,'벽란도에는 송, 아라비아 상인들까지 드나들었어요.'],
+['고려는 몽골의 침입에 맞서 수도를 제주도로 옮겼다.',false,'고려는 수도를 강화도로 옮겼어요.'],
+['고려청자는 상감 기법으로 아름다운 무늬를 넣었다.',true,'상감 기법은 고려만의 독창적인 기법이에요.'],
+['팔만대장경은 금속 활자로 찍어 낸 책이다.',false,'팔만대장경은 나무에 글자를 새긴 목판이에요.'],
+['『직지』는 지금 우리나라 박물관에 있다.',false,'『직지』는 지금 프랑스 국립 도서관에 있어요.'],
+['문익점은 목화씨를 들여와 무명옷을 입을 수 있게 했다.',true,'문익점 덕분에 따뜻한 무명옷이 퍼졌어요.'],
+['연등회는 고려의 대표적인 불교 행사이다.',true,'연등회는 등불을 밝혀 복을 비는 불교 행사예요.'],
+['고려 시대 여성은 재혼할 수 없었다.',false,'고려 여성은 재혼할 수 있었어요.'],
+['고려는 과거제를 실시해 시험으로 관리를 뽑았다.',true,'과거제로 능력 있는 사람을 관리로 뽑았어요.'],
+['해인사 장경판전은 고려 시대에 지어졌다.',false,'장경판전은 조선 시대에 지어졌어요.'],
+['고려의 신분은 크게 양인과 천인으로 나뉘었다.',true,'고려의 신분은 양인과 천인으로 나뉘었어요.']
+];
+
+/* ---------- 캐릭터 ---------- */
+function face(x,y,g,m,my){
+  let e;
+  if(m==='happy')e=`<path d="M${x-g-10} ${y+4} q10 -14 20 0 M${x+g-10} ${y+4} q10 -14 20 0" fill="none" ${S(5)}/>`;
+  else if(m==='surp')e=`<circle cx="${x-g}" cy="${y}" r="11" fill="#fff" ${S(4)}/><circle cx="${x+g}" cy="${y}" r="11" fill="#fff" ${S(4)}/><circle cx="${x-g}" cy="${y}" r="5" fill="${K}"/><circle cx="${x+g}" cy="${y}" r="5" fill="${K}"/>`;
+  else if(m==='conf')e=`<path d="M${x-g-9} ${y-5} l18 8 M${x+g+9} ${y-5} l-18 8" fill="none" ${S(5)}/><path d="M${x+g+26} ${y-24} q8 12 0 18 q-8 -6 0 -18z" fill="#BFE3F2" ${S(3)}/>`;
+  else e=`<circle cx="${x-g}" cy="${y}" r="7" fill="${K}"/><circle cx="${x+g}" cy="${y}" r="7" fill="${K}"/><circle cx="${x-g+2}" cy="${y-3}" r="2.4" fill="#fff"/><circle cx="${x+g+2}" cy="${y-3}" r="2.4" fill="#fff"/>`;
+  const mo={happy:`<path d="M${x-15} ${my-4} q15 22 30 0z" fill="#E86B5A" ${S(4)}/>`,surp:`<ellipse cx="${x}" cy="${my}" rx="8" ry="11" fill="#E86B5A" ${S(4)}/>`,conf:`<path d="M${x-15} ${my} q7 -8 15 0 q8 8 15 0" fill="none" ${S(4)}/>`}[m]||`<path d="M${x-11} ${my-3} q11 11 22 0" fill="none" ${S(4)}/>`;
+  return e+mo+`<ellipse cx="${x-g-14}" cy="${y+17}" rx="9" ry="6" fill="#F4A9A0" opacity=".85"/><ellipse cx="${x+g+14}" cy="${y+17}" rx="9" ry="6" fill="#F4A9A0" opacity=".85"/>`;
+}
+function tori(m='normal'){return `<svg viewBox="-120 -160 240 300" width="100%" height="100%"><g filter="url(#wob)" ${S(6)}>
+<path d="M40 70 q100 -6 78 -110 q-14 -66 -70 -52 q44 24 22 76 q-12 44 -50 52z" fill="#D39A5C"/>
+<path d="M-40 118 h30 M10 118 h30" fill="none" ${S(10)}/>
+<ellipse cx="0" cy="62" rx="58" ry="62" fill="#B8763C"/><ellipse cx="0" cy="72" rx="34" ry="42" fill="#F5DDB5"/>
+<path d="M-54 40 q-30 10 -26 40 M54 40 q30 ${m==='happy'?'-40 22 -66':'10 26 40'}" fill="none" ${S(8)}/>
+<path d="M-48 -72 l-12 -36 l32 18z M48 -72 l12 -36 l-32 18z" fill="#B8763C"/>
+<circle cx="0" cy="-32" r="62" fill="#B8763C"/><ellipse cx="0" cy="-8" rx="30" ry="21" fill="#F5DDB5"/><ellipse cx="0" cy="-16" rx="7" ry="5" fill="${K}"/>
+<path d="M-74 -66 q74 -30 148 0 q-74 12 -148 0z" fill="#D9B46A"/><path d="M-46 -70 q0 -50 46 -52 q46 2 46 52z" fill="#E8C77D"/><path d="M-46 -76 q46 -12 92 0" stroke="#C0392B" stroke-width="9" fill="none"/>
+${face(0,-40,26,m,4)}</g></svg>`}
+function bisaek(m='normal'){return `<svg viewBox="-120 -160 240 300" width="100%" height="100%"><g filter="url(#wob)" ${S(6)}>
+<path d="M-24 -130 h48 v14 q-4 6 -6 14 q64 10 70 74 q4 64 -32 124 l-10 30 h-72 l-10 -30 q-36 -60 -32 -124 q6 -64 70 -74 q-2 -8 -6 -14z" fill="#9FCDB8"/>
+<ellipse cx="0" cy="-130" rx="28" ry="8" fill="#7FB49C"/>
+<path d="M-70 10 q-30 ${m==='happy'?'-40 -20 -64':'10 -20 36'} M70 10 q30 ${m==='happy'?'-40 20 -64':'10 20 36'}" fill="none" ${S(7)}/>
+<g stroke="#fff" stroke-width="3.5" fill="none"><circle cx="-30" cy="62" r="20"/><circle cx="34" cy="70" r="16"/><path d="M-42 64 q12 -10 24 -2 M-30 56 l6 -10 M24 72 q10 -8 20 0"/><path d="M-60 100 q20 -8 40 0 q20 8 40 0 q20 -8 40 0" stroke-width="3"/></g>
+${face(0,-36,24,m,-12)}</g></svg>`}
+function kkam(m='normal'){const hurt=m==='hurt',win=m==='happy';return `<svg viewBox="-200 -240 400 440" width="100%" height="100%"><g filter="url(#wob)" ${S(8)}>
+<path d="M-12 -170 l16 -50 l20 48z" fill="#F2D06B"/>
+<path d="M-130 70 q-50 -60 -10 -130 q30 -80 130 -70 q100 -10 120 80 q46 56 0 120 q-20 54 -86 44 q-44 34 -96 0 q-64 10 -58 -44z" fill="#6F6A86"/>
+<ellipse cx="0" cy="40" rx="70" ry="40" fill="#8C88A2" stroke="none"/>
+${hurt?`<path d="M-66 -40 l30 22 M-66 -18 l30 -22 M36 -40 l30 22 M36 -18 l30 -22" fill="none" stroke="#fff"/>`:`<circle cx="-50" cy="-28" r="20" fill="#FFE07A"/><circle cx="50" cy="-28" r="20" fill="#FFE07A"/><circle cx="-48" cy="-24" r="8" fill="${K}"/><circle cx="52" cy="-24" r="8" fill="${K}"/><path d="M-82 -70 l38 14 M82 -70 l-38 14" fill="none" stroke="#fff"/>`}
+${hurt?`<path d="M-40 48 q40 -28 80 0" fill="none" stroke="#fff"/>`:`<path d="M-56 22 q56 ${win?70:56} 112 0z" fill="#fff"/><path d="M-36 30 l8 14 l10 -12 l10 14 l10 -12 l10 14 l8 -12" fill="none" stroke-width="5"/>`}
+<g transform="translate(150,60) rotate(-24)"><rect x="-44" y="-26" width="88" height="52" rx="10" fill="#F49AA8"/><rect x="12" y="-26" width="32" height="52" fill="#7FB0E0"/></g>
+<path d="M-150 30 q-40 -6 -36 -50" fill="none"/></g></svg>`}
+const CH={t:tori,b:bisaek,k:kkam},NAME={t:'토리',b:'비색이',k:'까먹깨비'};
+
+/* ---------- 배경 그림 ---------- */
+const cloud=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-90 20 q-30 0 -24 -26 q4 -24 34 -20 q6 -34 46 -30 q30 2 38 26 q30 -14 48 10 q18 24 -8 40z" fill="#fff" ${S(5)}/></g>`;
+const roof=(x,y,s=1,c='#5E7D8C')=>`<g transform="translate(${x},${y}) scale(${s})" ${S(6)}><rect x="-80" y="-60" width="160" height="70" fill="#E9D3A8"/><rect x="-60" y="-50" width="30" height="60" fill="#B0432F"/><rect x="30" y="-50" width="30" height="60" fill="#B0432F"/><rect x="-20" y="-40" width="40" height="50" fill="#8A5A3A"/><path d="M-130 -56 Q-70 -78 0 -84 Q70 -78 130 -56 L112 -48 Q60 -64 0 -66 Q-60 -64 -112 -48Z" fill="${c}"/><path d="M-96 -76 Q0 -130 96 -76Z" fill="${c}"/></g>`;
+const chogajip=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" ${S(6)}><rect x="-70" y="-56" width="140" height="62" fill="#F1DDB4"/><rect x="-14" y="-40" width="28" height="46" fill="#9A6A3F"/><rect x="-54" y="-40" width="26" height="22" fill="#FFF4D6"/><path d="M-96 -50 Q-90 -120 0 -124 Q90 -120 96 -50 Q0 -64 -96 -50Z" fill="#E2B85E"/></g>`;
+const pine=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" ${S(5)}><rect x="-7" y="-20" width="14" height="22" fill="#9A6A3F"/><path d="M0 -140 L-36 -80 L-16 -82 L-48 -30 L-22 -32 L-56 -16 L56 -16 L22 -32 L48 -30 L16 -82 L36 -80Z" fill="#4E9A6A"/></g>`;
+const hill=(d,c)=>`<path d="${d}" fill="${c}" ${S(6)}/>`;
+const waves=(n,y0,y1,c)=>{let s='';for(let i=0;i<n;i++){const x=(i*397)%1280,y=y0+((i*173)%(y1-y0));s+=`<path d="M${x} ${y} q14 -10 28 0 q14 -10 28 0" ${S(3)} stroke="${c}" fill="none"/>`}return s};
+const ship=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" ${S(5)}><path d="M-80 0 L80 0 L60 30 L-60 30Z" fill="#A8743F"/><path d="M0 0 L0 -110" fill="none"/><path d="M4 -104 Q60 -60 4 -14Z" fill="#FFF4D6"/><path d="M-4 -96 Q-46 -60 -4 -24Z" fill="#F3C7A2"/></g>`;
+function scene(k){
+  let b='';
+  if(k==='title'){b=`<rect width="1280" height="720" fill="#F7EEDB"/>`+waves(30,30,690,'#E5D4AE')+cloud(170,140,.9)+cloud(1120,120,.8)+cloud(1060,560,.6)+cloud(200,600,.6)+hill('M-20 640 Q300 560 640 610 Q980 560 1300 630 L1300 740 L-20 740Z','#BFDCC8');}
+  else if(k==='palace'){b=`<rect width="1280" height="720" fill="#CFE8EE"/>`+cloud(200,120,.8)+cloud(1050,90,.7)+hill('M-20 470 Q260 330 560 420 Q860 320 1300 430 L1300 740 L-20 740Z','#A9D3A0')+roof(640,470,1.5)+roof(290,520,.9,'#6C8C7A')+roof(990,520,.9,'#6C8C7A')+hill('M-20 600 Q640 560 1300 600 L1300 740 L-20 740Z','#D8C08E');}
+  else if(k==='village'){b=`<rect width="1280" height="720" fill="#FCE7C4"/>`+`<circle cx="1100" cy="130" r="56" fill="#FFD45C" ${S(5)}/>`+hill('M-20 450 Q400 360 800 430 Q1100 380 1300 440 L1300 740 L-20 740Z','#B7DA9C')+chogajip(260,520)+chogajip(560,500,1.1)+chogajip(900,530,.95)+pine(1150,520,.8)+pine(90,530,.7)+hill('M-20 610 Q640 570 1300 610 L1300 740 L-20 740Z','#D8C08E');}
+  else if(k==='port'){b=`<rect width="1280" height="720" fill="#D6ECF5"/>`+cloud(300,110,.8)+cloud(950,150,.7)+`<rect x="-20" y="330" width="1320" height="420" fill="#7EC0E0" ${S(6)}/>`+waves(26,350,700,'#3E86B5')+ship(420,420,1.2)+ship(840,380,.8)+hill('M-20 600 L380 590 L420 640 L1300 650 L1300 740 L-20 740Z','#C9A574')+roof(140,600,.7,'#7A6C5A');}
+  else if(k==='island'){b=`<rect width="1280" height="720" fill="#CFE3EC"/>`+cloud(220,120,.7)+cloud(1050,100,.8)+`<rect x="-20" y="380" width="1320" height="380" fill="#6FB2D6" ${S(6)}/>`+waves(24,400,700,'#2F78A8')+hill('M300 420 Q460 220 640 260 Q860 220 980 420Z','#9CCB8A')+`<g ${S(5)}><path d="M420 380 L860 380 L860 340 L420 340Z" fill="#C9BFA8"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${424+i*56}" y="320" width="30" height="22" fill="#C9BFA8"/>`).join('')}</g>`+roof(640,330,.6,'#5E7D8C');}
+  else if(k==='temple'){b=`<rect width="1280" height="720" fill="#E4EFE0"/>`+`<path d="M-20 420 L180 180 L360 300 L560 140 L800 330 L1000 170 L1300 360 L1300 740 L-20 740Z" fill="#B7C9A8" ${S(6)}/>`+pine(160,480,.9)+pine(260,500,.7)+pine(1060,490,.9)+pine(1170,480,.75)+roof(640,520,1.3,'#5A6E5C')+hill('M-20 600 Q640 570 1300 600 L1300 740 L-20 740Z','#D8C08E');}
+  else if(k==='boss'){b=`<rect width="1280" height="720" fill="#3B3650"/>`+waves(30,20,700,'#4E4868');for(let i=0;i<7;i++){const x=120+i*170,y=120+(i%3)*90;b+=`<g transform="translate(${x},${y}) rotate(${i*23-40})" ${S(4)}><rect x="-40" y="-16" width="80" height="32" fill="#F7EEDB" opacity=".85"/><rect x="-48" y="-20" width="10" height="40" fill="#C99561"/><rect x="38" y="-20" width="10" height="40" fill="#C99561"/></g>`}b+=hill('M-20 620 Q640 560 1300 620 L1300 740 L-20 740Z','#2A2638');}
+  return W(b);
+}
+function mapArt(done){
+  let b=`<rect width="1280" height="720" fill="#BFE0E8"/>`+waves(40,20,700,'#8DC3D3');
+  b+=`<path d="M500 40 C600 26 700 50 760 92 C810 140 800 200 830 250 C880 320 900 410 870 480 C840 560 800 620 740 660 C680 700 600 704 560 670 C520 640 540 600 510 570 C470 530 450 520 460 470 C470 420 490 400 470 360 C455 320 430 300 440 250 C450 200 470 170 460 130 C452 90 460 50 500 40Z" fill="#F2DFB0" ${S(7)}/>`;
+  b+=`<path d="M520 70 C600 60 690 80 740 112 C780 160 770 210 800 260 C846 330 862 410 836 470 C808 540 774 596 722 630 C670 664 604 668 574 642 C544 614 556 590 534 560 C500 524 484 514 490 470 C498 428 516 404 500 360 C486 324 464 300 472 256 C480 210 496 180 490 140 C486 104 490 76 520 70Z" fill="#BFDCA2" ${S(4)}/>`;
+  b+=`<path d="M280 390 Q310 350 360 370 Q380 410 350 436 Q300 446 280 420Z" fill="#BFDCA2" ${S(5)}/>`;
+  b+=`<path d="M620 130 l40 -60 l30 34 l30 -44 l44 70z M700 470 l30 -50 l26 30 l24 -36 l36 56z" fill="#C9B79E" ${S(5)}/>`;
+  b+=`<path d="M560 230 C600 300 660 340 700 390 C720 450 700 520 700 580" stroke="#6C5A44" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round" fill="none"/><path d="M560 230 C520 230 450 220 400 215 C370 280 340 340 330 400" stroke="#6C5A44" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round" fill="none"/>`;
+  b+=`<path d="M920 210 Q980 140 1060 170 Q1140 150 1160 220 Q1180 290 1100 300 Q1020 320 960 290 Q900 270 920 210Z" fill="#5C5874" ${S(6)}/>`;
+  b+=cloud(1130,620,.6)+cloud(170,120,.6);
+  b+=`<rect width="1280" height="720" fill="#C9B48A" opacity="${(.45*(5-done)/5).toFixed(2)}"/>`;
+  return W(b);
+}
+const IC={
+palace:`<g ${S(5)}><rect x="22" y="52" width="56" height="30" fill="#E9D3A8"/><rect x="30" y="56" width="10" height="26" fill="#B0432F"/><rect x="60" y="56" width="10" height="26" fill="#B0432F"/><path d="M4 52 Q50 34 96 52 L88 58 Q50 44 12 58Z" fill="#5E7D8C"/><path d="M20 42 Q50 14 80 42Z" fill="#5E7D8C"/></g>`,
+house:`<g ${S(5)}><rect x="20" y="50" width="60" height="34" fill="#F1DDB4"/><rect x="44" y="60" width="14" height="24" fill="#9A6A3F"/><path d="M8 54 Q12 16 50 14 Q88 16 92 54 Q50 46 8 54Z" fill="#E2B85E"/></g>`,
+ship:`<g ${S(5)}><path d="M10 66 L90 66 L78 86 L22 86Z" fill="#A8743F"/><path d="M50 66 V12" fill="none"/><path d="M54 16 Q86 40 54 62Z" fill="#FFF4D6"/><path d="M8 94 q10 -6 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#3E86B5"/></g>`,
+island:`<g ${S(5)}><path d="M6 78 Q20 30 50 34 Q84 30 94 78Z" fill="#9CCB8A"/><rect x="28" y="50" width="44" height="18" fill="#C9BFA8"/><path d="M28 50 v-8 h8 v8 M46 50 v-8 h8 v8 M64 50 v-8 h8 v8" fill="#C9BFA8"/><path d="M4 90 q10 -6 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#3E86B5"/></g>`,
+temple:`<g ${S(5)}><rect x="16" y="56" width="68" height="26" fill="#E9D3A8"/><path d="M6 56 Q50 38 94 56 L86 62 Q50 48 14 62Z" fill="#5A6E5C"/><rect x="30" y="62" width="40" height="20" fill="#C99561"/><path d="M36 68 h28 M36 75 h28" fill="none" stroke-width="3"/></g>`,
+boss:`<g ${S(5)}><path d="M20 70 q-12 -16 -2 -32 q8 -20 32 -18 q26 -2 30 20 q12 14 0 30 q-6 14 -24 10 q-12 8 -24 0 q-16 2 -12 -10z" fill="#8C88A2"/><circle cx="40" cy="44" r="6" fill="#FFE07A"/><circle cx="62" cy="44" r="6" fill="#FFE07A"/><path d="M38 60 q14 10 28 0" fill="none"/><path d="M48 18 l4 -12 l6 12z" fill="#F2D06B"/></g>`,
+lock:`<g ${S(6)}><path d="M32 46 L32 32 Q50 6 68 32 L68 46" fill="none"/><rect x="22" y="44" width="56" height="42" rx="8" fill="#E8D7A8"/><circle cx="50" cy="64" r="6" fill="${K}"/></g>`
+};
+const icon=n=>`<svg viewBox="0 0 100 100"><g filter="url(#wob)">${IC[n]}</g></svg>`;
+const badge=st=>`<svg viewBox="-60 -60 120 130"><g filter="url(#wob)" ${S(5)}><path d="M-26 30 L-36 66 L-20 58 L-12 70 L-4 36Z M26 30 L36 66 L20 58 L12 70 L4 36Z" fill="#D9533B"/><circle r="50" fill="#FFE58A"/><circle r="38" fill="#9FCDB8"/><g transform="translate(-38,-38) scale(.76)">${IC[st.ic]}</g></g></svg>`;
+
+/* ---------- 저장 ---------- */
+const KEY='goryeo-restore-v1';
+let G={done:{},first:{},boss:false,name:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)G=Object.assign(G,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+
+/* ---------- 소리 ---------- */
+let AC,sound=true;
+function beep(f,d=.12,ty='triangle',t0=0){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={tap:()=>beep(560,.05),ok:()=>{beep(660,.12);beep(990,.2,'triangle',.11)},no:()=>beep(200,.28,'sawtooth'),win:()=>[523,659,784,1047].forEach((f,i)=>beep(f,.2,'triangle',i*.12))};
+$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent=sound?'소리 켜짐':'소리 꺼짐'};
+
+/* ---------- 화면 ---------- */
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id))}
+
+/* 타이틀 */
+function titleScreen(){
+  show('title');$('#titleBg').innerHTML=scene('title');
+  $('#tC1').innerHTML=tori('happy');$('#tC2').innerHTML=bisaek('normal');$('#tC3').innerHTML=kkam('normal');
+  const has=Object.keys(G.done).length>0;
+  $('#titleBtns').innerHTML=(has?`<button class="btn" data-a="cont">▶ 이어하기</button><button class="btn w" data-a="new">처음부터</button>`:`<button class="btn" data-a="new">▶ 게임 시작</button>`)+`<button class="btn w" data-a="help">게임 설명</button>`;
+  $('#resetBtn').textContent='기록 지우기';$('#resetBtn').hidden=!has;
+}
+$('#titleBtns').onclick=e=>{const a=e.target.dataset.a;if(!a)return;sfx.tap();
+  if(a==='help')$('#help').classList.add('on');
+  if(a==='cont')mapScreen();
+  if(a==='new'){if(Object.keys(G.done).length){G={done:{},first:{},boss:false,name:G.name};save()}talk(INTRO,'boss',mapScreen,['t','b','k'])}};
+$('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(b.textContent!=='정말 지울까요? 한 번 더 누르세요'){b.textContent='정말 지울까요? 한 번 더 누르세요';return}G={done:{},first:{},boss:false,name:''};save();titleScreen()};
+$('#helpX').onclick=()=>$('#help').classList.remove('on');
+
+const INTRO=[['k','normal','크크크! 고려의 역사 두루마리를 몽땅 지워 버렸지롱!'],['b','surp','큰일이야! 두루마리가 하얗게 지워졌어!'],['t','conf','이대로면 아무도 고려를 기억하지 못할 거야...'],['b','normal','나는 고려청자에서 태어난 요정 비색이야. 함께 역사 조각을 되찾아 줄래?'],['t','happy','다섯 곳을 돌며 문제를 풀면 역사 조각이 돌아와! 출발하자!']];
+
+/* 대화 */
+let dq=[],dDone=null,dCast=[];
+function talk(lines,bg,done,cast=['t','b']){show('talk');$('#talkBg').innerHTML=scene(bg);dq=lines.slice();dDone=done;dCast=cast;nextLine()}
+function nextLine(){
+  if(!dq.length){const f=dDone;dDone=null;f&&f();return}
+  const [w,m,tx]=dq.shift();
+  $('#talkCast').innerHTML=dCast.map(c=>`<div class="${c===w?'on':''} ${c==='k'?'k':''}">${CH[c](c===w?m:'normal')}</div>`).join('');
+  $('#talkPor').innerHTML=CH[w](m);
+  const tg=$('#dlgTag');tg.textContent=NAME[w];tg.className='tag '+w;
+  $('#dlgTxt').textContent=tx;
+}
+$('#dlg').onclick=()=>{sfx.tap();nextLine()};
+$('#skip').onclick=()=>{dq=[];nextLine()};
+
+/* 지도 */
+function mapScreen(){
+  show('map');
+  const nDone=STAGES.filter(s=>G.done[s.id]).length;
+  $('#mapBg').innerHTML=mapArt(nDone);
+  const pieces=STAGES.reduce((a,s)=>a+(G.done[s.id]?s.qs.length:0),0);
+  $('#pieceN').textContent=pieces;$('#pieceBar').style.width=pieces/20*100+'%';
+  const nextI=STAGES.findIndex(s=>!G.done[s.id]);
+  let h=STAGES.map((s,i)=>{const d=G.done[s.id],lock=nextI!==-1&&i>nextI;const cls=d?'done':lock?'lock':'next';
+    return `<button class="node ${cls}" data-i="${i}" style="left:${s.x}px;top:${s.y}px"><div class="ic">${icon(lock?'lock':s.ic)}</div><span class="nm">${i+1}. ${s.name}</span><div class="st">${d?'★'.repeat(d.stars)+'☆'.repeat(3-d.stars):''}</div></button>`}).join('');
+  const bossOpen=nextI===-1;
+  h+=`<button class="node boss ${bossOpen?(G.boss?'done':'next'):'lock'}" data-i="boss" style="left:1040px;top:240px"><div class="ic">${icon(bossOpen?'boss':'lock')}</div><span class="nm">까먹깨비 동굴</span><div class="st">${G.boss?'★ 승리':''}</div></button>`;
+  $('#nodes').innerHTML=h;
+  $('#mapTori').innerHTML=tori(bossOpen?'surp':'normal');
+  $('#mapBub').textContent=G.boss?'고려의 역사를 모두 되찾았어! 인증서를 확인해 봐.':bossOpen?'역사 조각을 다 모았어! 까먹깨비 동굴로 가자!':`반짝이는 ${STAGES[nextI].name}(으)로 가 보자! ${STAGES[nextI].title}을(를) 되찾아야 해.`;
+  $('#toCert').hidden=!G.boss;
+}
+$('#nodes').onclick=e=>{const n=e.target.closest('.node');if(!n||n.classList.contains('lock'))return;sfx.tap();
+  if(n.dataset.i==='boss')return startBoss();startStage(STAGES[+n.dataset.i])};
+$('#toTitle').onclick=()=>{sfx.tap();titleScreen()};
+$('#toCert').onclick=()=>{sfx.tap();certScreen()};
+
+/* 스테이지 */
+let run=null,sel=null,focusSlot=0,answered=false;
+function startStage(st,practice=false){
+  run={st,practice,queue:st.qs.slice(),retry:[],first:{},solved:new Set(),cur:null,round:1};
+  talk(st.intro,st.bg,nextQ);
+}
+function nextQ(){
+  if(!run.queue.length){
+    if(run.retry.length){run.queue=run.retry;run.retry=[];run.round++;
+      return talk([['t','conf','앗, 아직 덜 돌아온 조각이 있어!'],['b','normal','틀렸던 문제에 다시 도전해 보자. 이번엔 할 수 있어!']],run.st.bg,nextQ)}
+    return finishStage();
+  }
+  run.cur=run.queue.shift();renderQ();
+}
+function renderQ(){
+  show('quiz');$('#quizBg').innerHTML=scene(run.st.bg);
+  const q=Q[run.cur];answered=false;focusSlot=0;
+  sel=q.t==='single'?null:q.t==='multi'?[]:q.t==='ox'?q.it.map(()=>null):q.a.map(()=>null);
+  $('#qStage').textContent=run.practice?'오답 다시 풀기':`${run.st.name} · ${run.st.title}`;
+  $('#qRound').hidden=run.round<2;
+  $('#qDots').innerHTML=run.st.qs.map(n=>`<i class="${n===run.cur?'cur':run.solved.has(n)?'ok':(n in run.first)?'no':''}"></i>`).join('');
+  const mk=i=>q.mk?q.mk[i]:CIR[i];
+  let a='';
+  if(q.t==='single'||q.t==='multi'){const short=q.o.every(o=>o.length<=6);
+    a=`<div class="ans ${short?'grid':''}">${q.o.map((o,i)=>`<button class="op" data-i="${i}"><span class="m">${mk(i)}</span><span>${o}</span></button>`).join('')}</div>`}
+  else if(q.t==='ox')a=`<div class="ans">${q.it.map((it,i)=>`<div class="oxrow"><span>(${i+1}) ${it[0]}</span><button class="oxb" data-r="${i}" data-v="1">O</button><button class="oxb" data-r="${i}" data-v="0">X</button></div>`).join('')}</div>`;
+  else a=`<div class="ans"><div class="sent" id="sent"></div><div class="bank" id="bank">${shuffle(q.bank.slice()).map(w=>`<button data-w="${w}">${w}</button>`).join('')}</div></div>`;
+  const tip=q.t==='multi'?(q.all?'알맞은 것을 모두 눌러요':'두 가지를 눌러요'):q.t==='fill'?'낱말을 눌러 빈칸에 넣어요 · 빈칸을 누르면 지워져요':q.t==='ox'?'문장마다 O 또는 X를 골라요':'';
+  $('#qCard').innerHTML=`<div class="qh"><span class="qn">문제 ${run.cur}</span><div class="qt">${q.q}</div></div>${q.box?`<div class="box"><b>${q.bt}</b>${q.box}</div>`:''}${a}<div class="foot"><span class="tip">${tip}</span><button class="btn" id="qOk" disabled>확인!</button></div>`;
+  if(q.t==='fill')drawSent();
+}
+function drawSent(){const q=Q[run.cur];
+  $('#sent').innerHTML=q.s.replace(/\{(\d)\}/g,(_,i)=>{i=+i;const v=sel[i];return `<span class="slot ${v?'':'empty'} ${!answered&&i===focusSlot&&!v?'focus':''}" data-s="${i}">${v||q.lb[i]}</span>`});
+  document.querySelectorAll('#bank button').forEach(b=>b.classList.toggle('used',sel.includes(b.dataset.w)));
+  $('#qOk').disabled=sel.some(v=>!v);
+}
+$('#qCard').onclick=e=>{
+  if(answered)return;const q=Q[run.cur];
+  const op=e.target.closest('.op'),ox=e.target.closest('.oxb'),sl=e.target.closest('.slot'),bw=e.target.closest('#bank button');
+  if(e.target.closest('#qOk'))return check();
+  if(op){sfx.tap();const i=+op.dataset.i;
+    if(q.t==='single'){sel=i;document.querySelectorAll('.op').forEach(o=>o.classList.toggle('sel',+o.dataset.i===i))}
+    else{sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];op.classList.toggle('sel')}
+    $('#qOk').disabled=q.t==='single'?sel===null:!sel.length}
+  if(ox){sfx.tap();const r=+ox.dataset.r;sel[r]=ox.dataset.v==='1';
+    document.querySelectorAll(`.oxb[data-r="${r}"]`).forEach(b=>b.classList.toggle('sel',b===ox));$('#qOk').disabled=sel.some(v=>v===null)}
+  if(sl){sfx.tap();const i=+sl.dataset.s;sel[i]=null;focusSlot=i;drawSent()}
+  if(bw&&!bw.classList.contains('used')){sfx.tap();let i=sel[focusSlot]?sel.indexOf(null):focusSlot;if(i<0)return;sel[i]=bw.dataset.w;const nx=sel.indexOf(null);focusSlot=nx<0?i:nx;drawSent()}
+};
+function ansText(q){
+  if(q.t==='single')return `${CIR[q.a]} ${q.o[q.a]}`;
+  if(q.t==='multi')return q.a.map(i=>q.mk?q.mk[i]:CIR[i]).join(', ');
+  if(q.t==='ox')return q.it.map((it,i)=>`(${i+1}) ${it[1]?'○':'×'}`).join('  ');
+  return q.a.map((w,i)=>q.a.length>1?`${q.lb[i]} ${w}`:w).join(', ');
+}
+function check(){
+  const q=Q[run.cur];let ok;
+  if(q.t==='single')ok=sel===q.a;
+  else if(q.t==='multi')ok=sel.length===q.a.length&&q.a.every(i=>sel.includes(i));
+  else if(q.t==='ox')ok=q.it.every((it,i)=>sel[i]===it[1]);
+  else ok=q.a.every((w,i)=>sel[i]===w);
+  answered=true;
+  const firstTime=!(run.cur in run.first);
+  if(firstTime)run.first[run.cur]=ok;
+  if(ok)run.solved.add(run.cur);else run.retry.push(run.cur);
+  if(q.t==='single'||q.t==='multi'){const right=q.t==='single'?[q.a]:q.a;
+    document.querySelectorAll('.op').forEach(o=>{const i=+o.dataset.i;if(right.includes(i))o.classList.add('right');else if(o.classList.contains('sel'))o.classList.add('wrong')})}
+  if(q.t==='ox')document.querySelectorAll('.oxb').forEach(b=>{const it=q.it[+b.dataset.r];if((b.dataset.v==='1')===it[1])b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong')});
+  ok?sfx.ok():sfx.no();
+  setTimeout(()=>{
+    $('#fbCh').innerHTML=ok?bisaek('happy'):tori('conf');
+    const h=$('#fbH');h.textContent=ok?(run.round>1?'이번엔 정답!':['정답이야!','역사 조각 획득!','훌륭해!'][run.cur%3]):'아쉬워요!';h.className=ok?'ok':'no';
+    $('#fbAn').textContent='정답: '+ansText(q);$('#fbE').textContent=q.e;
+    $('#fbR').textContent=ok?'':'이 문제는 마지막에 한 번 더 만나요.';
+    $('#fb').classList.add('on');
+  },500);
+}
+$('#fbNext').onclick=()=>{sfx.tap();$('#fb').classList.remove('on');nextQ()};
+$('#qHome').onclick=()=>{sfx.tap();run.practice?certScreen():mapScreen()};
+
+function finishStage(){
+  if(run.practice){sfx.win();return talk([['b','happy','틀렸던 문제를 모두 다시 풀었어! 이제 진짜 고려 박사야.']],'title',certScreen)}
+  const st=run.st,n=st.qs.length,c=st.qs.filter(q=>run.first[q]).length;
+  const stars=c===n?3:c/n>=.6?2:1;
+  const prev=G.done[st.id];G.done[st.id]={stars:Math.max(stars,prev?prev.stars:0)};
+  st.qs.forEach(q=>{if(!(q in G.first))G.first[q]=!!run.first[q]});save();
+  talk(st.end,st.bg,()=>{
+    sfx.win();$('#clH').textContent=`${st.name} 복원 완료!`;
+    $('#clS').innerHTML='★'.repeat(stars)+`<i>${'★'.repeat(3-stars)}</i>`;
+    $('#clB').innerHTML=badge(st)+`<span>‘${st.badge}’ 배지</span>`;
+    $('#clP').textContent=`역사 조각 ${n}개를 되찾았어요. 처음에 맞힌 문제 ${c} / ${n}`;
+    $('#clear').classList.add('on');
+  });
+}
+$('#clBtn').onclick=()=>{sfx.tap();$('#clear').classList.remove('on');mapScreen()};
+
+/* 보스전 */
+let B=null,timer=null;
+const BOSS_IN=[['k','normal','뭐야, 역사 조각을 다 모았다고? 그럼 내 O/X 퀴즈를 이겨 봐라!'],['b','normal','맞히면 까먹깨비 체력이 줄어들어. 기회는 하트 세 개!'],['t','happy','지금까지 배운 걸 떠올리면 이길 수 있어!']];
+function startBoss(){talk(BOSS_IN,'boss',()=>{B={hp:10,hearts:3,pool:shuffle(OXP.slice()),cur:null,n:0};show('boss');$('#bossBg').innerHTML=scene('boss');bossDraw('normal');bossNext()},['t','b','k'])}
+function bossDraw(m){$('#bossC').innerHTML=kkam(m);$('#bHp').style.width=B.hp*10+'%';$('#bHearts').innerHTML='♥'.repeat(B.hearts)+`<i>${'♥'.repeat(3-B.hearts)}</i>`}
+function bossNext(){
+  if(!B.pool.length)B.pool=shuffle(OXP.slice());
+  B.cur=B.pool.pop();B.n++;
+  $('#bLb').textContent=`까먹깨비의 문제 ${B.n}`;$('#bTx').textContent=B.cur[0];
+  $('#bRes').classList.remove('on');$('#bOx').style.visibility='visible';
+  let t=20;const bar=$('#bTm');bar.style.width='100%';clearInterval(timer);
+  timer=setInterval(()=>{t-=.1;bar.style.width=Math.max(0,t/20*100)+'%';if(t<=0)bossAns(null)},100);
+}
+function bossAns(v){
+  clearInterval(timer);const ok=v===B.cur[1];
+  $('#bOx').style.visibility='hidden';
+  if(ok){B.hp--;sfx.ok();bossDraw('hurt');const c=$('#bossC');c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')}
+  else{B.hearts--;sfx.no();bossDraw('happy')}
+  $('#bRh').textContent=ok?'명중! 까먹깨비가 휘청거려요!':v===null?'시간이 다 됐어요!':'으악, 틀렸어요!';
+  $('#bRh').style.color=ok?'var(--celD)':'var(--red)';
+  $('#bRp').textContent=`정답은 ${B.cur[1]?'O':'X'}. ${B.cur[2]}`;
+  $('#bRes').classList.add('on');
+}
+$('#bOx').onclick=e=>{const b=e.target.closest('button');if(b)bossAns(b.dataset.v==='1')};
+$('#bNext').onclick=()=>{sfx.tap();
+  if(B.hp<=0){G.boss=true;save();sfx.win();return talk([['k','hurt','으아악! 역사를 이렇게 잘 기억하다니... 다신 안 지울게!'],['b','happy','해냈어! 고려의 역사가 모두 돌아왔어!'],['t','happy','우리 탐험대 최고야! 인증서를 받으러 가자!']],'title',certScreen,['t','b','k'])}
+  if(B.hearts<=0)return talk([['k','happy','크크크, 하트가 다 떨어졌지롱!'],['b','normal','괜찮아, 설명을 떠올리면서 다시 도전하자!']],'boss',startBoss,['t','b','k']);
+  bossDraw('normal');bossNext()};
+
+/* 인증서 */
+function certScreen(){
+  show('cert');$('#certBg').innerHTML=scene('title');
+  const nums=Object.keys(Q).map(Number);
+  const right=nums.filter(n=>G.first[n]).length;
+  $('#cScore').innerHTML=`${right*5}<small>점 / 100</small>`;
+  $('#cName').value=G.name||'';
+  $('#cBdg').innerHTML=STAGES.filter(s=>G.done[s.id]).map(badge).join('');
+  const wrong=nums.filter(n=>n in G.first&&!G.first[n]);
+  $('#cNote').innerHTML=`<h3>오답 노트 (${wrong.length}문제)</h3>`+(wrong.length?wrong.map(n=>`<div class="wn"><b>문제 ${n}</b> ${Q[n].q.replace(/<[^>]+>/g,'')}<br>정답: <em>${ansText(Q[n])}</em><br>${Q[n].e}</div>`).join(''):'<div class="wn">처음 도전에 모든 문제를 맞혔어요! 완벽해요.</div>');
+  $('#cReview').hidden=!wrong.length;$('#cReset').textContent='처음부터 다시';
+}
+$('#cName').oninput=e=>{G.name=e.target.value;save()};
+$('#cMap').onclick=()=>{sfx.tap();mapScreen()};
+$('#cReview').onclick=()=>{sfx.tap();const w=Object.keys(Q).map(Number).filter(n=>n in G.first&&!G.first[n]);
+  startStage({id:'review',name:'오답',title:'다시 풀기',bg:'title',qs:w,intro:[['b','normal','처음에 틀렸던 문제를 다시 풀어 보자. 점수는 바뀌지 않아!']]},true)};
+$('#cReset').onclick=()=>{const b=$('#cReset');if(b.textContent==='처음부터 다시'){b.textContent='정말? 한 번 더!';return}G={done:{},first:{},boss:false,name:G.name};save();titleScreen()};
+
+titleScreen();
+}
+</script>
+</body>
+</html>
