@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- 아이폰 사파리 '홈 화면에 추가' 시 네이티브 앱처럼 보이게 하는 메타 태그 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="용돈기입장" />
+  <meta name="theme-color" content="#FFE4EC" />
+  <title>용돈 기입장</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-0{bottom:0}.left-1\/2{left:50%}.right-3\.5{right:.875rem}.right-4{right:1rem}.top-1\/2{top:50%}.top-4{top:1rem}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-3\.5{height:.875rem}.h-8{height:2rem}.h-full{height:100%}.max-h-\[420px\]{max-height:420px}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-8{width:2rem}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-md{max-width:28rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.break-keep{word-break:keep-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-b-\[32px\]{border-bottom-right-radius:32px;border-bottom-left-radius:32px}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#7C5DFA\]{--tw-border-opacity:1;border-color:rgb(124 93 250/var(--tw-border-opacity,1))}.border-\[\#9AE6B4\]{--tw-border-opacity:1;border-color:rgb(154 230 180/var(--tw-border-opacity,1))}.border-\[\#B2F5EA\]{--tw-border-opacity:1;border-color:rgb(178 245 234/var(--tw-border-opacity,1))}.border-\[\#C4B5FD\]{--tw-border-opacity:1;border-color:rgb(196 181 253/var(--tw-border-opacity,1))}.border-\[\#D1FAE5\]{--tw-border-opacity:1;border-color:rgb(209 250 229/var(--tw-border-opacity,1))}.border-\[\#DDD6FE\]{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-\[\#FBB6CE\]{--tw-border-opacity:1;border-color:rgb(251 182 206/var(--tw-border-opacity,1))}.border-\[\#FF759F\]{--tw-border-opacity:1;border-color:rgb(255 117 159/var(--tw-border-opacity,1))}.border-\[\#FFB6CE\]{--tw-border-opacity:1;border-color:rgb(255 182 206/var(--tw-border-opacity,1))}.border-\[\#FFC2D6\]{--tw-border-opacity:1;border-color:rgb(255 194 214/var(--tw-border-opacity,1))}.border-\[\#FFD6E5\]{--tw-border-opacity:1;border-color:rgb(255 214 229/var(--tw-border-opacity,1))}.border-\[\#FFE0EB\]{--tw-border-opacity:1;border-color:rgb(255 224 235/var(--tw-border-opacity,1))}.border-\[\#FFE4EC\]{--tw-border-opacity:1;border-color:rgb(255 228 236/var(--tw-border-opacity,1))}.border-\[\#FFEBF1\]{--tw-border-opacity:1;border-color:rgb(255 235 241/var(--tw-border-opacity,1))}.border-\[\#FFF0F5\]{--tw-border-opacity:1;border-color:rgb(255 240 245/var(--tw-border-opacity,1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246/var(--tw-border-opacity,1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-\[\#059669\]{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-\[\#38B2AC\]{--tw-bg-opacity:1;background-color:rgb(56 178 172/var(--tw-bg-opacity,1))}.bg-\[\#4A3B47\]{--tw-bg-opacity:1;background-color:rgb(74 59 71/var(--tw-bg-opacity,1))}.bg-\[\#7C3AED\]{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-\[\#7C5DFA\]{--tw-bg-opacity:1;background-color:rgb(124 93 250/var(--tw-bg-opacity,1))}.bg-\[\#C6F6D5\]{--tw-bg-opacity:1;background-color:rgb(198 246 213/var(--tw-bg-opacity,1))}.bg-\[\#D1FAE5\]{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-\[\#E0F2FE\]{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-\[\#E11D48\]{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-\[\#E8F8F5\]{--tw-bg-opacity:1;background-color:rgb(232 248 245/var(--tw-bg-opacity,1))}.bg-\[\#F0FFF4\]{--tw-bg-opacity:1;background-color:rgb(240 255 244/var(--tw-bg-opacity,1))}.bg-\[\#F3E8FF\]{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-\[\#F5F3FF\]{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-\[\#FED7E2\]{--tw-bg-opacity:1;background-color:rgb(254 215 226/var(--tw-bg-opacity,1))}.bg-\[\#FEF3C7\]{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-\[\#FF759F\]{--tw-bg-opacity:1;background-color:rgb(255 117 159/var(--tw-bg-opacity,1))}.bg-\[\#FFE4EC\]{--tw-bg-opacity:1;background-color:rgb(255 228 236/var(--tw-bg-opacity,1))}.bg-\[\#FFF0F5\]{--tw-bg-opacity:1;background-color:rgb(255 240 245/var(--tw-bg-opacity,1))}.bg-\[\#FFF5F7\]{--tw-bg-opacity:1;background-color:rgb(255 245 247/var(--tw-bg-opacity,1))}.bg-\[\#FFF5F8\]{--tw-bg-opacity:1;background-color:rgb(255 245 248/var(--tw-bg-opacity,1))}.bg-\[\#FFF8FA\]{--tw-bg-opacity:1;background-color:rgb(255 248 250/var(--tw-bg-opacity,1))}.bg-\[\#FFF9FB\]{--tw-bg-opacity:1;background-color:rgb(255 249 251/var(--tw-bg-opacity,1))}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/25{background-color:hsla(0,0%,100%,.25)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-\[\#8B5CF6\]{--tw-gradient-from:#8b5cf6 var(--tw-gradient-from-position);--tw-gradient-to:rgba(139,92,246,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#A78BFA\]{--tw-gradient-from:#a78bfa var(--tw-gradient-from-position);--tw-gradient-to:rgba(167,139,250,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#E6FFFA\]{--tw-gradient-from:#e6fffa var(--tw-gradient-from-position);--tw-gradient-to:rgba(230,255,250,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#F3E8FF\]{--tw-gradient-from:#f3e8ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(243,232,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#FF8FB1\]{--tw-gradient-from:#ff8fb1 var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,143,177,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#FFD6E5\]{--tw-gradient-from:#ffd6e5 var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,214,229,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#FFF0F6\]{--tw-gradient-from:#fff0f6 var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,240,246,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-\[\#FFE8F0\]{--tw-gradient-to:rgba(255,232,240,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#ffe8f0 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#EBF4FF\]{--tw-gradient-to:#ebf4ff var(--tw-gradient-to-position)}.to-\[\#EBF8FF\]{--tw-gradient-to:#ebf8ff var(--tw-gradient-to-position)}.to-\[\#EC4899\]{--tw-gradient-to:#ec4899 var(--tw-gradient-to-position)}.to-\[\#F3E8FF\]{--tw-gradient-to:#f3e8ff var(--tw-gradient-to-position)}.to-\[\#F472B6\]{--tw-gradient-to:#f472b6 var(--tw-gradient-to-position)}.to-\[\#FF759F\]{--tw-gradient-to:#ff759f var(--tw-gradient-to-position)}.to-\[\#FFF8FA\]{--tw-gradient-to:#fff8fa var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pr-1{padding-right:.25rem}.pr-8{padding-right:2rem}.pt-2{padding-top:.5rem}.pt-3\.5{padding-top:.875rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-\[\#0284C7\]{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-\[\#059669\]{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-\[\#0D9488\]{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.text-\[\#22543D\]{--tw-text-opacity:1;color:rgb(34 84 61/var(--tw-text-opacity,1))}.text-\[\#2C7A7B\]{--tw-text-opacity:1;color:rgb(44 122 123/var(--tw-text-opacity,1))}.text-\[\#2D3748\]{--tw-text-opacity:1;color:rgb(45 55 72/var(--tw-text-opacity,1))}.text-\[\#2F855A\]{--tw-text-opacity:1;color:rgb(47 133 90/var(--tw-text-opacity,1))}.text-\[\#3D2C3A\]{--tw-text-opacity:1;color:rgb(61 44 58/var(--tw-text-opacity,1))}.text-\[\#4A3B47\]{--tw-text-opacity:1;color:rgb(74 59 71/var(--tw-text-opacity,1))}.text-\[\#4A5568\]{--tw-text-opacity:1;color:rgb(74 85 104/var(--tw-text-opacity,1))}.text-\[\#5B4696\]{--tw-text-opacity:1;color:rgb(91 70 150/var(--tw-text-opacity,1))}.text-\[\#6B5465\]{--tw-text-opacity:1;color:rgb(107 84 101/var(--tw-text-opacity,1))}.text-\[\#6D28D9\]{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-\[\#7A6374\]{--tw-text-opacity:1;color:rgb(122 99 116/var(--tw-text-opacity,1))}.text-\[\#7C3AED\]{--tw-text-opacity:1;color:rgb(124 58 237/var(--tw-text-opacity,1))}.text-\[\#7C5DFA\]{--tw-text-opacity:1;color:rgb(124 93 250/var(--tw-text-opacity,1))}.text-\[\#8E7686\]{--tw-text-opacity:1;color:rgb(142 118 134/var(--tw-text-opacity,1))}.text-\[\#9C7A8E\]{--tw-text-opacity:1;color:rgb(156 122 142/var(--tw-text-opacity,1))}.text-\[\#B45309\]{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-\[\#B83280\]{--tw-text-opacity:1;color:rgb(184 50 128/var(--tw-text-opacity,1))}.text-\[\#BE185D\]{--tw-text-opacity:1;color:rgb(190 24 93/var(--tw-text-opacity,1))}.text-\[\#D53F8C\]{--tw-text-opacity:1;color:rgb(213 63 140/var(--tw-text-opacity,1))}.text-\[\#D6457B\]{--tw-text-opacity:1;color:rgb(214 69 123/var(--tw-text-opacity,1))}.text-\[\#D97706\]{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-\[\#E05286\]{--tw-text-opacity:1;color:rgb(224 82 134/var(--tw-text-opacity,1))}.text-\[\#E11D48\]{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-\[\#FF5C8D\]{--tw-text-opacity:1;color:rgb(255 92 141/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow-\[0_-4px_20px_rgba\(255\2c 182\2c 206\2c 0\.18\)\]{--tw-shadow:0 -4px 20px rgba(255,182,206,.18);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color)}.shadow-\[0_-4px_20px_rgba\(255\2c 182\2c 206\2c 0\.18\)\],.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:bg-\[\#6D4DF2\]:hover{--tw-bg-opacity:1;background-color:rgb(109 77 242/var(--tw-bg-opacity,1))}.hover\:bg-\[\#DCFCE7\]:hover{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F55B8A\]:hover{--tw-bg-opacity:1;background-color:rgb(245 91 138/var(--tw-bg-opacity,1))}.hover\:bg-\[\#FF759F\]:hover{--tw-bg-opacity:1;background-color:rgb(255 117 159/var(--tw-bg-opacity,1))}.hover\:bg-\[\#FFE4EC\]:hover{--tw-bg-opacity:1;background-color:rgb(255 228 236/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-red-400:hover{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-\[\#8B5CF6\]:focus{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.focus\:border-\[\#FF759F\]:focus{--tw-border-opacity:1;border-color:rgb(255 117 159/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:items-center{align-items:center}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #FFF8FA;
+      color: #4A3B47;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .font-cute {
+      font-family: 'Jua', sans-serif;
+    }
+    .pastel-shadow {
+      box-shadow: 0 8px 20px -4px rgba(244, 143, 177, 0.18);
+    }
+    .btn-bounce {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+    .btn-bounce:active {
+      transform: scale(0.95);
+    }
+    /* 스크롤바 숨김 처리 (깔끔한 앱 느낌) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floaty 3s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    /* 부모님(확인 전용) 화면에서는 기록 버튼을 숨김 */
+    body.parent .child-only { display: none !important; }
+    body:not(.parent) .parent-only { display: none !important; }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 select-none">
+
+  <!-- 상단 알림 토스트 메시지 -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- 메인 앱 컨테이너 (아이폰 화면 최적화) -->
+  <div class="max-w-md mx-auto min-h-screen bg-[#FFF8FA] relative">
+    
+    <!-- 1. 상단 헤더 및 실시간 잔액 대시보드 -->
+    <header class="bg-gradient-to-b from-[#FFD6E5] via-[#FFE8F0] to-[#FFF8FA] pt-6 pb-4 px-5 rounded-b-[32px]">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <!-- 귀여운 토끼 마스코트 SVG -->
+          <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm border-2 border-[#FFB6CE] animate-float">
+            <svg viewBox="0 0 100 100" class="w-10 h-10">
+              <!-- 토끼 귀 -->
+              <ellipse cx="36" cy="24" rx="8" ry="20" fill="#FFFFFF" stroke="#FF8FB1" stroke-width="4"/>
+              <ellipse cx="36" cy="24" rx="4" ry="13" fill="#FFC2D6"/>
+              <ellipse cx="64" cy="24" rx="8" ry="20" fill="#FFFFFF" stroke="#FF8FB1" stroke-width="4"/>
+              <ellipse cx="64" cy="24" rx="4" ry="13" fill="#FFC2D6"/>
+              <!-- 얼굴 -->
+              <circle cx="50" cy="58" r="28" fill="#FFFFFF" stroke="#FF8FB1" stroke-width="4"/>
+              <!-- 볼터치 -->
+              <ellipse cx="34" cy="62" rx="5" ry="3" fill="#FF9EBB" opacity="0.7"/>
+              <ellipse cx="66" cy="62" rx="5" ry="3" fill="#FF9EBB" opacity="0.7"/>
+              <!-- 눈 & 코 & 입 -->
+              <circle cx="40" cy="54" r="3" fill="#4A3B47"/>
+              <circle cx="60" cy="54" r="3" fill="#4A3B47"/>
+              <path d="M47 60 Q50 63 53 60" stroke="#FF759F" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M45 65 Q50 69 55 65" stroke="#4A3B47" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- 반짝이 동전 -->
+              <circle cx="76" cy="76" r="13" fill="#FFE066" stroke="#F59F00" stroke-width="3"/>
+              <text x="76" y="81" font-size="13" font-weight="bold" text-anchor="middle" fill="#D97706">₩</text>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="whitespace-nowrap text-xs font-bold px-2 py-0.5 rounded-full bg-white/80 text-[#E05286]">매주 일요일 +5,000원</span>
+              <span id="sync-badge" class="hidden"></span>
+            </div>
+            <h1 id="app-title" class="font-cute text-2xl text-[#4A3B47] tracking-wide mt-0.5">용돈 기입장</h1>
+          </div>
+        </div>
+        <!-- 부모님 공유 빠른 버튼 -->
+        <button onclick="openShareModal()" class="btn-bounce bg-white/90 hover:bg-white text-[#D6457B] p-2.5 rounded-2xl shadow-sm border border-[#FFC2D6] flex flex-col items-center justify-center" title="엄마 아빠와 공유">
+          <span class="text-lg leading-none">💌</span>
+          <span class="text-[10px] font-bold mt-0.5">공유</span>
+        </button>
+      </div>
+
+      <!-- 현재 최종 잔액 카드 -->
+      <div class="bg-white rounded-3xl p-5 pastel-shadow border-2 border-[#FFE0EB] relative overflow-hidden">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-xs font-bold text-[#9C7A8E] flex items-center gap-1">
+              <span>💰 현재 최종 잔액</span>
+            </p>
+            <div class="font-cute text-4xl text-[#3D2C3A] mt-1 tracking-tight" id="total-balance">0원</div>
+          </div>
+          <button onclick="addWeeklyAllowance()" class="child-only btn-bounce bg-gradient-to-r from-[#FF8FB1] to-[#FF759F] text-white text-xs font-bold px-3.5 py-2.5 rounded-2xl shadow-sm flex items-center gap-1">
+            <span>📅 일요일 용돈</span>
+            <span class="bg-white/25 px-1.5 py-0.5 rounded-lg">+5,000</span>
+          </button>
+        </div>
+
+        <!-- 저축 성공 보너스 점수 게이지 (100점 목표) -->
+        <div class="mt-4 pt-3.5 border-t border-[#FFF0F5]">
+          <div class="flex justify-between items-center text-xs mb-1.5">
+            <span class="font-bold text-[#7C5DFA] flex items-center gap-1">
+              🌟 저축 성공 보너스 점수
+            </span>
+            <span class="font-cute text-sm text-[#7C5DFA]">
+              <span id="bonus-points">0</span> / 100점
+            </span>
+          </div>
+          <div class="w-full h-3.5 bg-[#F3E8FF] rounded-full overflow-hidden p-0.5">
+            <div id="bonus-bar" class="h-full bg-gradient-to-r from-[#A78BFA] to-[#F472B6] rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <div class="flex justify-between items-center mt-2">
+            <p class="text-[11px] text-[#8E7686]">지출 유혹을 참으면 +10점! 100점 달성 시 특별 수당!</p>
+            <button id="claim-bonus-btn" onclick="claimBonusReward()" disabled
+              class="child-only text-xs font-bold px-3 py-1.5 rounded-xl transition-all bg-gray-100 text-gray-400 cursor-not-allowed">
+              🎁 특별 수당 받기 (+2,000원)
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 탭 컨텐츠 영역 -->
+    <main class="px-4 pt-2">
+
+      <!-- [TAB 1] 오늘의 미션 (22종 + 특별 미션 직접 기입) -->
+      <section id="tab-missions" class="space-y-4 animate-pop">
+        
+        <!-- 특별 미션 직접 기입 카드 -->
+        <div class="bg-gradient-to-br from-[#F3E8FF] to-[#EBF4FF] rounded-3xl p-4 border-2 border-white pastel-shadow">
+          <h2 class="font-cute text-lg text-[#5B4696] flex items-center gap-1.5 mb-2.5">
+            <span>✏️ 미션·수입 직접 입력하기</span>
+          </h2>
+          <div class="space-y-2">
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="selectMissionCat('study')" data-cat="study" class="mission-cat-btn bg-[#7C5DFA] border border-[#7C5DFA] text-white text-xs font-bold py-2 rounded-xl whitespace-nowrap">학습 📖</button>
+              <button type="button" onclick="selectMissionCat('chore')" data-cat="chore" class="mission-cat-btn bg-white/70 border border-[#DDD6FE] text-gray-600 text-xs font-bold py-2 rounded-xl whitespace-nowrap">집안일 🧹</button>
+              <button type="button" onclick="selectMissionCat('eco')" data-cat="eco" class="mission-cat-btn bg-white/70 border border-[#DDD6FE] text-gray-600 text-xs font-bold py-2 rounded-xl whitespace-nowrap">재활용 ♻️</button>
+              <button type="button" onclick="selectMissionCat('etc')" data-cat="etc" class="mission-cat-btn bg-white/70 border border-[#DDD6FE] text-gray-600 text-xs font-bold py-2 rounded-xl whitespace-nowrap">기타 ✨</button>
+            </div>
+            <input type="text" id="custom-mission-title" maxlength="100" placeholder="무엇을 했나요? (예: 수학 문제집 5쪽 풀기)" 
+              class="w-full bg-white/90 text-sm px-3.5 py-2.5 rounded-2xl border border-[#DDD6FE] focus:outline-none focus:border-[#8B5CF6]" />
+            <div class="flex gap-2">
+              <div class="relative flex-1">
+                <input type="number" id="custom-mission-amount" placeholder="받은 금액 (예: 1500)" step="100" min="0"
+                  class="w-full bg-white/90 text-sm px-3.5 py-2.5 rounded-2xl border border-[#DDD6FE] focus:outline-none focus:border-[#8B5CF6] pr-8" />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">원</span>
+              </div>
+              <button onclick="addCustomMission()" class="btn-bounce bg-[#7C5DFA] hover:bg-[#6D4DF2] text-white font-bold text-sm px-5 py-2.5 rounded-2xl shadow-sm whitespace-nowrap">
+                + 수입 기록
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카테고리 필터 버튼 -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <button onclick="filterMissions('all')" data-filter="all" class="mission-filter-btn active bg-[#FF759F] text-white text-xs font-bold px-3.5 py-2 rounded-full whitespace-nowrap shadow-sm">
+            전체 22종
+          </button>
+          <button onclick="filterMissions('study')" data-filter="study" class="mission-filter-btn bg-white text-[#6B5465] text-xs font-bold px-3.5 py-2 rounded-full whitespace-nowrap border border-[#FFE0EB]">
+            📖 학습 미션
+          </button>
+          <button onclick="filterMissions('basic')" data-filter="basic" class="mission-filter-btn bg-white text-[#6B5465] text-xs font-bold px-3.5 py-2 rounded-full whitespace-nowrap border border-[#FFE0EB]">
+            🌱 기초 집안일 (500원)
+          </button>
+          <button onclick="filterMissions('diligent')" data-filter="diligent" class="mission-filter-btn bg-white text-[#6B5465] text-xs font-bold px-3.5 py-2 rounded-full whitespace-nowrap border border-[#FFE0EB]">
+            💪 성실 집안일 (1,000원)
+          </button>
+          <button onclick="filterMissions('special')" data-filter="special" class="mission-filter-btn bg-white text-[#6B5465] text-xs font-bold px-3.5 py-2 rounded-full whitespace-nowrap border border-[#FFE0EB]">
+            👑 특별 노작 (2~3천원)
+          </button>
+          <button onclick="filterMissions('eco')" data-filter="eco" class="mission-filter-btn bg-white text-[#6B5465] text-xs font-bold px-3.5 py-2 rounded-full whitespace-nowrap border border-[#FFE0EB]">
+            ♻️ 재활용·생활수입
+          </button>
+        </div>
+
+        <!-- 22종 미션 리스트 컨테이너 -->
+        <div id="missions-list" class="space-y-2.5 pb-4">
+          <!-- JS로 렌더링됨 -->
+        </div>
+      </section>
+
+      <!-- [TAB 2] 소비 & 선택지 챌린지 -->
+      <section id="tab-spending" class="hidden space-y-5 animate-pop">
+        
+        <!-- 선택지(분기점) 챌린지 카드 -->
+        <div class="bg-gradient-to-br from-[#E6FFFA] to-[#EBF8FF] rounded-3xl p-4 border-2 border-white pastel-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#38B2AC] text-white">💡 오늘의 선택지 챌린지</span>
+            <button onclick="nextScenario()" class="text-xs font-bold text-[#2C7A7B] bg-white/80 px-2.5 py-1 rounded-xl border border-[#B2F5EA] btn-bounce">
+              🔄 다른 상황 보기
+            </button>
+          </div>
+          
+          <div class="bg-white/90 rounded-2xl p-4 mt-2 border border-[#B2F5EA]">
+            <div class="flex items-start gap-2.5">
+              <span id="scenario-emoji" class="text-3xl">🍬</span>
+              <p id="scenario-text" class="text-sm font-medium text-[#2D3748] leading-relaxed">
+                하굣길에 친구가 편의점에서 2,500원짜리 신상 젤리를 사 먹자고 유혹합니다. 어떻게 할까요?
+              </p>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-2 mt-4">
+              <button onclick="chooseOptionA()" class="btn-bounce text-left p-3 rounded-2xl bg-[#FFF5F7] hover:bg-[#FFE4EC] border border-[#FBB6CE] flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-[#D53F8C] block">[선택 A] 욕구 충족하기</span>
+                  <span id="scenario-optA-label" class="text-xs text-[#4A5568]">같이 사 먹는다</span>
+                </div>
+                <span id="scenario-optA-badge" class="text-xs font-bold bg-[#FED7E2] text-[#B83280] px-2.5 py-1 rounded-xl whitespace-nowrap">
+                  -2,500원 지출
+                </span>
+              </button>
+
+              <button onclick="chooseOptionB()" class="btn-bounce text-left p-3 rounded-2xl bg-[#F0FFF4] hover:bg-[#DCFCE7] border border-[#9AE6B4] flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-[#2F855A] block">[선택 B] 지혜롭게 참기</span>
+                  <span id="scenario-optB-label" class="text-xs text-[#4A5568]">집에 있는 간식을 먹기로 하고 참는다</span>
+                </div>
+                <span class="text-xs font-bold bg-[#C6F6D5] text-[#22543D] px-2.5 py-1 rounded-xl whitespace-nowrap">
+                  0원 + 보너스 10점!
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 개인 지출 직접 기록 칸 -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-[#FFE0EB] pastel-shadow">
+          <h2 class="font-cute text-lg text-[#D6457B] flex items-center gap-1.5 mb-3">
+            <span>🛍️ 내가 쓴 용돈 직접 기록하기</span>
+          </h2>
+          
+          <!-- 지출 카테고리 선택 -->
+          <div class="grid grid-cols-4 gap-1.5 mb-3" id="expense-categories">
+            <button type="button" onclick="selectExpenseCat(this, '간식 🍦')" class="exp-cat-btn active bg-[#FFE4EC] border-2 border-[#FF759F] text-[#B83280] text-xs font-bold py-2 rounded-xl">
+              간식 🍦
+            </button>
+            <button type="button" onclick="selectExpenseCat(this, '문구/완구 ✏️')" class="exp-cat-btn bg-gray-50 border border-gray-200 text-gray-600 text-xs font-bold py-2 rounded-xl">
+              문구/완구 ✏️
+            </button>
+            <button type="button" onclick="selectExpenseCat(this, '친구선물 🎁')" class="exp-cat-btn bg-gray-50 border border-gray-200 text-gray-600 text-xs font-bold py-2 rounded-xl">
+              친구선물 🎁
+            </button>
+            <button type="button" onclick="selectExpenseCat(this, '기타 🧸')" class="exp-cat-btn bg-gray-50 border border-gray-200 text-gray-600 text-xs font-bold py-2 rounded-xl">
+              기타 🧸
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <input type="text" id="expense-title" placeholder="어디에 사용했나요? (예: 떡볶이, 스티커)" 
+              class="w-full bg-[#FFF9FB] text-sm px-4 py-3 rounded-2xl border border-[#FFC2D6] focus:outline-none focus:border-[#FF759F]" />
+            
+            <div class="flex gap-2">
+              <div class="relative flex-1">
+                <input type="number" id="expense-amount" placeholder="사용한 금액" step="100" min="0"
+                  class="w-full bg-[#FFF9FB] text-sm px-4 py-3 rounded-2xl border border-[#FFC2D6] focus:outline-none focus:border-[#FF759F] pr-8" />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">원</span>
+              </div>
+              <button onclick="addPersonalExpense()" class="btn-bounce bg-[#FF759F] hover:bg-[#F55B8A] text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-sm whitespace-nowrap">
+                - 지출 기록
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- [TAB 3] 용돈 기입 내역 & 부모님 실시간 공유 -->
+      <section id="tab-history" class="hidden space-y-4 animate-pop">
+        
+        <!-- 부모님 공유 배너 -->
+        <div id="parent-banner" class="parent-only bg-gradient-to-r from-[#E6FFFA] to-[#EBF8FF] rounded-3xl p-4 border-2 border-white pastel-shadow">
+          <h3 class="font-cute text-base text-[#2C7A7B]">👀 엄마·아빠 확인 화면</h3>
+          <p id="last-activity" class="text-xs text-[#4A5568] mt-0.5">기록이 올라오면 여기에 바로 나타나요.</p>
+        </div>
+        <div class="child-only bg-gradient-to-r from-[#FFF0F6] to-[#F3E8FF] rounded-3xl p-4 border-2 border-white pastel-shadow flex items-center justify-between">
+          <div>
+            <h3 class="font-cute text-base text-[#4A3B47]">👨‍👩‍👧 엄마·아빠와 실시간 공유</h3>
+            <p class="text-xs text-[#7A6374] mt-0.5">기록하면 엄마·아빠 폰에도 바로 보여요!</p>
+          </div>
+          <button onclick="openShareModal()" class="btn-bounce bg-white text-[#7C5DFA] font-bold text-xs px-3.5 py-2.5 rounded-2xl shadow-sm border border-[#DDD6FE]">
+            공유 / 연동 설정
+          </button>
+        </div>
+
+        <!-- 요약 통계 (총 수입 / 총 지출) -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white rounded-2xl p-3.5 border border-[#D1FAE5] flex items-center justify-between">
+            <span class="text-xs font-bold text-[#059669]">📈 총 모은 돈</span>
+            <span id="total-income-sum" class="font-cute text-base text-[#059669]">0원</span>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-[#FFE4EC] flex items-center justify-between">
+            <span class="text-xs font-bold text-[#E11D48]">📉 총 쓴 돈</span>
+            <span id="total-expense-sum" class="font-cute text-base text-[#E11D48]">0원</span>
+          </div>
+        </div>
+
+        <!-- 거래 내역 리스트 -->
+        <div class="bg-white rounded-3xl p-4 border border-[#FFE0EB] pastel-shadow">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-cute text-lg text-[#4A3B47]">📒 최근 용돈 기입 내역</h2>
+            <span id="history-count" class="text-xs font-bold text-gray-400">총 0건</span>
+          </div>
+          <div id="transaction-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- 하단 네비게이션 바 (아이폰 엄지손가락 터치 최적화) -->
+    <nav class="child-only fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-[#FFE0EB] px-4 py-2 flex justify-around items-center z-40 rounded-t-3xl shadow-[0_-4px_20px_rgba(255,182,206,0.18)]">
+      <button onclick="switchTab('missions')" id="nav-missions" class="nav-btn active flex flex-col items-center py-1.5 px-4 rounded-2xl text-[#FF5C8D] bg-[#FFF0F5]">
+        <span class="text-xl">🐰</span>
+        <span class="text-[11px] font-bold mt-0.5">미션·수입</span>
+      </button>
+      <button onclick="switchTab('spending')" id="nav-spending" class="nav-btn flex flex-col items-center py-1.5 px-4 rounded-2xl text-gray-400">
+        <span class="text-xl">🍬</span>
+        <span class="text-[11px] font-bold mt-0.5">지출·선택지</span>
+      </button>
+      <button onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center py-1.5 px-4 rounded-2xl text-gray-400">
+        <span class="text-xl">📒</span>
+        <span class="text-[11px] font-bold mt-0.5">기입장·공유</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- 부모님 공유 및 실시간 동기화 설정 모달 -->
+  <div id="share-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+        <h3 class="font-cute text-xl text-[#4A3B47]">💌 엄마·아빠와 용돈 기입장 공유</h3>
+        <button onclick="closeShareModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-4 mt-4">
+        <!-- 1. 가족 연결: 아직 연결 전 -->
+        <div id="setup-box" class="bg-[#F5F3FF] p-4 rounded-2xl border border-[#DDD6FE]">
+          <h4 class="font-bold text-sm text-[#6D28D9] mb-1">🔗 가족 폰 연결하기</h4>
+          <div id="paste-link-box">
+            <p class="text-xs text-gray-600 mb-2 leading-relaxed">아빠가 보내준 <b>가족 링크</b>가 있으면 붙여넣어 주세요.</p>
+            <div class="flex gap-2 mb-3">
+              <input type="text" id="family-link-input" placeholder="받은 링크 붙여넣기" autocapitalize="off" autocorrect="off"
+                class="min-w-0 flex-1 bg-white text-xs px-3 py-2.5 rounded-xl border border-[#C4B5FD] focus:outline-none" />
+              <button onclick="connectWithPastedLink()" class="btn-bounce bg-[#7C5DFA] text-white text-xs font-bold px-4 py-2.5 rounded-xl whitespace-nowrap">연결</button>
+            </div>
+          </div>
+          <details id="setup-details" class="bg-white/70 rounded-xl p-3">
+            <summary class="text-xs font-bold text-[#6D28D9] cursor-pointer">처음 설정하기 (아빠가 한 번만)</summary>
+            <input type="text" id="child-name-input" placeholder="아이 이름 (예: 홍길동)" maxlength="12"
+              class="w-full bg-white text-xs px-3 py-2.5 rounded-xl border border-[#C4B5FD] mt-3 mb-2 focus:outline-none" />
+            <input type="url" id="firebase-url-input" placeholder="Firebase 데이터베이스 주소 (https://...)" autocapitalize="off" autocorrect="off"
+              class="w-full bg-white text-xs px-3 py-2.5 rounded-xl border border-[#C4B5FD] mb-2 focus:outline-none" />
+            <button id="make-link-btn" onclick="makeFamilyLinks()" class="btn-bounce w-full bg-[#7C5DFA] text-white text-xs font-bold py-2.5 rounded-xl">가족 링크 만들기</button>
+            <p id="setup-msg" class="text-xs text-[#B83280] mt-2 leading-relaxed"></p>
+          </details>
+        </div>
+
+        <!-- 1-2. 가족 링크 (설정 완료 후) -->
+        <div id="links-box" class="hidden bg-[#F5F3FF] p-4 rounded-2xl border border-[#DDD6FE]">
+          <h4 class="font-bold text-sm text-[#6D28D9] mb-1">🔗 가족 링크</h4>
+          <p id="sync-detail" class="text-xs text-gray-600 mb-3 leading-relaxed"></p>
+          <div class="space-y-2">
+            <button onclick="shareFamilyLink('c')" class="btn-bounce w-full bg-[#FF759F] text-white text-xs font-bold py-3 rounded-xl">🐰 아이용 링크 보내기 (기록하는 폰)</button>
+            <button onclick="shareFamilyLink('p')" class="btn-bounce w-full bg-[#7C5DFA] text-white text-xs font-bold py-3 rounded-xl">👀 엄마·아빠용 링크 보내기 (확인 전용)</button>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-2 leading-relaxed">링크를 가진 사람은 기록을 볼 수 있으니 가족에게만 보내세요.</p>
+        </div>
+
+        <!-- 2. 카톡/문자 리포트 -->
+        <div class="bg-[#FFF8FA] p-4 rounded-2xl border border-[#FFD6E5]">
+          <h4 class="font-bold text-sm text-[#D6457B] mb-1">📤 용돈 현황 글로 보내기</h4>
+          <p class="text-xs text-gray-600 mb-3">현재 잔액, 보너스 점수, 최근 기록을 정리해 카톡이나 문자로 보냅니다.</p>
+          <button onclick="shareSummaryReport()" class="btn-bounce w-full bg-[#FF759F] text-white font-bold text-sm py-3 rounded-2xl shadow-sm">
+            용돈 현황 보내기
+          </button>
+        </div>
+
+        <!-- 3. 백업 / 복원 / 초기화 -->
+        <div class="bg-gray-50 p-3.5 rounded-2xl">
+          <div class="flex items-center justify-between">
+            <span class="whitespace-nowrap text-xs font-bold text-gray-600">데이터 관리</span>
+            <div class="flex gap-2">
+              <button onclick="copyBackupCode()" class="text-xs bg-white border border-gray-200 px-2.5 py-1.5 rounded-xl whitespace-nowrap font-bold text-gray-700">백업복사</button>
+              <button onclick="toggleRestore()" class="child-only text-xs bg-white border border-gray-200 px-2.5 py-1.5 rounded-xl whitespace-nowrap font-bold text-gray-700">복원</button>
+              <button onclick="confirmResetData()" class="child-only text-xs bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-xl whitespace-nowrap font-bold text-red-600">초기화</button>
+            </div>
+          </div>
+          <div id="restore-box" class="hidden mt-3">
+            <textarea id="restore-input" rows="3" placeholder="복사해 둔 백업 코드를 붙여넣어 주세요" class="w-full bg-white text-xs px-3 py-2 rounded-xl border border-gray-200 focus:outline-none"></textarea>
+            <button onclick="restoreBackup()" class="btn-bounce w-full bg-[#7C5DFA] text-white text-xs font-bold py-2.5 rounded-xl mt-1">기존 기록에 합치기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 삭제/초기화 확인 커스텀 모달 (alert/confirm 대체) -->
+  <div id="confirm-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 text-center animate-pop">
+      <div class="text-3xl mb-2">🥺</div>
+      <h4 id="confirm-title" class="font-cute text-lg text-[#4A3B47] mb-1">정말 삭제할까요?</h4>
+      <p id="confirm-desc" class="text-xs text-gray-500 mb-4">삭제하면 잔액도 함께 다시 계산됩니다.</p>
+      <div class="flex gap-2">
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-2xl bg-gray-100 text-gray-600 font-bold text-xs">취소</button>
+        <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-2xl bg-[#FF759F] text-white font-bold text-xs">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 용돈 기입장 - 핵심 데이터 및 상태 관리
+     * ============================================================================
+     */
+
+    // 1. 심부름 및 추가 수입 미션 22종 데이터
+    const MISSIONS_DATA = [
+      // 학습 미션 - 4종
+      { id: 's1', cat: 'study', badge: '학습 미션', icon: '📖', title: '책 1권 읽기', reward: 500 },
+      { id: 's2', cat: 'study', badge: '학습 미션', icon: '✍️', title: '받아쓰기 연습', reward: 500 },
+      { id: 's3', cat: 'study', badge: '학습 미션', icon: '☎️', title: '전화 영어 수업', reward: 500 },
+      { id: 's4', cat: 'study', badge: '학습 미션', icon: '💯', title: '문제집 1권 종료', reward: 2000 },
+
+      // 기초 집안일 (500원) - 5종
+      { id: 'm1', cat: 'basic', badge: '기초 집안일', icon: '🍽️', title: '식사 전후 식탁 닦고 수저 놓기', reward: 500 },
+      { id: 'm2', cat: 'basic', badge: '기초 집안일', icon: '👟', title: '현관에 흩어진 가족 신발 가지런히 정리하기', reward: 500 },
+      { id: 'm3', cat: 'basic', badge: '기초 집안일', icon: '🧴', title: '다 마신 페트병 라벨 떼고 분리수거함 비우기', reward: 500 },
+      { id: 'm4', cat: 'basic', badge: '기초 집안일', icon: '🌱', title: '화분에 물 주고 마른 잎 떼어내기', reward: 500 },
+      { id: 'm5', cat: 'basic', badge: '기초 집안일', icon: '📦', title: '택배 상자 뜯어서 종이류로 접어 배출하기', reward: 500 },
+
+      // 성실 집안일 (1,000원) - 4종
+      { id: 'm6', cat: 'diligent', badge: '성실 집안일', icon: '🫧', title: '저녁 식사 후 설거지 돕기 (또는 식기세척기 정리)', reward: 1000 },
+      { id: 'm7', cat: 'diligent', badge: '성실 집안일', icon: '👕', title: '건조기에서 나온 빨래 종류별로 개기', reward: 1000 },
+      { id: 'm8', cat: 'diligent', badge: '성실 집안일', icon: '🧹', title: '거실과 내 방 청소기 돌리기', reward: 1000 },
+      { id: 'm9', cat: 'diligent', badge: '성실 집안일', icon: '💆', title: '엄마·아빠 어깨 10분 동안 주물러 드리기', reward: 1000 },
+
+      // 특별 노작 미션 (2,000원~3,000원) - 3종
+      { id: 'm10', cat: 'special', badge: '특별 노작', icon: '🚿', title: '주말에 부모님과 함께 화장실 물청소하기', reward: 2000 },
+      { id: 'm11', cat: 'special', badge: '특별 노작', icon: '🪟', title: '베란다 창틀 먼지 닦고 정리하기', reward: 2000 },
+      { id: 'm12', cat: 'special', badge: '특별 노작', icon: '🚗', title: '부모님 자동차 실내 청소 및 세차 돕기', reward: 3000 },
+
+      // 자원 재활용 & 비정기 생활 수입 - 6종
+      { id: 'm13', cat: 'eco', badge: '자원 재활용', icon: '🍾', title: '빈 병 모아서 마트 빈병 보증금 환급받기', reward: 1000 },
+      { id: 'm14', cat: 'eco', badge: '자원 재활용', icon: '🥛', title: '우유팩 깨끗이 씻어 말린 뒤 수거함 배출하기', reward: 500 },
+      { id: 'm15', cat: 'eco', badge: '나눔·정리', icon: '📚', title: '다 읽은 책이나 작아진 옷 정리해 나눔 준비하기', reward: 1500 },
+      { id: 'm16', cat: 'eco', badge: '비정기 용돈', icon: '🧸', title: '안 쓰는 장난감·학용품 닦아서 제자리에 정리하기', reward: 1000 },
+      { id: 'm17', cat: 'eco', badge: '효도 미션', icon: '📞', title: '할머니·할아버지께 안부 전화드리고 말벗 해드리기', reward: 1000 },
+      { id: 'm18', cat: 'eco', badge: '가족 도우미', icon: '🎒', title: '주말 가족 나들이 짐 챙기기 및 뒷정리 돕기', reward: 2000 }
+    ];
+
+    // 2. 선택지(분기점) 챌린지 시나리오 데이터
+    const SCENARIOS = [
+      {
+        emoji: '🍬',
+        text: '하굣길에 친구가 편의점에서 2,500원짜리 신상 젤리를 사 먹자고 유혹합니다. 어떻게 할까요?',
+        optALabel: '같이 사 먹는다 (욕구 충족)',
+        optACost: 2500,
+        optAItem: '편의점 신상 젤리',
+        optBLabel: '집에 있는 간식을 먹기로 하고 참는다'
+      },
+      {
+        emoji: '✏️',
+        text: '문구점 앞에 귀여운 캐릭터 볼펜(2,000원)이 새로 나왔어요! 필통에 아직 멀쩡한 펜이 많은데 어떡할까요?',
+        optALabel: '너무 귀여우니까 바로 산다',
+        optACost: 2000,
+        optAItem: '캐릭터 볼펜 구매',
+        optBLabel: '지금 있는 펜을 다 쓸 때까지 참는다'
+      },
+      {
+        emoji: '🧋',
+        text: '더운 오후, 친구들과 달콤한 슬러시(1,500원)를 마시러 가자고 합니다. 물병에 시원한 물이 있다면?',
+        optALabel: '친구 따라 슬러시를 사 먹는다',
+        optACost: 1500,
+        optAItem: '달콤한 슬러시 간식',
+        optBLabel: '내 물병의 시원한 물을 마시며 돈을 아낀다'
+      },
+      {
+        emoji: '🧸',
+        text: '인형뽑기 기계 안에 딱 하나 남은 키링이 보여요! 한 판에 1,000원인데 도전해 볼까요?',
+        optALabel: '한 판만 도전해 본다',
+        optACost: 1000,
+        optAItem: '인형뽑기 한 판',
+        optBLabel: '안 뽑힐 수도 있으니 내 저금통을 지킨다'
+      },
+      {
+        emoji: '🍩',
+        text: '배가 살짝 고픈 저녁 시간 전, 빵집에서 맛있는 도넛(2,000원) 냄새가 솔솔 납니다!',
+        optALabel: '참지 못하고 도넛을 사 먹는다',
+        optACost: 2000,
+        optAItem: '빵집 도넛 간식',
+        optBLabel: '조금만 참고 엄마가 해주시는 맛있는 저녁을 먹는다'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 가족 연결 설정 & 실시간 동기화 (Firebase Realtime Database REST 스트리밍)
+     *  - 가족 링크(#d=...) 안에 데이터베이스 주소, 비밀 코드, 이름, 역할이 들어 있음
+     *  - 기록은 1건씩 따로 저장하므로 여러 기기가 서로 덮어쓰지 않음
+     *  - 인터넷이 끊겨도 기록은 폰에 남고, 다시 연결되면 자동 전송됨
+     * ============================================================================
+     */
+    const CFG_KEY = 'allowance_v2_cfg';
+    const BONUS_CLAIM_CATEGORY = '특별 수당';
+    const ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
+    const DB_RE = /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|[a-z0-9-]+\.firebasedatabase\.app)$/;
+
+    let cfg = null;      // { u: DB주소, k: 비밀코드, n: 아이 이름, r: 'c'(아이) | 'p'(부모) }
+    let cloud = {};      // 서버에서 확인된 기록 { id: 기록 }
+    let outbox = [];     // 아직 서버에 못 보낸 변경 [{ op: 'put'|'del'|'clear', id, tx }]
+    let stream = null;
+    let lastEventAt = 0;
+    let firstSnapshot = true;
+    let flushing = false;
+    let syncState = 'connecting'; // connecting | online | denied
+
+    let currentMissionFilter = 'all';
+    let currentScenarioIdx = 0;
+    let selectedExpenseCategory = '간식 🍦';
+
+    const isParent = () => !!cfg && cfg.r === 'p';
+    const storeKey = () => 'allowance_v2_data_' + (cfg ? cfg.k : 'local');
+    const appTitle = () => (cfg && cfg.n ? cfg.n + '의 ' : '') + '용돈 기입장';
+    const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+    function readStore(key) {
+      try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+    }
+    function writeStore(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); }
+      catch (e) { console.error('로컬 저장 오류:', e); }
+    }
+    const persist = () => writeStore(storeKey(), { cloud, outbox });
+
+    /** 가족 링크 만들기 / 읽기 */
+    function encodeCfg(c) {
+      const bytes = new TextEncoder().encode(JSON.stringify(c));
+      return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function decodeCfg(text) {
+      const m = /#d=([A-Za-z0-9_-]+)/.exec(text || '');
+      if (!m) return null;
+      try {
+        const bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+        const c = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0))));
+        if (!DB_RE.test(c.u) || !/^[a-z0-9]{24,64}$/.test(c.k) || !['c', 'p'].includes(c.r)) return null;
+        return { u: c.u, k: c.k, n: String(c.n || '').slice(0, 12), r: c.r };
+      } catch (e) { return null; }
+    }
+    const familyLink = role => location.href.split('#')[0] + '#d=' + encodeCfg({ ...cfg, r: role });
+
+    /** 초기화 */
+    function initApp() {
+      cfg = decodeCfg(location.hash) || decodeCfg('#d=' + (readStore(CFG_KEY) || ''));
+      if (cfg) {
+        writeStore(CFG_KEY, encodeCfg(cfg));
+        // '홈 화면에 추가'할 때 가족 정보가 주소에 함께 저장되도록 유지
+        history.replaceState(null, '', '#d=' + encodeCfg(cfg));
+      }
+
+      const saved = readStore(storeKey());
+      if (saved) {
+        cloud = cleanAll(saved.cloud);
+        outbox = Array.isArray(saved.outbox) ? saved.outbox : [];
+      }
+      // 연결 전에 이 폰에 적어 둔 기록은 연결 후 자동으로 올림
+      if (cfg && !isParent()) {
+        const local = readStore('allowance_v2_data_local');
+        if (local && Array.isArray(local.outbox) && local.outbox.length) {
+          outbox = outbox.concat(local.outbox);
+          persist();
+          localStorage.removeItem('allowance_v2_data_local');
+        }
+      }
+
+      document.body.classList.toggle('parent', isParent());
+      document.title = appTitle();
+      document.getElementById('app-title').textContent = appTitle();
+      document.querySelector('meta[name="apple-mobile-web-app-title"]').content = appTitle().replace(/ /g, '');
+      document.getElementById('setup-box').classList.toggle('hidden', !!cfg);
+      document.getElementById('links-box').classList.toggle('hidden', !cfg);
+
+      renderMissions();
+      renderScenario();
+      updateDashboard();
+      if (isParent()) switchTab('history');
+
+      if (cfg) {
+        openStream();
+        flushOutbox();
+        setInterval(keepSyncAlive, 15000);
+        window.addEventListener('online', () => { openStream(); flushOutbox(); });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) { openStream(); flushOutbox(); }
+        });
+      } else {
+        openShareModal();
+      }
+      try {
+        if (sessionStorage.getItem('allowance_open_share')) {
+          sessionStorage.removeItem('allowance_open_share');
+          if (isParent()) openShareModal(); // 설정 직후 링크 보내기 화면을 바로 보여줌
+        }
+      } catch (e) { /* 무시 */ }
+      renderSyncBadge();
+    }
+
+    /** 기록 1건 검사 (잘못된 값이 화면을 깨뜨리지 않도록) */
+    function cleanTx(id, t) {
+      if (!ID_RE.test(id) || !t || typeof t !== 'object') return null;
+      const amount = Number(t.amount);
+      if (!['income', 'expense', 'bonus'].includes(t.type) || !Number.isFinite(amount) || amount < 0) return null;
+      return {
+        type: t.type,
+        title: String(t.title || '').slice(0, 100),
+        amount: Math.round(amount),
+        icon: String(t.icon || '').slice(0, 8),
+        category: String(t.category || '').slice(0, 20),
+        ts: Number(t.ts) || Number((/^tx_(\d{13})/.exec(id) || [])[1]) || Date.now()
+      };
+    }
+    function cleanAll(obj) {
+      const out = {};
+      Object.entries(obj || {}).forEach(([id, t]) => {
+        const c = cleanTx(id, t);
+        if (c) out[id] = c;
+      });
+      return out;
+    }
+
+    function applyOp(map, o) {
+      if (o.op === 'clear') Object.keys(map).forEach(k => delete map[k]);
+      else if (o.op === 'del') delete map[o.id];
+      else map[o.id] = o.tx;
+    }
+
+    /** 현재 기록 목록 (서버 기록 + 아직 전송 중인 기록), 최신순 */
+    function getTransactions() {
+      const map = { ...cloud };
+      outbox.forEach(o => applyOp(map, o));
+      return Object.entries(map)
+        .map(([id, t]) => ({ id, ...t }))
+        .sort((a, b) => b.ts - a.ts || (a.id < b.id ? 1 : -1));
+    }
+
+    /** 보너스 점수는 기록에서 계산 (참기 1회 +10점, 특별 수당 1회 -100점) */
+    function getBonusPoints(txs = getTransactions()) {
+      const pts = txs.reduce((sum, t) =>
+        sum + (t.type === 'bonus' ? 10 : t.category === BONUS_CLAIM_CATEGORY ? -100 : 0), 0);
+      return Math.max(0, pts);
+    }
+
+    /** 기록 추가 / 삭제 / 전체 초기화 */
+    function enqueue(op) {
+      if (isParent()) return;
+      outbox.push(op);
+      persist();
+      updateDashboard();
+      renderSyncBadge();
+      flushOutbox();
+    }
+    function addRecord(tx) {
+      const ts = Date.now();
+      const id = 'tx_' + ts + '_' + Math.random().toString(36).slice(2, 8);
+      enqueue({ op: 'put', id, tx: cleanTx(id, { ...tx, ts }) });
+    }
+    const removeRecord = id => enqueue({ op: 'del', id });
+    const clearRecords = () => enqueue({ op: 'clear' });
+
+    const dbUrl = (path = '') => `${cfg.u}/families/${cfg.k}/tx${path}.json`;
+
+    /** 밀린 기록을 순서대로 서버에 전송 */
+    async function flushOutbox() {
+      if (!cfg || isParent() || flushing) return;
+      flushing = true;
+      try {
+        while (outbox.length) {
+          const o = outbox[0];
+          const res = await fetch(dbUrl(o.op === 'clear' ? '' : '/' + o.id), {
+            method: o.op === 'put' ? 'PUT' : 'DELETE',
+            body: o.op === 'put' ? JSON.stringify(o.tx) : undefined
+          });
+          if (!res.ok) {
+            if (res.status === 401 || res.status === 403) syncState = 'denied';
+            break;
+          }
+          applyOp(cloud, o);
+          outbox.shift();
+          persist();
+        }
+      } catch (e) {
+        // 인터넷 끊김: 기록은 폰에 남아 있고 나중에 다시 전송
+      }
+      flushing = false;
+      renderSyncBadge();
+    }
+
+    /** 실시간 수신 */
+    function openStream() {
+      if (stream) stream.close();
+      lastEventAt = Date.now();
+      const es = stream = new EventSource(dbUrl());
+      const alive = () => {
+        lastEventAt = Date.now();
+        if (syncState !== 'online') { syncState = 'online'; renderSyncBadge(); }
+      };
+      es.addEventListener('keep-alive', alive);
+      es.addEventListener('put', e => { alive(); receive(JSON.parse(e.data), false); });
+      es.addEventListener('patch', e => { alive(); receive(JSON.parse(e.data), true); });
+      es.addEventListener('cancel', () => { es.close(); syncState = 'denied'; renderSyncBadge(); });
+      es.onerror = () => {
+        if (es !== stream) return;
+        if (syncState !== 'denied') syncState = 'connecting';
+        renderSyncBadge();
+        if (es.readyState === EventSource.CLOSED) checkAccess();
+      };
+    }
+
+    async function checkAccess() {
+      try {
+        const res = await fetch(dbUrl() + '?shallow=true');
+        if (res.status === 401 || res.status === 403) { syncState = 'denied'; renderSyncBadge(); }
+      } catch (e) { /* 오프라인 */ }
+    }
+
+    function keepSyncAlive() {
+      if (document.hidden) return;
+      if (!stream || stream.readyState === EventSource.CLOSED || Date.now() - lastEventAt > 50000) openStream();
+      flushOutbox();
+    }
+
+    function receive(msg, isPatch) {
+      const before = new Set(getTransactions().map(t => t.id));
+      const id = msg.path.slice(1);
+      if (msg.path === '/') {
+        if (!isPatch) cloud = {};
+        Object.entries(msg.data || {}).forEach(([k, v]) => {
+          const c = cleanTx(k, v);
+          if (c) cloud[k] = c; else delete cloud[k];
+        });
+      } else if (!id.includes('/')) {
+        const c = cleanTx(id, msg.data);
+        if (c) cloud[id] = c; else delete cloud[id];
+      } else {
+        openStream(); // 예상 밖의 부분 변경: 전체를 다시 받음
+        return;
+      }
+      persist();
+      updateDashboard();
+
+      const added = getTransactions().filter(t => !before.has(t.id));
+      if (isParent() && added.length && !(firstSnapshot && before.size === 0)) {
+        const t = added[0];
+        const amt = t.type === 'bonus' ? '보너스 +10점'
+          : (t.type === 'expense' ? '-' : '+') + t.amount.toLocaleString() + '원';
+        showToast(added.length === 1 ? `🔔 ${t.title} (${amt})` : `🔔 새 기록 ${added.length}건이 올라왔어요!`, t.type);
+      }
+      firstSnapshot = false;
+    }
+
+    /** 연결 상태 표시 */
+    function renderSyncBadge() {
+      const badge = document.getElementById('sync-badge');
+      const detail = document.getElementById('sync-detail');
+      if (!cfg) { badge.className = 'hidden'; return; }
+      const base = 'text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ';
+      let color = 'bg-[#FEF3C7] text-[#B45309]', label = '연결 중…', text = '인터넷 연결을 기다리고 있어요. 기록은 이 폰에 안전하게 저장돼요.';
+      if (syncState === 'denied') {
+        color = 'bg-red-50 text-red-600'; label = '⚠ 연결 안 됨';
+        text = 'Firebase 규칙 때문에 접근이 막혔어요. 규칙을 다시 확인해 주세요. 기록은 이 폰에 남아 있어요.';
+      } else if (outbox.length) {
+        label = `전송 대기 ${outbox.length}건`;
+      } else if (syncState === 'online') {
+        color = 'bg-[#D1FAE5] text-[#059669]'; label = '● 실시간';
+        text = isParent() ? '아이 폰의 기록이 실시간으로 보입니다.' : '기록하면 엄마·아빠 폰에 바로 보입니다.';
+      }
+      badge.className = base + color;
+      badge.textContent = label;
+      detail.textContent = text;
+    }
+
+    /** 처음 설정: 주소와 규칙을 점검하고 가족 링크 생성 */
+    async function makeFamilyLinks() {
+      const msg = document.getElementById('setup-msg');
+      const btn = document.getElementById('make-link-btn');
+      const name = document.getElementById('child-name-input').value.trim();
+      let u = '';
+      try { u = new URL(document.getElementById('firebase-url-input').value.trim()).origin; } catch (e) { /* 아래에서 안내 */ }
+      if (!DB_RE.test(u)) {
+        msg.textContent = '주소를 확인해 주세요. firebaseio.com 또는 firebasedatabase.app 으로 끝나는 주소여야 해요.';
+        return;
+      }
+      const chars = 'abcdefghijkmnpqrstuvwxyz23456789'; // 32자
+      const k = Array.from(crypto.getRandomValues(new Uint8Array(28)), b => chars[b % 32]).join('');
+      btn.disabled = true;
+      msg.textContent = '연결을 확인하는 중…';
+      try {
+        const open = await fetch(`${u}/.json?shallow=true`);
+        if (open.ok) {
+          msg.textContent = '지금은 누구나 데이터를 볼 수 있는 상태예요. Firebase의 "규칙" 탭에 안내받은 규칙을 붙여넣고 게시한 뒤 다시 눌러 주세요.';
+          return;
+        }
+        const test = `${u}/families/${k}/tx/tx_test.json`;
+        const put = await fetch(test, { method: 'PUT', body: JSON.stringify({ type: 'bonus', title: 'test', amount: 0, ts: 1 }) });
+        const del = put.ok && await fetch(test, { method: 'DELETE' });
+        if (!put.ok || !del.ok) {
+          msg.textContent = put.status === 404
+            ? '데이터베이스를 찾을 수 없어요. 주소를 다시 확인해 주세요.'
+            : 'Firebase 규칙이 아직 적용되지 않았어요. "규칙" 탭에 안내받은 규칙을 붙여넣고 게시해 주세요.';
+          return;
+        }
+      } catch (e) {
+        msg.textContent = '데이터베이스에 연결하지 못했어요. 주소와 인터넷 연결을 확인해 주세요.';
+        return;
+      } finally {
+        btn.disabled = false;
+      }
+      // 설정한 폰(아빠)은 확인 전용으로 연결
+      goToFamily({ u, k, n: name, r: 'p' });
+    }
+
+    function goToFamily(c) {
+      writeStore(CFG_KEY, encodeCfg(c));
+      try { sessionStorage.setItem('allowance_open_share', '1'); } catch (e) { /* 무시 */ }
+      history.replaceState(null, '', '#d=' + encodeCfg(c));
+      location.reload();
+    }
+
+    function connectWithPastedLink() {
+      const c = decodeCfg(document.getElementById('family-link-input').value.trim());
+      if (!c) { showToast('가족 링크가 아니에요. 전체를 다시 복사해 주세요.', 'warn'); return; }
+      goToFamily(c);
+    }
+
+    function shareFamilyLink(role) {
+      const url = familyLink(role);
+      const title = appTitle() + (role === 'c' ? ' (기록용)' : ' (엄마·아빠 확인용)');
+      if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+      } else {
+        copyTextToClipboard(url);
+        showToast('🔗 링크가 복사되었어요! 카톡에 붙여넣기 하세요.', 'income');
+      }
+    }
+
+    /** 백업 코드 복원 (같은 기록은 중복되지 않음) */
+    function toggleRestore() {
+      document.getElementById('restore-box').classList.toggle('hidden');
+    }
+    function restoreBackup() {
+      const input = document.getElementById('restore-input');
+      let list = null;
+      try { list = JSON.parse(input.value).transactions; } catch (e) { /* 아래에서 안내 */ }
+      if (!Array.isArray(list)) { showToast('백업 코드가 올바르지 않아요.', 'warn'); return; }
+      const have = new Set(getTransactions().map(t => t.id));
+      let count = 0;
+      list.forEach(t => {
+        const c = t && cleanTx(String(t.id), t);
+        if (c && !have.has(t.id)) {
+          have.add(t.id);
+          outbox.push({ op: 'put', id: t.id, tx: c });
+          count++;
+        }
+      });
+      persist();
+      updateDashboard();
+      flushOutbox();
+      input.value = '';
+      toggleRestore();
+      closeShareModal();
+      showToast(`기록 ${count}건을 불러왔어요.`, 'income');
+    }
+
+    // 열려 있는 화면에서 다른 가족 링크로 바뀌면 새로 시작
+    window.addEventListener('hashchange', () => { if (decodeCfg(location.hash)) location.reload(); });
+
+    /**
+     * 현재 날짜 및 시간 포맷팅
+     */
+    function formatDate(ts) {
+      const now = new Date(ts);
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const dayName = days[now.getDay()];
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return `${m}월 ${d}일 (${dayName}) ${hh}:${mm}`;
+    }
+
+    /**
+     * 화면 상단 잔액, 보너스 게이지, 기입 내역 자동 업데이트
+     */
+    function updateDashboard() {
+      let totalIncome = 0;
+      let totalExpense = 0;
+
+      const txs = getTransactions();
+      txs.forEach(tx => {
+        if (tx.type === 'expense') totalExpense += tx.amount;
+        else totalIncome += tx.amount;
+      });
+
+      const balance = totalIncome - totalExpense;
+
+      document.getElementById('total-balance').textContent = (balance < 0 ? '-' : '') + Math.abs(balance).toLocaleString() + '원';
+      document.getElementById('total-income-sum').textContent = '+' + totalIncome.toLocaleString() + '원';
+      document.getElementById('total-expense-sum').textContent = '-' + totalExpense.toLocaleString() + '원';
+
+      // 보너스 점수 게이지 업데이트
+      const pts = getBonusPoints(txs);
+      document.getElementById('bonus-points').textContent = pts;
+      const percent = Math.min(100, (pts / 100) * 100);
+      document.getElementById('bonus-bar').style.width = percent + '%';
+
+      const claimBtn = document.getElementById('claim-bonus-btn');
+      if (pts >= 100) {
+        claimBtn.disabled = false;
+        claimBtn.className = 'child-only btn-bounce text-xs font-bold px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] text-white shadow-sm animate-bounce cursor-pointer';
+      } else {
+        claimBtn.disabled = true;
+        claimBtn.className = 'child-only text-xs font-bold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-400 cursor-not-allowed';
+      }
+
+      renderTransactions(txs);
+    }
+
+    /**
+     * 22종 미션 렌더링
+     */
+    function renderMissions() {
+      const container = document.getElementById('missions-list');
+      const filtered = currentMissionFilter === 'all'
+        ? MISSIONS_DATA
+        : MISSIONS_DATA.filter(m => m.cat === currentMissionFilter);
+
+      container.innerHTML = filtered.map(m => {
+        let badgeColor = 'bg-[#E8F8F5] text-[#0D9488]';
+        if (m.cat === 'study') badgeColor = 'bg-[#FFE4EC] text-[#BE185D]';
+        if (m.cat === 'diligent') badgeColor = 'bg-[#FEF3C7] text-[#D97706]';
+        if (m.cat === 'special') badgeColor = 'bg-[#F3E8FF] text-[#7C3AED]';
+        if (m.cat === 'eco') badgeColor = 'bg-[#E0F2FE] text-[#0284C7]';
+
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-[#FFE4EC] flex items-center justify-between gap-3 shadow-xs">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#FFF5F8] flex items-center justify-center text-2xl shrink-0">
+                ${m.icon}
+              </div>
+              <div class="min-w-0">
+                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md ${badgeColor} mb-0.5">
+                  ${m.badge}
+                </span>
+                <p class="text-xs sm:text-sm font-medium text-[#3D2C3A] leading-snug break-keep">
+                  ${m.title}
+                </p>
+              </div>
+            </div>
+            <button onclick="completeMission('${m.id}')" 
+              class="btn-bounce shrink-0 bg-[#FFF0F5] hover:bg-[#FF759F] text-[#E05286] hover:text-white border border-[#FFC2D6] font-cute text-sm px-3.5 py-2 rounded-2xl transition-colors">
+              +${m.reward.toLocaleString()}원
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterMissions(cat) {
+      currentMissionFilter = cat;
+      // 아래 목록에서 고른 항목에 맞춰 직접 입력 항목도 함께 바꿈
+      if (cat !== 'all') selectMissionCat({ study: 'study', eco: 'eco' }[cat] || 'chore');
+      document.querySelectorAll('.mission-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.className = 'mission-filter-btn active bg-[#FF759F] text-white text-xs font-bold px-3.5 py-2 rounded-full whitespace-nowrap shadow-sm';
+        } else {
+          btn.className = 'mission-filter-btn bg-white text-[#6B5465] text-xs font-bold px-3.5 py-2 rounded-full whitespace-nowrap border border-[#FFE0EB]';
+        }
+      });
+      renderMissions();
+    }
+
+    /**
+     * 미션 완료 및 수입 기록
+     */
+    function completeMission(missionId) {
+      const mission = MISSIONS_DATA.find(m => m.id === missionId);
+      if (!mission) return;
+
+      addRecord({
+        type: 'income',
+        title: mission.title,
+        amount: mission.reward,
+        icon: mission.icon,
+        category: mission.badge
+      });
+
+      showToast(`🎉 미션 성공! +${mission.reward.toLocaleString()}원이 들어왔어요!`, 'income');
+    }
+
+    /**
+     * 매주 일요일 정기 용돈 (+5,000원)
+     */
+    function addWeeklyAllowance() {
+      addRecord({
+        type: 'income',
+        title: '일요일 정기 용돈 받기',
+        amount: 5000,
+        icon: '📅',
+        category: '정기 용돈'
+      });
+
+      showToast('🐰 일요일 정기 용돈 +5,000원이 입금되었어요!', 'income');
+    }
+
+    /**
+     * 특별 미션 / 비정기 수입 직접 입력
+     */
+    const CUSTOM_CATS = {
+      study: { name: '학습', icon: '📖', example: '수학 문제집 5쪽 풀기' },
+      chore: { name: '집안일', icon: '🧹', example: '내 방 책상 정리하기' },
+      eco: { name: '재활용', icon: '♻️', example: '헌 옷 수거함에 넣기' },
+      etc: { name: '기타', icon: '✨', example: '할머니께 받은 용돈' }
+    };
+    let selectedMissionCat = 'study';
+
+    function selectMissionCat(key) {
+      selectedMissionCat = key;
+      document.querySelectorAll('.mission-cat-btn').forEach(b => {
+        b.className = b.dataset.cat === key
+          ? 'mission-cat-btn bg-[#7C5DFA] border border-[#7C5DFA] text-white text-xs font-bold py-2 rounded-xl whitespace-nowrap'
+          : 'mission-cat-btn bg-white/70 border border-[#DDD6FE] text-gray-600 text-xs font-bold py-2 rounded-xl whitespace-nowrap';
+      });
+      document.getElementById('custom-mission-title').placeholder = `무엇을 했나요? (예: ${CUSTOM_CATS[key].example})`;
+    }
+
+    function addCustomMission() {
+      const titleInput = document.getElementById('custom-mission-title');
+      const amountInput = document.getElementById('custom-mission-amount');
+
+      const title = titleInput.value.trim();
+      const amount = parseInt(amountInput.value, 10);
+
+      if (!title) {
+        showToast('어떤 활동을 했는지 내용을 적어주세요! ✏️', 'warn');
+        titleInput.focus();
+        return;
+      }
+      if (!amount || amount <= 0) {
+        showToast('받은 금액을 숫자로 입력해 주세요! 💰', 'warn');
+        amountInput.focus();
+        return;
+      }
+
+      addRecord({
+        type: 'income',
+        title: title,
+        amount: amount,
+        icon: CUSTOM_CATS[selectedMissionCat].icon,
+        category: CUSTOM_CATS[selectedMissionCat].name
+      });
+
+      titleInput.value = '';
+      amountInput.value = '';
+      showToast(`✨ '${title}' 완료! +${amount.toLocaleString()}원 기록됨!`, 'income');
+    }
+
+    /**
+     * 선택지(분기점) 챌린지 렌더링 및 선택 로직
+     */
+    function renderScenario() {
+      const sc = SCENARIOS[currentScenarioIdx];
+      document.getElementById('scenario-emoji').textContent = sc.emoji;
+      document.getElementById('scenario-text').textContent = sc.text;
+      document.getElementById('scenario-optA-label').textContent = sc.optALabel;
+      document.getElementById('scenario-optA-badge').textContent = `-${sc.optACost.toLocaleString()}원 지출`;
+      document.getElementById('scenario-optB-label').textContent = sc.optBLabel;
+    }
+
+    function nextScenario() {
+      currentScenarioIdx = (currentScenarioIdx + 1) % SCENARIOS.length;
+      renderScenario();
+    }
+
+    // [선택 A] 지출 발생
+    function chooseOptionA() {
+      const sc = SCENARIOS[currentScenarioIdx];
+      addRecord({
+        type: 'expense',
+        title: `[선택A] ${sc.optAItem}`,
+        amount: sc.optACost,
+        icon: sc.emoji,
+        category: '선택지 지출'
+      });
+
+      showToast(`🛍️ ${sc.optAItem} 구매 (-${sc.optACost.toLocaleString()}원)`, 'expense');
+      nextScenario();
+    }
+
+    // [선택 B] 지출 0원 + 저축 성공 보너스 +10점
+    function chooseOptionB() {
+      addRecord({
+        type: 'bonus',
+        title: '유혹 참기 성공! (보너스 +10점)',
+        amount: 0,
+        icon: '🌟',
+        category: '저축 챌린지'
+      });
+
+      const pts = getBonusPoints();
+      if (pts >= 100) {
+        showToast('🎊 와우! 보너스 100점 달성! 위에서 특별 수당을 받으세요!', 'bonus');
+      } else {
+        showToast(`🌟 대단해요! 지출 0원 & 저축 보너스 +10점 획득! (현재 ${pts}점)`, 'bonus');
+      }
+      nextScenario();
+    }
+
+    /**
+     * 저축 보너스 100점 달성 시 특별 수당 (+2,000원) 수령
+     */
+    function claimBonusReward() {
+      if (getBonusPoints() < 100) return;
+
+      addRecord({
+        type: 'income',
+        title: '🏆 저축 보너스 100점 달성 특별 수당!',
+        amount: 2000,
+        icon: '🎁',
+        category: BONUS_CLAIM_CATEGORY
+      });
+
+      showToast('🎁 축하합니다! 저축 특별 수당 +2,000원이 지급되었어요!', 'income');
+    }
+
+    /**
+     * 개인 지출 직접 기록
+     */
+    function selectExpenseCat(btn, catName) {
+      selectedExpenseCategory = catName;
+      document.querySelectorAll('.exp-cat-btn').forEach(b => {
+        b.className = 'exp-cat-btn bg-gray-50 border border-gray-200 text-gray-600 text-xs font-bold py-2 rounded-xl';
+      });
+      btn.className = 'exp-cat-btn active bg-[#FFE4EC] border-2 border-[#FF759F] text-[#B83280] text-xs font-bold py-2 rounded-xl';
+    }
+
+    function addPersonalExpense() {
+      const titleInput = document.getElementById('expense-title');
+      const amountInput = document.getElementById('expense-amount');
+
+      const title = titleInput.value.trim();
+      const amount = parseInt(amountInput.value, 10);
+
+      if (!title) {
+        showToast('무엇을 샀는지 내역을 적어주세요! ✏️', 'warn');
+        titleInput.focus();
+        return;
+      }
+      if (!amount || amount <= 0) {
+        showToast('사용한 금액을 입력해 주세요! 💸', 'warn');
+        amountInput.focus();
+        return;
+      }
+
+      const iconMatch = selectedExpenseCategory.split(' ')[1] || '🛍️';
+
+      addRecord({
+        type: 'expense',
+        title: title,
+        amount: amount,
+        icon: iconMatch,
+        category: selectedExpenseCategory.split(' ')[0]
+      });
+
+      titleInput.value = '';
+      amountInput.value = '';
+      showToast(`📝 지출 기록 완료! (-${amount.toLocaleString()}원)`, 'expense');
+    }
+
+    /**
+     * 거래 내역 리스트 렌더링
+     */
+    function renderTransactions(txs) {
+      const list = document.getElementById('transaction-list');
+      document.getElementById('history-count').textContent = `총 ${txs.length}건`;
+
+      if (txs.length) {
+        document.getElementById('last-activity').textContent = `마지막 기록: ${formatDate(txs[0].ts)}`;
+      }
+
+      if (txs.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10 text-gray-400">
+            <div class="text-4xl mb-2">🐰</div>
+            <p class="text-xs font-medium">아직 기록된 용돈 내역이 없어요.<span class="child-only"><br/>첫 미션을 완료하거나 일요일 용돈을 받아보세요!</span></p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = txs.map(tx => {
+        let amountHtml = '';
+        if (tx.type === 'income') {
+          amountHtml = `<span class="font-cute text-sm text-[#059669]">+${Number(tx.amount).toLocaleString()}원</span>`;
+        } else if (tx.type === 'expense') {
+          amountHtml = `<span class="font-cute text-sm text-[#E11D48]">-${Number(tx.amount).toLocaleString()}원</span>`;
+        } else {
+          amountHtml = `<span class="font-cute text-xs text-[#7C3AED] bg-[#F3E8FF] px-2 py-0.5 rounded-lg">보너스 +10점</span>`;
+        }
+
+        return `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#FFF9FB] border border-[#FFEBF1]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl shrink-0">${esc(tx.icon || '💰')}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-[#3D2C3A] break-words">${esc(tx.title)}</p>
+                <p class="text-[10px] text-gray-400">${formatDate(tx.ts)} · ${esc(tx.category)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 ml-2">
+              ${amountHtml}
+              <button onclick="askDeleteTx('${tx.id}')" class="child-only text-gray-300 hover:text-red-400 text-xs p-1" title="삭제">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 내역 삭제 확인 및 실행
+     */
+    function askDeleteTx(txId) {
+      openConfirmModal('이 기록을 삭제할까요?', '삭제하면 현재 잔액이 자동으로 다시 계산됩니다.', () => {
+        removeRecord(txId);
+        showToast('기록이 삭제되었습니다.', 'warn');
+      });
+    }
+
+    /**
+     * 하단 탭 전환
+     */
+    function switchTab(tabName) {
+      ['missions', 'spending', 'history'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        const navBtn = document.getElementById('nav-' + t);
+        navBtn.className = 'nav-btn flex flex-col items-center py-1.5 px-4 rounded-2xl text-gray-400';
+      });
+
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const activeBtn = document.getElementById('nav-' + tabName);
+      activeBtn.className = 'nav-btn active flex flex-col items-center py-1.5 px-4 rounded-2xl text-[#FF5C8D] bg-[#FFF0F5]';
+    }
+
+    /**
+     * 부모님 공유 모달 및 기능
+     */
+    function openShareModal() {
+      document.getElementById('share-modal').classList.remove('hidden');
+    }
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.add('hidden');
+    }
+
+    function shareSummaryReport() {
+      const balanceText = document.getElementById('total-balance').textContent;
+      const recent = getTransactions().slice(0, 5).map(t => {
+        const sign = t.type === 'income' ? '+' : (t.type === 'expense' ? '-' : '');
+        const amt = t.type === 'bonus' ? '보너스 +10점' : `${sign}${Number(t.amount).toLocaleString()}원`;
+        return `• ${t.title} (${amt})`;
+      }).join('\n');
+
+      const report = `🐰 [${appTitle()} 현황]\n\n💰 현재 잔액: ${balanceText}\n🌟 저축 보너스 점수: ${getBonusPoints()}/100점\n\n📋 최근 활동 내역:\n${recent || '• 아직 기록이 없어요!'}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: appTitle(),
+          text: report
+        }).catch(() => {});
+      } else {
+        copyTextToClipboard(report);
+        showToast('📋 현황 리포트가 복사되었어요! 카톡창에 붙여넣기 하세요!', 'income');
+      }
+    }
+
+    function copyBackupCode() {
+      copyTextToClipboard(JSON.stringify({ transactions: getTransactions() }));
+      showToast('📋 전체 데이터 백업 코드가 클립보드에 복사되었습니다.', 'income');
+    }
+
+    function confirmResetData() {
+      closeShareModal();
+      openConfirmModal('모든 기록을 초기화할까요?', '모든 가족 폰에서 기록이 지워지고 되돌릴 수 없어요.', () => {
+        clearRecords();
+        showToast('모든 데이터가 초기화되었습니다.', 'warn');
+      });
+    }
+
+    /**
+     * 클립보드 복사 유틸리티 (아이폰 사파리 & iframe 호환)
+     */
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('복사 실패:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * 커스텀 토스트 메시지 & 확인 모달
+     */
+    function showToast(message, type = 'income') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let bgClass = 'bg-[#4A3B47] text-white';
+      if (type === 'income') bgClass = 'bg-[#059669] text-white';
+      if (type === 'expense') bgClass = 'bg-[#E11D48] text-white';
+      if (type === 'bonus') bgClass = 'bg-[#7C3AED] text-white';
+
+      toast.className = `${bgClass} text-xs font-bold px-4 py-3 rounded-2xl shadow-lg text-center animate-pop`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    let confirmCallback = null;
+    function openConfirmModal(title, desc, onYes) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmCallback = onYes;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+    document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirmModal();
+    });
+
+    // 앱 실행 시작
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
