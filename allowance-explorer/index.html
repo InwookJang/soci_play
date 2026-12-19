@@ -44,7 +44,7 @@ button{cursor:pointer;touch-action:manipulation}
 #ph .b{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 #ph .b span:first-child{font-size:14px}
 #bal{font-family:var(--sign);font-size:36px;font-weight:400;line-height:1.15;font-variant-numeric:tabular-nums}
-#goalbar{margin-top:6px;font-size:13px}
+#goalbar{margin-top:6px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px}#peek{border:0;border-radius:8px;background:#ffffff2e;color:#fff;font-size:12.5px;padding:4px 9px;min-height:30px}#peek:hover{background:#ffffff45}#bal.hid{font-size:17px;opacity:.85}
 #goalbar div{height:8px;border-radius:4px;background:#ffffff3d;margin-top:3px;overflow:hidden}#goalbar i{display:block;height:100%;background:var(--sun);transition:width .5s}
 #pv{background:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);flex:1;overflow-y:auto;min-height:0}
 #tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);background:#fff}
@@ -64,6 +64,11 @@ table.led{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var
 .mb{height:12px;border-radius:6px;background:#e8ecf0;overflow:hidden;margin-top:3px}.mb i{display:block;height:100%}
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st div{border:2px dashed #b4bccd;border-radius:50%;aspect-ratio:1;display:grid;place-content:center;text-align:center;font-family:var(--sign);font-size:16px;color:#78819a}
 .st div.on{border:3px solid var(--out);color:var(--out);transform:rotate(-8deg)}
+.lst{list-style:none;padding:0;margin:0;font-family:var(--hand);font-weight:700;font-size:18px;line-height:1.2}
+.lst li{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:center;padding:8px 12px 8px 8px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.lst li.dh2{display:block;background:#e3f2e8;font:500 12.5px var(--body);color:var(--green);padding:5px 12px;position:sticky;top:0}
+.lst .no{font:500 12px var(--body);color:var(--soft);text-align:center}.lst .am{font-variant-numeric:tabular-nums}
+.lst li.new{animation:nw 2.2s}
 /* modal */
 #modal{position:absolute;inset:0;background:#1d2b4f80;display:grid;place-items:center;padding:14px;z-index:5;border-radius:18px}
 .dlg{background:#fff;border-radius:20px;width:min(680px,100%);max-height:100%;overflow:auto;padding:22px 26px 24px}
@@ -104,6 +109,7 @@ fieldset{border:0;padding:0;margin-top:16px}legend,.lb{font-weight:700;margin-bo
 .in{width:100%;border:2px solid #b4bccd;border-radius:10px;padding:10px 13px;font-size:18px;background:#fff}
 .rd{display:flex;gap:9px;flex-wrap:wrap}.rd label{flex:1;min-width:100px;border:2px solid #c3cadb;border-radius:12px;padding:8px 10px;text-align:center;cursor:pointer;font-weight:500;line-height:1.35}
 .rd label:has(:checked){border-color:var(--ink);background:#fff3c4}.rd label:has(:focus-visible){outline:3px solid var(--in)}.rd input{position:absolute;opacity:0;pointer-events:none}.rd small{color:var(--soft);display:block}
+.who{display:grid;grid-template-columns:1.4fr 1fr .7fr 1.3fr;gap:8px}.who span{display:block;font-size:14px;color:var(--soft);margin-bottom:3px}@media(max-width:560px){.who{grid-template-columns:1fr 1fr}}
 .two{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}.two span,.frm span{display:block;font-size:14px;color:var(--soft);margin-bottom:3px}.tip{color:var(--soft);font-size:14px;display:block;margin-top:5px}
 .send{border:3px solid var(--ink);border-radius:16px;padding:18px 20px;margin-top:22px}.send h2{margin-top:0!important}.frm{display:grid;grid-template-columns:90px 90px 1fr auto;gap:10px;align-items:end;margin-top:8px}.frm.c{grid-template-columns:80px 80px 1fr 1fr auto}
 .note{margin-top:12px;font-weight:700}.note.ok{color:#14603a}.note.no{color:var(--out)}
@@ -140,88 +146,25 @@ fieldset{border:0;padding:0;margin-top:16px}legend,.lb{font-weight:700;margin-bo
   </main>
   <aside id="phone" aria-label="나의 용돈 기입장">
     <div id="scr">
-      <div id="ph"><div class="t" id="pname">나의 용돈 기입장</div><div class="b"><span>남은 돈</span><span id="bal">0원</span></div><div id="goalbar"><span></span><div><i></i></div></div></div>
+      <div id="ph"><div class="t" id="pname">나의 용돈 기입장</div><div class="b"><span>남은 돈</span><span id="bal"></span></div><div id="goalbar"><span></span><button id="peek" type="button">남은 돈 확인</button></div></div>
       <div id="pv"></div>
-      <div id="tabs" role="tablist"><button role="tab" data-t="led">기입장</button><button role="tab" data-t="todo">할 일</button><button role="tab" data-t="ana">살펴보기</button></div>
+      <div id="tabs" role="tablist"><button role="tab" data-t="led">기입장</button><button role="tab" data-t="todo">할 일</button><button role="tab" data-t="ana">도장</button></div>
     </div>
   </aside>
 </div>
 <div id="start"></div>
 <div id="rep" hidden></div>
-<script type="text/plain" id="gas">
-/** @OnlyCurrentDoc  이 코드는 이 스프레드시트에만 접근합니다. */
-const CLASS_CODE = '__CODE__';   // 학급 코드 (비워 두면 코드 없이 제출)
-
-const HEAD = ['제출 시각','반','번호','이름','기간(주)','사고 싶은 물건','목표 금액','들어온 돈','나간 돈','남은 돈','목표 달성','현명 점수','행복','필요한 것','원하는 것','나눔','참가비','체험한 영역','유혹 참은 횟수','가장 잘 쓴 돈과 까닭','다시 한다면 쓰지 않을 돈','앞으로의 용돈 관리','제출 번호'];
-const LHEAD = ['반','번호','이름','날짜','내용','들어온 돈','나간 돈','남은 돈','제출 번호'];
-
-function doGet() { return out_({ ok: true, msg: '연결되어 있습니다.' }); }
-
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  try {
-    const d = JSON.parse(e.postData.contents);
-    if (CLASS_CODE && String(d.code || '').trim() !== CLASS_CODE) return out_({ ok: false, msg: '학급 코드가 맞지 않아요.' });
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (d.ping) return out_({ ok: true, msg: ss.getName() });
-    if (!/^[\w-]{8,40}$/.test(d.id || '')) return out_({ ok: false, msg: '제출 내용을 읽지 못했어요.' });
-    lock.waitLock(25000);
-    const me = [num_(d.cls), num_(d.num), txt_(d.name, 20)];
-    const now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
-    const r = d.ref || [];
-    const row = [now].concat(me, [num_(d.weeks), txt_(d.goal, 30), num_(d.price), num_(d.in), num_(d.out), num_(d.bal), d.hit ? '달성' : '미달성', num_(d.score), num_(d.happy), num_(d.need), num_(d.want), num_(d.give), num_(d.fee), txt_(d.areas, 60), num_(d.res), txt_(r[0], 1000), txt_(r[1], 1000), txt_(r[2], 1000), d.id]);
-    const a = sheet_(ss, '결과', HEAD);
-    const at = find_(a, HEAD.length, d.id);
-    write_(a, at.length ? at[0] : a.getLastRow() + 1, [row]);
-    const b = sheet_(ss, '용돈 기입장', LHEAD);
-    const old = find_(b, LHEAD.length, d.id);
-    if (old.length) b.deleteRows(old[0], old.length);
-    const led = (d.led || []).slice(0, 300).map(function (l) { return me.concat([txt_(l[0], 10), txt_(l[1], 40), l[2] ? num_(l[2]) : '', l[3] ? num_(l[3]) : '', num_(l[4]), d.id]); });
-    if (led.length) write_(b, b.getLastRow() + 1, led);
-    SpreadsheetApp.flush();
-    return out_({ ok: true, again: at.length > 0 });
-  } catch (err) {
-    return out_({ ok: false, msg: '시트에 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.' });
-  } finally {
-    lock.releaseLock();
-  }
-}
-function num_(v) { const n = Number(v); return isFinite(n) ? n : 0; }
-function txt_(v, max) { const s = String(v == null ? '' : v).slice(0, max); return /^[=+\-@']/.test(s) ? "'" + s : s; }
-function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function sheet_(ss, name, head) {
-  let s = ss.getSheetByName(name);
-  if (!s) {
-    s = ss.insertSheet(name);
-    s.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#d8efe1');
-    s.setFrozenRows(1);
-    s.hideColumns(head.length);
-  }
-  return s;
-}
-function find_(s, col, id) {
-  const n = s.getLastRow() - 1;
-  if (n < 1) return [];
-  return s.getRange(2, col, n, 1).getValues().map(function (v, i) { return v[0] === id ? i + 2 : 0; }).filter(Boolean);
-}
-function write_(s, at, rows) {
-  const need = at + rows.length - 1 - s.getMaxRows();
-  if (need > 0) s.insertRowsAfter(s.getMaxRows(), need);
-  s.getRange(at, 1, rows.length, rows[0].length)
-    .setNumberFormats(rows.map(function (r) { return r.map(function (v) { return typeof v === 'string' ? '@' : '#,##0'; }); }))
-    .setValues(rows);
-}
-</script>
 <script>
 'use strict';
 /* ===================== 선생님이 바꿀 수 있는 설정 ===================== */
 const CONFIG={
   allowance:5000,        // 매주 월요일에 받는 용돈
-  actsPerDay:3,          // 하루에 할 수 있는 활동(미션) 수
+  actsPerDay:2,          // 하루에 할 수 있는 활동(미션) 수 (40분 수업 기준)
   contestFee:500,        // 도전 미션에서 졌을 때 내는 참가비
   contestPrize:1000,     // 도전 미션 상금
   practicePerQ:100,      // 학습 연습장: 한 문제 맞힐 때마다 받는 돈
-  startDate:[2026,4,6]   // 게임 속 첫날 (월요일로 맞추기)
+  startDate:[2026,4,6],  // 게임 속 첫날 (월요일로 맞추기)
+  goal:['축구공',6000]   // 일주일 동안 남겨야 할 목표 (물건, 금액)
 };
 /* 집안일·심부름·자기관리 미션. area: 영역, pay: 보상, g: 미니게임 종류 */
 const MISSIONS={
@@ -338,7 +281,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]
 const won=n=>n.toLocaleString('ko-KR')+'원',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`,gcd=(a,b)=>b?gcd(b,a%b):a;
 const KEY='allowance-explorer-v1';let S=null,tab='led',mute=false,cleanups=[],busy=false;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(S&&S.sid)push()};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
 let AC;function beep(...f){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();f.forEach((q,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;o.type='triangle';o.frequency.value=q;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
 const good=()=>beep(660,880),bad=()=>beep(220,180),coin=()=>beep(880,1175,1568);
@@ -432,54 +375,55 @@ function hud(){$('#date').textContent=dstr(S.day);$('#pips').innerHTML=Array.fro
  $('#npc').innerHTML=S.npc?`<g transform="translate(${S.npc.at}) scale(1.05)">${person((S.ch+1)%4)}<g transform="translate(0 -92)"><path d="M-24-17h48a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H8L0 21-8 11h-16a8 8 0 0 1-8-8V-9a8 8 0 0 1 8-8z" fill="#fff" stroke="#1d2b4f" stroke-width="3"/><text y="5" font-size="20" text-anchor="middle">저기!</text></g></g>`:'';
  $('#me').innerHTML||($('#me').innerHTML=person(S.ch))}
 const sums=()=>{const r={in:0,out:0,need:0,want:0,give:0,fee:0};S.led.forEach(l=>{if(l.a>0)r.in+=l.a;else{r.out-=l.a;r[l.k]-=l.a}});return r};
-const ledTable=(rows,nw)=>`<table class="led"><colgroup><col style="width:12%"><col style="width:35%"><col style="width:17.5%"><col style="width:17.5%"><col style="width:18%"></colgroup><thead><tr><th>날짜</th><th>내용</th><th>들어온 돈</th><th>나간 돈</th><th>남은 돈</th></tr></thead><tbody>${rows.map((l,i)=>`<tr class="${nw&&i===rows.length-1?'new':''}"><td>${dsh(l.d)}</td><td>${esc(l.t)}</td><td class="i">${l.a>0?l.a.toLocaleString():''}</td><td class="o">${l.a<0?(-l.a).toLocaleString():''}</td><td>${l.b.toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
+const ledTable=(rows,nw)=>`<table class="led"><colgroup><col style="width:12%"><col style="width:35%"><col style="width:17.5%"><col style="width:17.5%"><col style="width:18%"></colgroup><thead><tr><th>날짜</th><th>내용</th><th>수입</th><th>지출</th><th>남은 돈</th></tr></thead><tbody>${rows.map((l,i)=>`<tr class="${nw&&i===rows.length-1?'new':''}"><td>${dsh(l.d)}</td><td>${esc(l.t)}</td><td class="i">${l.a>0?l.a.toLocaleString():''}</td><td class="o">${l.a<0?(-l.a).toLocaleString():''}</td><td>${l.b.toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
 const kbars=r=>['need','want','give','fee'].map(k=>`<div class="row"><span>${KN[k]}</span><b>${won(r[k])}</b></div><div class="mb"><i style="width:${r.out?r[k]/r.out*100:0}%;background:${KC[k]}"></i></div>`).join('');
+const listView=nw=>S.led.length?`<ul class="lst">${S.led.map((l,i)=>`${!i||S.led[i-1].d!==l.d?`<li class="dh2">${dstr(l.d)}</li>`:''}<li class="${nw&&i===S.led.length-1?'new':''}"><span class="no">${i+1}</span><span>${esc(l.t)}</span><span class="am">${Math.abs(l.a).toLocaleString()}원</span></li>`).join('')}</ul>`:'<div class="pp"><p>아직 기록이 없어요.</p></div>';
+let peekT=0;
 const stamps=()=>`<div class="st">${AREAS.map(a=>`<div class="${S.st[a]?'on':''}">${a}</div>`).join('')}</div>`;
-function phone(nw){$('#pname').textContent=S.name+'의 용돈 기입장';$('#bal').textContent=won(S.bal);$('#goalbar span').textContent=`목표: ${S.goal[0]} ${won(S.goal[1])}`;$('#goalbar i').style.width=Math.min(100,S.bal/S.goal[1]*100)+'%';
+function phone(nw){$('#pname').textContent=S.name+'의 기록';const pk=Date.now()<peekT;$('#bal').textContent=pk?won(S.bal):'활동지에서 계산해요';$('#bal').classList.toggle('hid',!pk);$('#goalbar span').textContent=`목표: ${S.goal[0]} 값 ${won(S.goal[1])} 남기기`;
  const open=S.needs.filter(n=>!n.done).length;document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===tab);if(b.dataset.t==='todo')b.innerHTML='할 일'+(open?`<b>${open}</b>`:'')});
  const v=$('#pv');
- if(tab==='led'){v.innerHTML=ledTable(S.led,nw);v.scrollTop=1e6}
+ if(tab==='led'){v.innerHTML=listView(nw);v.scrollTop=1e6}
  else if(v.scrollTop=0,tab==='todo')v.innerHTML=`<div class="pp"><h3>꼭 사야 할 것</h3>${S.needs.length?[...S.needs].reverse().map(n=>{const N=NEEDS[n.id];return `<div class="todo ${n.done?'ok':''}"><b>${N.n} ${won(N.p)}</b>${n.done?(n.done===1?'샀어요':'기한이 지났어요'):`${N.t} ${PLACES[N.at].n}에서 ${WD[dateOf(n.due).getDay()]}요일까지`}</div>`}).join(''):'<p>아직 없어요. 알림장이 오면 여기에 적혀요.</p>'}</div>`;
- else{const r=sums();v.innerHTML=`<div class="pp"><h3>돈의 흐름</h3><div class="row"><span>들어온 돈</span><b style="color:var(--in)">${won(r.in)}</b></div><div class="row"><span>나간 돈</span><b style="color:var(--out)">${won(r.out)}</b></div><h3>어디에 썼을까?</h3>${kbars(r)}<h3>체험한 영역</h3>${stamps()}</div>`}}
-function money(a,t,k){S.bal+=a;S.led.push({d:S.day,t,a,b:S.bal,k});tab='led';phone(true);save();a>0?coin():beep(520,390);
- const f=document.createElement('div');f.id='fly';f.textContent=(a>0?'+':'−')+Math.abs(a).toLocaleString();f.style.color=a>0?'var(--in)':'var(--out)';document.body.append(f);const s=$('#stage').getBoundingClientRect(),b=$('#bal').getBoundingClientRect();
- const an=f.animate([{transform:`translate(${s.left+s.width/2-40}px,${s.top+s.height/2}px) scale(1.5)`},{transform:`translate(${b.left}px,${b.top}px) scale(.8)`,opacity:.9}],{duration:750,easing:'ease-in'});an.onfinish=an.oncancel=()=>f.remove()}
+ else v.innerHTML=`<div class="pp"><h3>체험한 영역</h3>${stamps()}<p style="margin-top:14px;font-size:14px;color:var(--soft)">여섯 영역을 모두 체험하면 현명 점수 +10</p></div>`}
+$('#peek').onclick=()=>{if(!S)return;peekT=Date.now()+3000;phone();setTimeout(()=>S&&phone(),3100)};
+function money(a,t,k){S.bal+=a;S.led.push({d:S.day,t,a,b:S.bal,k});tab='led';phone(true);save();a>0?coin():beep(520,390)}
 const feel=(h=0,s=0)=>{S.happy=Math.max(0,Math.min(100,S.happy+h));S.score=Math.max(0,S.score+s);hud();save()};
 const stamp=a=>{if(a&&!S.st[a]){S.st[a]=1;if(AREAS.every(x=>S.st[x]))S.score+=10}};
 
 /* ===================== 대화 상자 ===================== */
 function dlg(html){cleanups.forEach(f=>f());cleanups=[];const m=$('#modal');m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;m.hidden=false;me.keys={};(m.querySelector('.y')||m.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});return m.firstChild}
-function shut(){cleanups.forEach(f=>f());cleanups=[];$('#modal').hidden=true;$('#modal').innerHTML='';document.activeElement?.blur();next()}
+function shut(){cleanups.forEach(f=>f());cleanups=[];if(S&&!S.over)S.act={k:'walk'};$('#modal').hidden=true;$('#modal').innerHTML='';document.activeElement?.blur();next()}
 function msg(e,t,d,btn='확인',cb=shut){const x=dlg(`<div class="big">${e}</div><h2 style="text-align:center;margin-top:8px">${t}</h2><p style="text-align:center">${d}</p><div class="act" style="justify-content:center"><button class="btn y">${btn}</button></div>`);x.querySelector('.y').onclick=cb}
 /* 대기 중인 알림을 차례로 보여 주기 */
 function next(){if(!S.q.length)return save();const[t,id]=S.q[0];const pop=()=>{S.q.shift();save()};
  if(t==='msg'){pop();return msg(...id)}
  if(t==='need'){pop();const N=NEEDS[id];return msg('📒','알림장이 왔어요',`${N.t}<br><b>${N.n}</b>(${won(N.p)})을 <b>${WD[dateOf(S.day+2).getDay()]}요일까지</b> ${PLACES[N.at].n}에서 사세요.`.replace(/\(([^)]*)\)을/,'($1)을'),'알겠어요')}
- if(t==='sur'){const E=SURPRISES[id],[al,p,nm]=E.a,[bl,bm,bs,ac]=E.b;const x=dlg(`<div class="big">${E.e}</div><h2 style="margin-top:8px">${E.t}</h2><p>${E.d} 어떻게 할까요?</p>${S.bal<p?`<p><b>지금 가진 돈 ${won(S.bal)}으로는 살 수 없어요.</b></p>`:''}<div class="ch"><button ${S.bal<p?'disabled':''}>${al}<span class="amt o">−${won(p)}</span></button><button>${bl}<span class="amt">0원</span></button></div>`);const[a,b]=x.querySelectorAll('.ch button');
+ if(t==='sur'){const E=SURPRISES[id],[al,p,nm]=E.a,[bl,bm,bs,ac]=E.b;const x=dlg(`<div class="big">${E.e}</div><h2 style="margin-top:8px">${E.t}</h2><p>${E.d} 어떻게 할까요?</p>${S.bal<p?`<p><b>가진 돈이 모자라서 살 수 없어요.</b></p>`:''}<div class="ch"><button ${S.bal<p?'disabled':''}>${al}<span class="amt o">−${won(p)}</span></button><button>${bl}<span class="amt">0원</span></button></div>`);const[a,b]=x.querySelectorAll('.ch button');
   a.onclick=()=>{pop();money(-p,nm,'need');msg('🛍️','문제를 해결했어요',`예상하지 못한 지출로 ${won(p)}을 썼어요. 이런 날을 위해 비상금을 조금 남겨 두면 든든해요.`)};b.onclick=()=>{pop();if(ac)S.acts=Math.max(0,S.acts-ac);feel(0,bs);good();msg('👍','돈을 쓰지 않고 해결했어요',bm+`<br><b>현명 점수 +${bs}</b>`)}}}
 
-function enter(id){if(id==='npc')return tempt();const P=PLACES[id];if(P.wd&&weekend())return msg('🏫','오늘은 쉬는 날','학교는 월요일에 다시 열려요.');
+function enter(id){if(id==='npc')return tempt();const P=PLACES[id];S.act={k:'place',p:id};save();if(P.wd&&weekend())return msg('🏫','오늘은 쉬는 날','학교는 월요일에 다시 열려요.');
  const ms=(id==='home'?S.chores:P.m||[]).filter(m=>!(MISSIONS[m].wk&&!weekend())),nd=S.needs.filter(n=>!n.done&&NEEDS[n.id].at===id);
  const used=(k,f)=>f==='week'?S.did[k]!==undefined&&Math.floor(S.did[k]/7)===wk():S.did[k]===S.day;
  const pay=M=>M.contest?`<span class="amt i">+${won(CONFIG.contestPrize)}</span>`:M.practice?`<span class="amt i">문제당 ${won(CONFIG.practicePerQ)}</span>`:`<span class="amt ${M.pay?'i':''}">${M.pay?'+'+won(M.pay):'0원'}</span>`;
  const mr=m=>{const M=MISSIONS[m],u=used(m,M.freq||'day'),poor=M.contest&&S.bal<CONFIG.contestFee;return `<div class="it"><div><b>${M.n}</b><span class="tag">${M.area}</span><small>${M.contest?`${M.note}, 실패하면 참가비 ${won(CONFIG.contestFee)}`:M.note||''}</small></div>${pay(M)}<button class="btn" data-m="${m}" ${u||!S.acts||poor?'disabled':''}>${u?'완료':poor?'돈 부족':'하기'}</button></div>`};
- const br=(k,G,d,u)=>`<div class="it"><div><b>${G.e||'🎒'} ${G.n}</b><span class="tag ${G.k||'need'}">${KN[G.k||'need']}</span><small>${S.bal>=G.p?`사고 나면 ${won(S.bal-G.p)}이 남아요`:`${won(G.p-S.bal)}이 모자라요`}</small></div><span class="amt o">−${won(G.p)}</span><button class="btn" ${d}="${k}" ${S.bal<G.p||u?'disabled':''}>${u?'완료':G.k==='give'?'참여하기':G.area?'체험하기':'사기'}</button></div>`;
+ const br=(k,G,d,u)=>`<div class="it"><div><b>${G.e||'🎒'} ${G.n}</b><span class="tag ${G.k||'need'}">${KN[G.k||'need']}</span><small>${S.bal>=G.p?'':'가진 돈이 모자라요'}</small></div><span class="amt o">−${won(G.p)}</span><button class="btn" ${d}="${k}" ${S.bal<G.p||u?'disabled':''}>${u?'완료':G.k==='give'?'참여하기':G.area?'체험하기':'사기'}</button></div>`;
  const x=dlg(`<div class="dh"><div><h2>${P.n}</h2><p>${P.d}</p></div><button class="btn g x">나가기</button></div>${ms.length?`<h3>미션</h3>${S.acts?'':'<p>오늘 활동을 모두 썼어요. 하루를 마치면 다시 할 수 있어요.</p>'}${ms.map(mr).join('')}`:''}${nd.length||P.b?`<h3>돈 쓰기</h3>${nd.map(n=>br(n.id,NEEDS[n.id],'data-n')).join('')}${(P.b||[]).map(b=>br(b,GOODS[b],'data-b',GOODS[b].freq&&used(b,'week'))).join('')}`:''}`);
  x.querySelector('.x').onclick=shut;
  x.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>play(b.dataset.m));
  x.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=S.needs.find(v=>v.id===b.dataset.n&&!v.done),N=NEEDS[n.id];n.done=1;money(-N.p,N.n,'need');feel(0,5);msg('🎒','꼭 필요한 것을 샀어요',`기한 안에 준비했어요. <b>현명 점수 +5</b>`)});
  x.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>buy(b.dataset.b))}
-function buy(k,after){const G=GOODS[k];S.did[k]=S.day;money(-G.p,G.n,G.k);stamp(G.area);feel(G.h,G.s||0);msg(G.e,G.k==='give'?'마음을 나누었어요':'하고 싶던 것을 했어요',`${G.m||''} 행복 +${G.h}${G.s>0?`, <b>현명 점수 +${G.s}</b>`:''}<br>남은 돈은 ${won(S.bal)}이에요.`,'확인',after||shut)}
-function tempt(){const[k,say,no,res]=TEMPT[S.npc.i],G=GOODS[k];me.path=[];const fr=pick(['지우','서준','하윤','도윤']);const x=dlg(`<div class="big">${G.e}</div><h2 style="margin-top:8px">친구 ${fr}: “${say}”</h2><p>사야 할까요, 참아야 할까요? 지금 가진 돈은 ${won(S.bal)}이에요.</p><div class="ch"><button ${S.bal<G.p?'disabled':''}>${k==='song'?'같이 간다':'같이 산다'}<span class="amt o">−${won(G.p)}</span></button><button>${no}<span class="amt">0원</span></button></div>`);const[a,b]=x.querySelectorAll('.ch button');
- a.onclick=()=>{S.npc=null;buy(k)};b.onclick=()=>{S.npc=null;S.res++;feel(0,5);good();msg('💪','잘 참았어요',res+'<br><b>저축 성공! 현명 점수 +5</b>')}}
+function buy(k,after){const G=GOODS[k];S.did[k]=S.day;money(-G.p,G.n,G.k);stamp(G.area);feel(G.h,G.s||0);msg(G.e,G.k==='give'?'마음을 나누었어요':'하고 싶던 것을 했어요',`${G.m||''} 행복 +${G.h}${G.s>0?`, <b>현명 점수 +${G.s}</b>`:''}`,'확인',after||shut)}
+function tempt(){const[k,say,no,res]=TEMPT[S.npc.i],G=GOODS[k];me.path=[];S.act={k:'tempt'};save();const fr=pick(['지우','서준','하윤','도윤']);const x=dlg(`<div class="big">${G.e}</div><h2 style="margin-top:8px">친구 ${fr}: “${say}”</h2><p>사야 할까요, 참아야 할까요?</p><div class="ch"><button ${S.bal<G.p?'disabled':''}>${k==='song'?'같이 간다':'같이 산다'}<span class="amt o">−${won(G.p)}</span></button><button>${no}<span class="amt">0원</span></button></div>`);const[a,b]=x.querySelectorAll('.ch button');
+ a.onclick=()=>{S.npc=null;S.gave=(S.gave||0)+1;buy(k)};b.onclick=()=>{S.npc=null;S.res++;feel(0,5);good();msg('💪','잘 참았어요',res+'<br><b>저축 성공! 현명 점수 +5</b>')}}
 
 /* ===================== 미션 ===================== */
-function play(m){const M=MISSIONS[m];
+function play(m){const M=MISSIONS[m];S.act={k:'mission',p:S.act&&S.act.p,m:M.n};save();
  const frame=(sub,quit=true)=>{const x=dlg(`<div class="dh"><div><h2>${M.n}</h2><p class="sub">${sub}</p></div>${quit?'<button class="btn g x">그만하기</button>':''}</div><div class="bd"></div>`);if(quit)x.querySelector('.x').onclick=shut;return x.querySelector('.bd')};
  const fin=(pay,txt,e='🎉',t='미션 성공')=>{S.did[m]=S.day;S.acts--;stamp(M.area);if(pay)money(pay,pay<0?M.n+' 참가비':M.n,pay<0?'fee':undefined);feel(M.happy||1,pay>0?1:0);msg(e,t,txt)};
- if(M.contest)return quiz(frame(`3문제 중 2문제 이상 맞히면 ${won(CONFIG.contestPrize)}, 아니면 참가비 ${won(CONFIG.contestFee)}을 내요.`,false),M.contest==='math'?mathSet(3):bellSet(3),c=>c>1?fin(CONFIG.contestPrize,`3문제 중 ${c}문제를 맞혀 상금을 받았어요.`,'🏆'):fin(-CONFIG.contestFee,`3문제 중 ${c}문제를 맞혔어요. 도서관 학습 연습장에서 연습하고 다시 도전해요.`,'😅','아쉬워요'));
- if(M.practice)return quiz(frame('한 문제를 맞힐 때마다 돈을 받아요. 틀려도 풀이를 보고 배우면 돼요.'),mathSet(5),c=>fin(c*CONFIG.practicePerQ,`5문제 중 ${c}문제를 맞혔어요.${c?'':' 풀이를 떠올리며 다시 도전해 봐요.'}`,'📖','연습을 마쳤어요'));
- const ok=(p=M.pay,t)=>fin(p,t||(p?`${won(p)}을 받았어요. 기입장을 확인해 보세요.`:`신나게 놀았어요. 행복 +${M.happy}`));
+ if(M.contest)return quiz(frame(`3문제 중 2문제 이상 맞히면 ${won(CONFIG.contestPrize)}, 아니면 참가비 ${won(CONFIG.contestFee)}을 내요.`,false),M.contest==='math'?mathSet(3):bellSet(3),c=>(S.ct=(S.ct||[]).concat([[M.n,c,3]]),c>1)?fin(CONFIG.contestPrize,`3문제 중 ${c}문제를 맞혀 상금을 받았어요.`,'🏆'):fin(-CONFIG.contestFee,`3문제 중 ${c}문제를 맞혔어요. 도서관 학습 연습장에서 연습하고 다시 도전해요.`,'😅','아쉬워요'));
+ if(M.practice)return quiz(frame('한 문제를 맞힐 때마다 돈을 받아요. 틀려도 풀이를 보고 배우면 돼요.'),mathSet(5),c=>(S.ct=(S.ct||[]).concat([[M.n,c,5]]),fin(c*CONFIG.practicePerQ,`5문제 중 ${c}문제를 맞혔어요.${c?'':' 풀이를 떠올리며 다시 도전해 봐요.'}`,'📖','연습을 마쳤어요')));
+ const ok=(p=M.pay,t)=>fin(p,t||(p?`${won(p)}을 받았어요. 활동지에 적어 보세요.`:`신나게 놀았어요. 행복 +${M.happy}`));
  GAMES[M.g[0]](frame,ok,...M.g.slice(1))}
 function quiz(bd,qs,end){let i=0,c=0;const show=()=>{const[sj,q,o,why]=qs[i],or=shuf(o.map((t,k)=>[t,k===0]));bd.innerHTML=`<p class="pg">${i+1} / ${qs.length} (${sj})</p><p class="q">${q}</p><div class="opt">${or.map(v=>`<button>${v[0]}</button>`).join('')}</div><div class="rs"></div>`;
   const bs=[...bd.querySelectorAll('.opt button')];bs.forEach((b,k)=>b.onclick=()=>{bs.forEach((z,j)=>{z.disabled=true;if(or[j][1])z.classList.add('ok')});const r=or[k][1];if(r){c++;good()}else{b.classList.add('no');bad()}
@@ -521,11 +465,11 @@ function newDay(){S.acts=CONFIG.actsPerDay;const d=S.day%7;
  const s=S.plan.sur[S.day];if(s)S.q.push(['sur',s]);
  S.npc={i:S.plan.tempt[S.day%S.plan.tempt.length],at:pick(SPOTS)};me.x=190;me.y=290;me.path=[];me.go=null;hud();phone(true);save()}
 function endDay(){const t=S.led.filter(l=>l.d===S.day),i=t.filter(l=>l.a>0).reduce((s,l)=>s+l.a,0),o=-t.filter(l=>l.a<0).reduce((s,l)=>s+l.a,0),due=S.needs.filter(n=>!n.done&&n.due===S.day);
- const x=dlg(`<h2>${dstr(S.day)}을 마칠까요?</h2><div class="sum" style="grid-template-columns:repeat(3,1fr)"><div>들어온 돈<b style="color:var(--in)">${won(i)}</b></div><div>나간 돈<b style="color:var(--out)">${won(o)}</b></div><div>남은 돈<b>${S.day%7===6?'결산에서 계산':won(S.bal)}</b></div></div>${S.acts?`<p style="margin-top:14px">아직 활동을 ${S.acts}번 더 할 수 있어요.</p>`:''}${due.map(n=>`<p style="margin-top:14px;color:var(--out)"><b>오늘까지 사야 해요: ${NEEDS[n.id].n} (${PLACES[NEEDS[n.id].at].n})</b></p>`).join('')}<div class="act"><button class="btn g x">더 돌아다니기</button><button class="btn y">잠자기</button></div>`);
+ const x=dlg(`<h2>${dstr(S.day)}을 마칠까요?</h2><p class="q">${t.length?`오늘 생긴 일 ${t.length}가지를 활동지에 모두 적었나요? 수입인지 지출인지, 남은 돈이 맞는지도 확인하세요.`:'오늘은 돈이 오간 일이 없어요.'}</p>${S.acts?`<p style="margin-top:14px">아직 활동을 ${S.acts}번 더 할 수 있어요.</p>`:''}${due.map(n=>`<p style="margin-top:14px;color:var(--out)"><b>오늘까지 사야 해요: ${NEEDS[n.id].n} (${PLACES[NEEDS[n.id].at].n})</b></p>`).join('')}<div class="act"><button class="btn g x">더 돌아다니기</button><button class="btn y">잠자기</button></div>`);
  x.querySelector('.x').onclick=shut;x.querySelector('.y').onclick=()=>{if(S.day%7===6)settle();else pass()}}
 function settle(){const l=S.led.filter(l=>Math.floor(l.d/7)===wk()),i=l.filter(v=>v.a>0).reduce((s,v)=>s+v.a,0),o=-l.filter(v=>v.a<0).reduce((s,v)=>s+v.a,0),c=S.bal-i+o;
- const x=dlg(`<h2>${wk()+1}주 결산</h2><p class="q">${c?`지난주에 남긴 돈이 ${won(c)}, `:''}이번 주에 들어온 돈이 ${won(i)}, 나간 돈이 ${won(o)}입니다.\n남은 돈은 얼마일까요?</p><form class="act" style="justify-content:flex-start"><input class="in" style="width:200px" inputmode="numeric" aria-label="남은 돈" autocomplete="off"><button class="btn y">확인</button></form><p class="pg"></p>`);$('#phone').style.visibility='hidden';cleanups.push(()=>$('#phone').style.visibility='');
- const n=x.querySelector('input');n.focus();let tr=0;x.querySelector('form').onsubmit=e=>{e.preventDefault();const r=n.value&&+n.value.replace(/[^\d]/g,'')===S.bal;if(r||tr++){r?good():bad();if(r)feel(0,5);msg(r?'🧮':'📒',r?'계산이 딱 맞아요':'함께 확인해요',`${c?won(c)+' + ':''}${won(i)} − ${won(o)} = <b>${won(S.bal)}</b>${r?'<br>현명 점수 +5':''}`,'다음',pass)}else{bad();shake(n);x.querySelector('.pg').textContent='다시 계산해 보세요. 들어온 돈은 더하고 나간 돈은 빼요.'}}}
+ const x=dlg(`<h2>${wk()+1}주 결산</h2><p class="q">활동지에 계산한 마지막 남은 돈을 적어 보세요.</p><form class="act" style="justify-content:flex-start"><input class="in" style="width:200px" inputmode="numeric" aria-label="남은 돈" autocomplete="off"><button class="btn y">확인</button></form><p class="pg"></p>`);S.act={k:'settle'};save();$('#phone').style.visibility='hidden';cleanups.push(()=>$('#phone').style.visibility='');
+ const n=x.querySelector('input');n.focus();let tr=0;x.querySelector('form').onsubmit=e=>{e.preventDefault();const r=n.value&&+n.value.replace(/[^\d]/g,'')===S.bal;if(r||tr++){r?good():bad();if(r)feel(0,5);msg(r?'🧮':'📒',r?'계산이 딱 맞아요':'함께 확인해요',`${c?won(c)+' + ':''}수입 ${won(i)} − 지출 ${won(o)} = <b>남은 돈 ${won(S.bal)}</b>${r?'<br>현명 점수 +5':''}`,'다음',pass)}else{bad();shake(n);x.querySelector('.pg').textContent='다시 확인해 보세요. 수입은 더하고 지출은 뺐나요?'}}}
 function pass(){cleanups.forEach(f=>f());cleanups=[];const late=S.needs.filter(n=>!n.done&&n.due<=S.day);late.forEach(n=>{n.done=2;S.score=Math.max(0,S.score-5);S.q.push(['msg',['😥','준비하지 못했어요',NEEDS[n.id].miss+'<br>현명 점수 −5']])});S.happy=Math.max(0,S.happy-4);S.day++;
  if(S.day>=S.weeks*7){S.day--;S.over=1;save();$('#modal').hidden=true;return report()}newDay();shut()}
 $('#endday').onclick=()=>{if(S&&$('#modal').hidden)endDay()};
@@ -534,57 +478,97 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{if(S){tab=b.
 
 /* ===================== 결과 보고서 ===================== */
 function report(){const r=sums(),hit=S.bal>=S.goal[1],wr=r.out?r.want/r.out:0,miss=S.needs.filter(n=>n.done===2).length;
- const c=[];c.push(hit?`목표로 정한 ${esc(S.goal[0])} 값을 모두 모았어요.`:`목표까지 ${won(S.goal[1]-S.bal)}이 남았어요. 다음에는 어떤 지출을 줄이면 좋을까요?`);c.push(miss?`기한을 놓친 준비물이 ${miss}개 있어요. 필요한 돈부터 따로 떼어 두면 놓치지 않아요.`:'꼭 필요한 준비물을 모두 제때 마련했어요.');c.push(S.happy<30?'돈은 아꼈지만 행복이 많이 줄었어요. 돈이 들지 않는 놀이도 함께 즐겨 보세요.':wr>.5?'원하는 것에 쓴 돈이 절반을 넘어요. 사기 전에 하루만 더 생각해 보세요.':'아끼는 것과 즐기는 것을 균형 있게 했어요.');if(S.res)c.push(`친구의 유혹을 ${S.res}번 이겨 냈어요.`);
- const el=$('#rep');el.hidden=false;el.innerHTML=`<div class="sh"><h1>${esc(S.name)}의 용돈 탐험 보고서</h1><div class="sum"><div>들어온 돈<b style="color:var(--in)">${won(r.in)}</b></div><div>나간 돈<b style="color:var(--out)">${won(r.out)}</b></div><div>남은 돈<b>${won(S.bal)}</b></div><div>현명 점수<b>${S.score+(hit&&!S.rew?20:0)}점</b></div></div><h2>돌아보기</h2>${c.map(t=>`<p>${t}</p>`).join('')}<h2>어디에 썼을까?</h2>${kbars(r)}<h2>체험한 영역</h2>${stamps()}<h2>나의 용돈 기입장</h2>${ledTable(S.led)}<h2>생각 쓰기</h2><label class="lb" for="r1">가장 잘 쓴 돈은 무엇이고, 그 까닭은 무엇인가요?</label><textarea class="in" id="r1"></textarea><label class="lb" for="r2">다시 한다면 쓰지 않을 돈은 무엇인가요?</label><textarea class="in" id="r2"></textarea><label class="lb" for="r3">진짜 내 용돈은 앞으로 어떻게 관리하고 싶나요?</label><textarea class="in" id="r3"></textarea><form class="send np" id="sf"><h2>선생님에게 전송하기</h2><p>생각 쓰기까지 마친 뒤 전송하세요. 고쳐서 다시 보내면 새 내용으로 바뀌어요.</p><div class="frm ${NEEDCODE?'c':''}"><label><span>반</span><input class="in" id="s1" inputmode="numeric" maxlength="2" required autocomplete="off"></label><label><span>번호</span><input class="in" id="s2" inputmode="numeric" maxlength="2" required autocomplete="off"></label><label><span>이름</span><input class="in" id="s3" maxlength="10" required autocomplete="off"></label>${NEEDCODE?'<label><span>학급 코드</span><input class="in" id="s4" maxlength="20" required autocomplete="off"></label>':''}<button class="btn y" id="sb" style="min-height:50px">전송하기</button></div><p class="note" id="sn" role="status"></p></form><div class="act np"><button class="btn g" id="again">처음부터 다시 하기</button><button class="btn y" id="prt">인쇄하기</button></div></div>`;
+ const c=[];c.push(hit?`목표인 ${esc(S.goal[0])} 값 ${won(S.goal[1])}을 남겼어요.`:`목표까지 ${won(S.goal[1]-S.bal)}이 남았어요. 다음에는 어떤 지출을 줄이면 좋을까요?`);c.push(miss?`기한을 놓친 준비물이 ${miss}개 있어요. 필요한 돈부터 따로 떼어 두면 놓치지 않아요.`:'꼭 필요한 준비물을 모두 제때 마련했어요.');c.push(S.happy<30?'돈은 아꼈지만 행복이 많이 줄었어요. 돈이 들지 않는 놀이도 함께 즐겨 보세요.':wr>.5?'원하는 것에 쓴 돈이 절반을 넘어요. 사기 전에 하루만 더 생각해 보세요.':'아끼는 것과 즐기는 것을 균형 있게 했어요.');if(S.res)c.push(`친구의 유혹을 ${S.res}번 이겨 냈어요.`);
+ const el=$('#rep');el.hidden=false;el.innerHTML=`<div class="sh"><h1>${esc(S.name)}의 용돈 탐험 보고서</h1><div class="sum"><div>수입 합계<b style="color:var(--in)">${won(r.in)}</b></div><div>지출 합계<b style="color:var(--out)">${won(r.out)}</b></div><div>남은 돈<b>${won(S.bal)}</b></div><div>현명 점수<b>${S.score+(hit&&!S.rew?20:0)}점</b></div></div><h2>돌아보기</h2>${c.map(t=>`<p>${t}</p>`).join('')}<h2>어디에 썼을까?</h2>${kbars(r)}<h2>체험한 영역</h2>${stamps()}<h2>정답 확인: 내 활동지와 비교해 보세요</h2>${ledTable(S.led)}<h2>생각 쓰기</h2><label class="lb" for="r1">가장 잘 쓴 돈은 무엇이고, 그 까닭은 무엇인가요?</label><textarea class="in" id="r1"></textarea><label class="lb" for="r2">다시 한다면 쓰지 않을 돈은 무엇인가요?</label><textarea class="in" id="r2"></textarea><label class="lb" for="r3">진짜 내 용돈은 앞으로 어떻게 관리하고 싶나요?</label><textarea class="in" id="r3"></textarea><div class="act np"><button class="btn g" id="again">처음부터 다시 하기</button><button class="btn y" id="prt">인쇄하기</button></div></div>`;
  ['r1','r2','r3'].forEach(k=>{const t=$('#'+k);t.value=(S.ref||{})[k]||'';t.oninput=()=>{(S.ref=S.ref||{})[k]=t.value;save()}});
- bindSend(r,hit);$('#prt').onclick=()=>print();let sure=0;$('#again').onclick=e=>{if(!sure++)return e.target.textContent='기록을 지우고 다시 할까요? 한 번 더 누르세요';try{localStorage.removeItem(KEY)}catch(x){}location.reload()}}
+ S.act={k:'report'};save();$('#prt').onclick=()=>print();let sure=0;$('#again').onclick=e=>{if(!sure++)return e.target.textContent='기록을 지우고 다시 할까요? 한 번 더 누르세요';try{localStorage.removeItem(KEY)}catch(x){}location.reload()}}
 
-/* ===================== 선생님 시트로 전송 ===================== */
-const PARAM=new URLSearchParams(location.search),TO=/^[\w-]{20,200}$/.test(PARAM.get('to')||'')?PARAM.get('to'):'',NEEDCODE=PARAM.get('code')==='1';
-async function post(id,data){const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);try{const q=await fetch(`https://script.google.com/macros/s/${id}/exec`,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:c.signal});return await q.json()}catch(e){return{ok:false,msg:'시트와 연결하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}}finally{clearTimeout(t)}}
-function bindSend(r,hit){const n=$('#sn'),say=(t,k)=>{n.textContent=t;n.className='note '+k};$('#s1').value=S.cls||'';$('#s2').value=S.num||'';$('#s3').value=S.name;
- if(S.sent)say(`${S.sent}에 전송했어요.`,'ok');
- $('#sf').onsubmit=async e=>{e.preventDefault();if(!TO)return say('선생님 시트가 연결되지 않은 링크예요. 선생님이 주신 링크로 들어왔는지 확인하세요.','no');
-  const c=+$('#s1').value,m=+$('#s2').value,nm=$('#s3').value.trim();if(!(c>0&&m>0))return say('반과 번호는 숫자로 적어 주세요.','no');if(!nm)return say('이름을 적어 주세요.','no');
-  S.cls=c;S.num=m;S.sid=S.sid||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12).padEnd(8,'0');save();
-  const b=$('#sb');b.disabled=true;say('전송하고 있어요. 잠시만 기다려 주세요.','');const f=S.ref||{};
-  const q=await post(TO,{id:S.sid,code:$('#s4')?$('#s4').value.trim():'',cls:c,num:m,name:nm,weeks:S.weeks,goal:S.goal[0],price:S.goal[1],in:r.in,out:r.out,bal:S.bal,hit,score:S.score+(hit?20:0),happy:S.happy,need:r.need,want:r.want,give:r.give,fee:r.fee,areas:AREAS.filter(a=>S.st[a]).join(', '),res:S.res,ref:[f.r1||'',f.r2||'',f.r3||''],led:S.led.map(l=>[dsh(l.d),l.t,l.a>0?l.a:0,l.a<0?-l.a:0,l.b])});
-  b.disabled=false;if(q.ok){const t=new Date();S.sent=`${t.getMonth()+1}월 ${t.getDate()}일 ${t.getHours()}시 ${t.getMinutes()}분`;save();good();say(q.again?'고친 내용으로 다시 전송했어요.':'선생님에게 전송했어요.','ok')}else{bad();say(q.msg||'전송하지 못했어요. 다시 눌러 주세요.','no')}}}
+/* ===================== 교사 현황판 연결 (Firebase) ===================== */
+/* ▼ 선생님 Firebase 프로젝트 설정. 비워 두면 같은 기기 안에서만 현황판이 동작합니다. */
+const FIREBASE_CONFIG={apiKey:'',authDomain:'',projectId:'',appId:''};
+const TEACHER_PW='0503',COLL='allowanceExplorer';
+const SYNC={mode:'local',db:null,ready:null};
+const classKey=(sc,c)=>(String(sc)+'__'+String(c)).replace(/\s+/g,'').replace(/[\/.#$\[\]]/g,'-');
+function loadJS(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)})}
+function initSync(){return SYNC.ready||(SYNC.ready=(async()=>{if(!FIREBASE_CONFIG.apiKey)return;try{const v='10.12.2';await loadJS(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);await loadJS(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore-compat.js`);if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);SYNC.db=firebase.firestore();SYNC.mode='firebase'}catch(e){console.warn('Firebase 연결 실패, 이 기기 모드',e)}})())}
+const stuRef=c=>SYNC.db.collection(COLL).doc(c).collection('students');
+const lsC=c=>{try{return JSON.parse(localStorage.getItem('ae_class_'+c)||'{}')}catch(e){return{}}};
+async function syncPut(c,id,d){await initSync();if(SYNC.mode==='firebase')return stuRef(c).doc(id).set(d);const o=lsC(c);o[id]=d;try{localStorage.setItem('ae_class_'+c,JSON.stringify(o))}catch(e){}}
+async function syncListen(c,cb){await initSync();if(SYNC.mode==='firebase')return stuRef(c).onSnapshot(sn=>{const a=[];sn.forEach(d=>a.push(Object.assign({id:d.id},d.data())));cb(a)},e=>{console.warn(e);cb(null)});
+ const f=()=>{const o=lsC(c);cb(Object.keys(o).map(k=>Object.assign({id:k},o[k])))};f();const iv=setInterval(f,1500);return()=>clearInterval(iv)}
+async function syncClear(c){await initSync();if(SYNC.mode==='firebase'){const q=await stuRef(c).get(),b=SYNC.db.batch();q.forEach(d=>b.delete(d.ref));return b.commit()}try{localStorage.removeItem('ae_class_'+c)}catch(e){}}
+/* 학생 진행 상황 보내기: 상태가 바뀔 때마다, 최소 3초 간격 */
+let pT=null,pL=0;
+function push(){clearTimeout(pT);pT=setTimeout(doPush,Math.max(300,3000-(Date.now()-pL)))}
+function doPush(){if(!S||!S.sid)return;pL=Date.now();const r=sums();
+ syncPut(classKey(S.school,S.cls),S.sid,{name:S.name,num:S.num,act:S.act||{k:'walk'},day:S.day,days:S.weeks*7,bal:S.bal,goal:S.goal,score:S.score,happy:S.happy,in:r.in,out:r.out,need:r.need,want:r.want,give:r.give,fee:r.fee,res:S.res||0,gave:S.gave||0,areas:AREAS.filter(a=>S.st[a]),miss:S.needs.filter(n=>n.done===2).length,ct:(S.ct||[]).map(x=>x.join('|')),led:S.led.map(l=>[l.d,l.t,l.a,l.b].join('|')),ref:S.ref||{},over:!!S.over,started:S.started||0,updated:Date.now()}).catch(e=>console.warn(e))}
 
-/* ===================== 선생님용 연결 화면 ===================== */
-function teacher(){const el=$('#rep');$('#start').hidden=true;el.hidden=false;
- el.innerHTML=`<div class="sh"><h1>선생님용 시트 연결</h1><p>이 설정을 한 구글 계정의 스프레드시트로 학생 결과가 모입니다. 선생님마다 따로 설정하면 각자 자기 시트로 받습니다.</p><ol class="steps">
- <li><b>학급 코드를 정하세요.</b> 장난 제출을 막는 암호입니다. 비워 두면 코드 없이 제출합니다.<br><input class="in" id="tc" style="max-width:260px" maxlength="20" placeholder="예: 용돈53" aria-label="학급 코드" autocomplete="off"></li>
- <li><b>결과를 받을 계정으로 새 스프레드시트를 여세요.</b><br><a href="https://sheets.new" target="_blank" rel="noopener">새 구글 스프레드시트 열기</a> 파일 이름도 정해 주세요.</li>
- <li><b>시트 메뉴에서 확장 프로그램, Apps Script를 차례로 누르세요.</b> 열린 편집기의 내용을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장하세요.<br><button class="btn" id="cp" style="margin-top:8px">코드 복사하기</button><pre id="gc" tabindex="0"></pre></li>
- <li><b>오른쪽 위 배포, 새 배포를 누르고 유형에서 웹 앱을 고르세요.</b><br>실행 계정은 <b>나</b>, 액세스 권한은 <b>모든 사용자</b>로 정하고 배포를 누릅니다.</li>
- <li><b>액세스 승인을 누르고 계정을 고르세요.</b> 직접 만든 코드라서 확인되지 않은 앱이라는 안내가 나올 수 있습니다. 고급을 누른 뒤 프로젝트로 이동을 누르면 됩니다. 권한은 이 스프레드시트 하나에만 적용됩니다.</li>
- <li><b>배포 뒤에 나온 웹 앱 URL을 붙여 넣으세요.</b><br><input class="in" id="tu" placeholder="https://script.google.com/macros/s/.../exec" aria-label="웹 앱 URL" autocomplete="off"><button class="btn y" id="tk" style="margin-top:8px">연결 확인하고 학생용 링크 만들기</button><p class="note" id="tn" role="status"></p><div id="tl" hidden><input class="in" id="tv" readonly aria-label="학생용 링크"><button class="btn" id="tp" style="margin-top:8px">학생용 링크 복사하기</button></div></li></ol>
- <div class="act"><button class="btn g" id="tb">게임으로 돌아가기</button></div></div>`;
- const src=()=>$('#gas').textContent.trim().replace('__CODE__',$('#tc').value.trim().replace(/['\\]/g,'')),up=()=>{$('#gc').textContent=src();$('#tl').hidden=true;$('#tn').textContent=''};up();$('#tc').oninput=up;
- const copy=async(t,b,inp)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}b.textContent='복사했어요';setTimeout(()=>b.textContent=o,1500)};
- $('#cp').onclick=e=>copy(src(),e.currentTarget);$('#tp').onclick=e=>copy($('#tv').value,e.currentTarget);
- $('#tk').onclick=async e=>{const b=e.currentTarget,n=$('#tn'),m=$('#tu').value.match(/script\.google\.com\/.*?\/s\/([\w-]{20,200})\/exec/);$('#tl').hidden=true;if(!m){n.className='note no';return n.textContent='웹 앱 URL이 아니에요. /exec로 끝나는 주소를 붙여 넣으세요.'}
-  b.disabled=true;n.className='note';n.textContent='연결을 확인하고 있어요.';const c=$('#tc').value.trim().replace(/['\\]/g,''),q=await post(m[1],{ping:1,code:c});b.disabled=false;n.className='note '+(q.ok?'ok':'no');
-  if(!q.ok)return n.textContent=q.msg.startsWith('학급')?'학급 코드가 시트의 코드와 달라요. 코드를 바꿨다면 다시 붙여 넣고 새로 배포하세요.':'연결하지 못했어요. 4단계의 액세스 권한이 모든 사용자인지 확인하세요.';
-  n.textContent=`"${q.msg}" 시트와 연결됐어요. 이 링크를 학생에게 주세요.`;$('#tl').hidden=false;$('#tv').value=location.origin+location.pathname+'?to='+m[1]+(c?'&code=1':'')};
- $('#tb').onclick=()=>{el.hidden=true;el.innerHTML='';$('#start').hidden=false}}
+/* ===================== 교사 현황판 화면 ===================== */
+const ACT={walk:['🗺️ 동네 탐험 중','#2f9a63'],place:['🏪 건물 안','#3d8fd6'],mission:['🧩 미션 중','#e8663f'],tempt:['🤔 친구의 유혹','#c98a1b'],settle:['🧮 주말 결산','#7a5bc9'],report:['📝 보고서 쓰는 중','#1c5fd0'],done:['✅ 완료','#14603a']};
+const actOf=d=>d.over&&d.ref&&['r1','r2','r3'].every(k=>(d.ref[k]||'').trim())?'done':(d.act&&ACT[d.act.k]?d.act.k:'walk');
+function dash(){document.body.classList.add('tmode');let el=$('#dash');if(!el){el=document.createElement('div');el.id='dash';document.body.append(el)}
+ if(!$('#dcss')){const c=document.createElement('style');c.id='dcss';c.textContent=`body.tmode>#app,body.tmode>#start,body.tmode>#rep{display:none!important}body.tmode,html:has(body.tmode){overflow:auto;height:auto}
+#dash{min-height:100vh;background:#eef5ee;padding:20px 24px 48px}#dash h1{font-family:var(--sign);font-weight:400;font-size:32px;line-height:1.2}#dash h2{font-family:var(--sign);font-weight:400;font-size:23px;margin:30px 0 10px}
+.dhd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.conn{font-size:13.5px;font-weight:700;color:#fff;border-radius:8px;padding:4px 10px}.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.ctl .in{width:140px;padding:8px 11px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chips div{background:#fff;border-radius:10px;padding:7px 13px;font-weight:500}.chips b{font-size:18px;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.sc{background:#fff;border-radius:14px;padding:13px 15px;border:2px solid transparent;text-align:left;display:flex;flex-direction:column;gap:7px;min-height:0;font:inherit}.sc:hover{border-color:var(--ink)}.sc.off{opacity:.55}
+.sc .nm{font-weight:700;font-size:17px}.sc .chip{align-self:flex-start;color:#fff;border-radius:7px;padding:2px 9px;font-size:13.5px;font-weight:700}.sc .dt{font-size:14.5px;color:var(--soft);min-height:42px}
+.pbar{height:8px;border-radius:4px;background:#e5eae6;overflow:hidden}.pbar i{display:block;height:100%;background:var(--green)}.ft{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px}
+.empty{background:#fff;border-radius:14px;padding:28px;text-align:center;color:var(--soft)}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}.cmp th{background:#d8efe1;font-weight:500;padding:8px;font-size:14px}.cmp td{padding:7px 8px;border-top:1px solid #e3e8e4;text-align:right;font-variant-numeric:tabular-nums}.cmp td:nth-child(-n+2){text-align:left}
+.stk{display:flex;height:14px;border-radius:5px;overflow:hidden;background:#eef0f4;min-width:120px}.stk i{display:block;height:100%}.lg{display:flex;gap:14px;font-size:13.5px;margin:6px 0}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.refs section{background:#fff;border-radius:12px;padding:12px 14px}.refs h3{font-size:15px;margin-bottom:6px}.refs p{border-top:1px solid #e3e8e4;padding:6px 0;font-size:14.5px;margin:0}.refs p b{margin-right:6px}
+#dmod{position:fixed;inset:0;background:#1d2b4f80;display:grid;place-items:center;padding:16px;z-index:40}#dmod .dlg{width:min(760px,100%)}#dmod table.led th{position:static}
+@media(max-width:820px){.refs{grid-template-columns:1fr}.ctl{margin-left:0}}`;document.head.append(c)}
+ let ok=false;try{ok=sessionStorage.getItem('ae_t')===TEACHER_PW}catch(e){}
+ if(!ok){el.innerHTML=`<form class="dlg" style="max-width:420px;margin:12vh auto"><h2>교사 현황판</h2><p>비밀번호를 입력하세요.</p><input class="in" id="dpw" type="password" inputmode="numeric" autocomplete="off" aria-label="비밀번호" style="margin-top:10px"><p class="note no" id="dpe" role="status"></p><div class="act"><button type="button" class="btn g" id="dbk">게임으로</button><button class="btn y">들어가기</button></div></form>`;
+  $('#dpw').focus();$('#dbk').onclick=back;el.firstChild.onsubmit=e=>{e.preventDefault();if($('#dpw').value===TEACHER_PW){try{sessionStorage.setItem('ae_t',TEACHER_PW)}catch(x){}dash()}else{$('#dpe').textContent='비밀번호가 맞지 않아요.';shake($('#dpw'))}};return}
+ let sc='',cl='';try{const w=JSON.parse(localStorage.getItem('ae_dash')||'{}');sc=w.sc||'';cl=w.cl||''}catch(e){}
+ let unsub=null,D=[],now=Date.now();
+ el.innerHTML=`<div class="dhd"><h1>용돈 탐험대 교사 현황판</h1><span class="conn" id="dc">연결 중</span><form class="ctl" id="df"><input class="in" id="dsc" placeholder="학교" value="${esc(sc)}" aria-label="학교"><input class="in" id="dcl" placeholder="반 (예: 5-3)" value="${esc(cl)}" aria-label="반" style="width:120px"><button class="btn">보기</button><button type="button" class="btn g" id="dclr">현황 지우기</button><button type="button" class="btn g" id="dbk">게임으로</button></form></div>
+ <div class="chips" id="dsum"></div><div class="grid" id="dgrid"></div>
+ <h2>돈 쓰기 비교</h2><div id="dcmp"></div><h2>생각 쓰기 모아 보기</h2><div id="dref"></div>`;
+ $('#dbk').onclick=back;
+ initSync().then(()=>{const f=SYNC.mode==='firebase';$('#dc').textContent=f?'실시간 연결됨':'이 기기에서만 보기 (Firebase 설정 전)';$('#dc').style.background=f?'#2f9a63':'#d9632f'});
+ const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?`${s}초 전`:s<3600?`${Math.floor(s/60)}분 전`:`${Math.floor(s/3600)}시간 전`};
+ const led=d=>(d.led||[]).map(x=>{const a=String(x).split('|'),n=a.length;return{d:+a[0],t:a.slice(1,n-2).join('|'),a:+a[n-2],b:+a[n-1]}});
+ const det=d=>{const a=d.act||{},k=actOf(d),L=led(d),last=L[L.length-1],day=dstr(d.day||0);
+  if(k==='done')return`남은 돈 ${won(d.bal)}, 목표 ${d.bal>=d.goal[1]?'달성':'미달성'}`;if(k==='report'){const n=['r1','r2','r3'].filter(x=>((d.ref||{})[x]||'').trim()).length;return`보고서 생각 쓰기 ${n}/3`}
+  if(k==='settle')return`${day}, 활동지로 남은 돈을 계산하는 중`;if(k==='tempt')return`${day}, 친구가 같이 사자고 하는 중`;
+  if(k==='mission')return`${day}, ${a.p&&PLACES[a.p]?PLACES[a.p].n+'에서 ':''}'${esc(a.m||'')}'`;if(k==='place')return`${day}, ${PLACES[a.p]?PLACES[a.p].n:''}에 들어감`;
+  return`${day}${last?`, 최근 기록: ${esc(last.t)} ${Math.abs(last.a).toLocaleString()}원`:''}`};
+ const draw=()=>{const L=D.slice().sort((a,b)=>(a.num||0)-(b.num||0)||String(a.name).localeCompare(b.name,'ko'));const cnt={};L.forEach(d=>{const k=actOf(d);cnt[k]=(cnt[k]||0)+1});
+  const avg=L.length?Math.round(L.reduce((s,d)=>s+(d.bal||0),0)/L.length/100)*100:0,hit=L.filter(d=>d.goal&&d.bal>=d.goal[1]).length;
+  $('#dsum').innerHTML=L.length?`<div>전체<b>${L.length}명</b></div>`+Object.keys(ACT).filter(k=>cnt[k]).map(k=>`<div style="color:${ACT[k][1]}">${ACT[k][0]}<b>${cnt[k]}</b></div>`).join('')+`<div>평균 남은 돈<b>${won(avg)}</b></div><div>지금 목표 이상<b>${hit}명</b></div><div>유혹 참음<b>${L.reduce((s,d)=>s+(d.res||0),0)}번</b> / 같이 삼 <b>${L.reduce((s,d)=>s+(d.gave||0),0)}번</b></div>`:'';
+  $('#dgrid').innerHTML=!sc||!cl?'<div class="empty">학교와 반을 적고 보기를 누르세요. 학생이 시작 화면에 적은 것과 똑같아야 해요. 띄어쓰기는 상관없어요.</div>':L.length?L.map((d,i)=>{const k=actOf(d),off=k!=='done'&&Date.now()-(d.updated||0)>150000,pr=d.over?1:((d.day||0)+(k==='walk'?0:.5))/(d.days||7);
+   return`<button class="sc ${off?'off':''}" data-i="${D.indexOf(d)}"><span class="nm">${esc(d.num)}번 ${esc(d.name)}</span><span class="chip" style="background:${ACT[k][1]}">${ACT[k][0]}</span><span class="dt">${det(d)}</span><span class="pbar"><i style="width:${Math.min(100,pr*100)}%"></i></span><span class="ft"><span>💰 ${won(d.bal||0)}</span><span>🎯 ${d.goal?Math.max(0,Math.min(100,Math.round(d.bal/d.goal[1]*100))):0}%</span><span>⭐ ${d.score||0}점</span><span>📒 ${(d.led||[]).length}건</span><span>⏱ ${off?'연결 끊김? ':''}${ago(d.updated||0)}</span></span></button>`}).join(''):`<div class="empty">아직 들어온 학생이 없어요. 학생들이 시작 화면에 <b>${esc(sc)}</b>, <b>${esc(cl)}</b>를 똑같이 적으면 여기에 나타나요.</div>`;
+  document.querySelectorAll('#dgrid .sc').forEach(b=>b.onclick=()=>card(D[+b.dataset.i]));
+  $('#dcmp').innerHTML=L.length?`<div class="lg">${['need','want','give','fee'].map(k=>`<span><i style="background:${KC[k]}"></i>${KN[k]}</span>`).join('')}</div><table class="cmp"><tr><th>번호</th><th>이름</th><th>수입</th><th>지출</th><th>남은 돈</th><th>목표</th><th style="width:28%">지출 나누어 보기</th><th>유혹 참음/삼</th><th>도전 미션</th></tr>${L.map(d=>{const o=d.out||0,ct=(d.ct||[]).map(x=>x.split('|'));return`<tr><td>${esc(d.num)}</td><td>${esc(d.name)}</td><td>${(d.in||0).toLocaleString()}</td><td>${o.toLocaleString()}</td><td><b>${(d.bal||0).toLocaleString()}</b></td><td>${d.goal&&d.bal>=d.goal[1]?'달성':'-'}</td><td><div class="stk" title="필요 ${d.need||0}, 원함 ${d.want||0}, 나눔 ${d.give||0}, 참가비 ${d.fee||0}">${o?['need','want','give','fee'].map(k=>`<i style="width:${(d[k]||0)/o*100}%;background:${KC[k]}"></i>`).join(''):''}</div></td><td>${d.res||0} / ${d.gave||0}</td><td>${ct.length?ct.map(c=>`${esc(c[0]).replace('수학 도전왕','수학').replace('교과 골든벨','골든벨').replace('학습 연습장','연습')} ${c[1]}/${c[2]}`).join(', '):'-'}</td></tr>`}).join('')}</table>`:'<div class="empty">학생 기록이 쌓이면 비교표가 나와요.</div>';
+  const Q=[['r1','가장 잘 쓴 돈과 까닭'],['r2','다시 한다면 쓰지 않을 돈'],['r3','앞으로의 용돈 관리']];
+  $('#dref').innerHTML=L.some(d=>d.ref&&Q.some(q=>(d.ref[q[0]]||'').trim()))?`<div class="refs">${Q.map(q=>`<section><h3>${q[1]}</h3>${L.filter(d=>d.ref&&(d.ref[q[0]]||'').trim()).map(d=>`<p><b>${esc(d.num)}번 ${esc(d.name)}</b>${esc(d.ref[q[0]])}</p>`).join('')||'<p>아직 없어요.</p>'}</section>`).join('')}</div>`:'<div class="empty">보고서에서 생각 쓰기를 한 학생이 아직 없어요.</div>'};
+ const card=d=>{const L=led(d),m=document.createElement('div');m.id='dmod';const rows=L.map(l=>`<tr><td>${dsh(l.d)}</td><td>${esc(l.t)}</td><td class="i">${l.a>0?l.a.toLocaleString():''}</td><td class="o">${l.a<0?(-l.a).toLocaleString():''}</td><td>${l.b.toLocaleString()}</td></tr>`).join('');
+  m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div class="dh"><div><h2>${esc(d.num)}번 ${esc(d.name)}</h2><p>활동지 확인용 정답입니다. 수입·지출 칸과 남은 돈을 비교해 보세요.</p></div><button class="btn g">닫기</button></div><table class="led" style="margin-top:12px"><colgroup><col style="width:11%"><col style="width:38%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup><thead><tr><th>날짜</th><th>내용</th><th>수입</th><th>지출</th><th>남은 돈</th></tr></thead><tbody>${rows||'<tr><td colspan="5">아직 기록이 없어요.</td></tr>'}</tbody></table><p style="margin-top:12px">현명 점수 ${d.score||0}점, 행복 ${d.happy||0}, 체험한 영역 ${(d.areas||[]).join(', ')||'없음'}${d.miss?`, 기한 놓친 준비물 ${d.miss}개`:''}</p></div>`;
+  document.body.append(m);const x=()=>{m.remove();removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')x()};m.querySelector('.btn').onclick=x;m.onclick=e=>{if(e.target===m)x()};addEventListener('keydown',k);m.querySelector('.btn').focus()};
+ const go=async()=>{sc=$('#dsc').value.trim();cl=$('#dcl').value.trim();if(unsub){unsub();unsub=null}D=[];draw();if(!sc||!cl)return;try{localStorage.setItem('ae_dash',JSON.stringify({sc,cl}))}catch(e){}
+  unsub=await syncListen(classKey(sc,cl),a=>{if(!a){$('#dc').textContent='연결 오류: Firebase 규칙을 확인하세요';$('#dc').style.background='#cf3324';return}D=a;draw()})};
+ $('#df').onsubmit=e=>{e.preventDefault();go()};
+ let sure=0;$('#dclr').onclick=async e=>{if(!sc||!cl)return;if(!sure++){e.currentTarget.textContent=`${cl} 기록을 모두 지울까요? 한 번 더 누르세요`;return setTimeout(()=>{sure=0;const b=$('#dclr');if(b)b.textContent='현황 지우기'},4000)}await syncClear(classKey(sc,cl));sure=0;$('#dclr').textContent='현황 지우기';D=[];draw()};
+ setInterval(()=>{if(sc&&cl&&!$('#dmod'))draw()},5000);go()}
+function back(){location.hash='';location.reload()}
 
 /* ===================== 시작 화면 ===================== */
 function start(){drawMap();const sv=load(),el=$('#start');
- el.innerHTML=`<form class="dlg"><h1>용돈 탐험대</h1><p>일주일 용돈은 ${won(CONFIG.allowance)}. 동네를 돌아다니며 미션으로 벌고, 쓸 곳을 스스로 정해 보세요.</p>${sv?`<div class="why"><b>${esc(sv.name)}</b>의 ${sv.over?'끝난 탐험이':dstr(sv.day)+' 기록이'} 있어요. <button type="button" class="btn" id="cont" style="margin-left:8px">${sv.over?'보고서 보기':'이어서 하기'}</button></div>`:''}
- <fieldset><label class="lb" for="nm">이름</label><input class="in" id="nm" maxlength="10" placeholder="이름을 입력하세요" required autocomplete="off"></fieldset>
+ el.innerHTML=`<form class="dlg"><h1>용돈 탐험대</h1><p>일주일 용돈은 ${won(CONFIG.allowance)}이에요. 동네를 돌아다니며 미션으로 돈을 벌고 꼭 필요한 곳에 쓰면서, 일주일 뒤에 <b>${CONFIG.goal[0]} 값 ${won(CONFIG.goal[1])}</b>을 남겨 보세요.</p>${sv?`<div class="why"><b>${esc(sv.name)}</b>의 ${sv.over?'끝난 탐험이':dstr(sv.day)+' 기록이'} 있어요. <button type="button" class="btn" id="cont" style="margin-left:8px">${sv.over?'보고서 보기':'이어서 하기'}</button></div>`:''}
+ <fieldset><legend>나는 누구인가요?</legend><div class="who"><label><span>학교</span><input class="in" id="sSc" maxlength="15" placeholder="예: 백학초" required autocomplete="off"></label><label><span>반</span><input class="in" id="sCl" maxlength="6" placeholder="예: 5-3" required autocomplete="off"></label><label><span>번호</span><input class="in" id="sNo" inputmode="numeric" maxlength="2" required autocomplete="off"></label><label><span>이름</span><input class="in" id="nm" maxlength="10" required autocomplete="off"></label></div><small class="tip">학교와 반은 선생님이 알려 준 대로 똑같이 적으세요.</small></fieldset>
  <fieldset><legend>캐릭터</legend><div class="rd">${CH.map((_,i)=>`<label style="min-width:70px"><input type="radio" name="ch" value="${i}" ${i?'':'checked'} aria-label="캐릭터 ${i+1}"><svg width="54" height="76" viewBox="-24 -72 48 78">${person(i)}</svg></label>`).join('')}</div></fieldset>
- <fieldset><legend>돈을 모아 사고 싶은 것</legend><div class="two"><label><span>물건 이름</span><input class="in" id="gn" maxlength="12" placeholder="예: 배드민턴 라켓" required autocomplete="off"></label><label><span>목표 금액(원)</span><input class="in" id="gp" inputmode="numeric" maxlength="7" placeholder="예: 15,000" required autocomplete="off"></label></div><small class="tip" id="gt">1주 탐험에는 10,000원에서 20,000원 사이가 알맞아요.</small></fieldset>
- <fieldset><legend>탐험 기간</legend><div class="rd"><label><input type="radio" name="wk" value="1" checked>1주</label><label><input type="radio" name="wk" value="2">2주</label></div></fieldset>
- <div class="act"><button class="btn y" style="font-size:19px;padding:12px 30px">탐험 시작하기</button></div><p style="text-align:center;font-size:14px"><a href="?teacher" id="tset">선생님용 시트 연결</a></p></form>`;
- const f=el.firstChild,gp=$('#gp'),gv=()=>+gp.value.replace(/[^\d]/g,'');gp.oninput=()=>{const v=gv();gp.value=v?v.toLocaleString('ko-KR'):'';gp.setCustomValidity('')};f.onchange=()=>$('#gt').textContent=f.wk.value==='2'?'2주 탐험에는 20,000원에서 40,000원 사이가 알맞아요.':'1주 탐험에는 10,000원에서 20,000원 사이가 알맞아요.';$('#tset').onclick=e=>{e.preventDefault();teacher()};
+ <div class="act"><button class="btn y" style="font-size:19px;padding:12px 30px">탐험 시작하기</button></div><p style="text-align:center;font-size:14px"><a href="#teacher" id="tset">교사 현황판</a></p></form>`;
+ const f=el.firstChild;try{const w=JSON.parse(localStorage.getItem('ae_who')||'{}');if(w.sc)$('#sSc').value=w.sc;if(w.cl)$('#sCl').value=w.cl}catch(e){}$('#tset').onclick=e=>{e.preventDefault();location.hash='teacher';dash()};
  if(sv)$('#cont').onclick=()=>{S=sv;el.hidden=true;hud();phone();S.over?report():next()};
- f.onsubmit=e=>{e.preventDefault();const nm=$('#nm').value.trim(),gn=$('#gn').value.trim();if(!nm)return $('#nm').focus();if(!gn)return $('#gn').focus();if(gv()<1000||gv()>100000){gp.setCustomValidity('1,000원에서 100,000원 사이로 적어 주세요.');return gp.reportValidity()}const w=+f.wk.value,g=[gn,gv()];
+ f.onsubmit=e=>{e.preventDefault();const sc=$('#sSc').value.trim(),cl=$('#sCl').value.trim(),no=+$('#sNo').value.replace(/[^\d]/g,''),nm=$('#nm').value.trim();if(!sc)return $('#sSc').focus();if(!cl)return $('#sCl').focus();if(!no)return $('#sNo').focus();if(!nm)return $('#nm').focus();const w=1,g=CONFIG.goal;try{localStorage.setItem('ae_who',JSON.stringify({sc,cl}))}catch(x){}const sk='ae_sid_'+classKey(sc,cl)+'_'+no+'_'+nm;let sid;try{sid=localStorage.getItem(sk)}catch(x){}if(!sid){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{localStorage.setItem(sk,sid)}catch(x){}}
   const nd=shuf(Object.keys(NEEDS));if(nd[nd.length-1]==='gift')nd.unshift(nd.pop());const su=shuf(Object.keys(SURPRISES)),plan={needs:{},sur:{},tempt:shuf(TEMPT.map((_,i)=>i))};for(let k=0;k<w;k++){[0,2,3].forEach(d=>plan.needs[k*7+d]=nd.pop());[1,4].forEach(d=>{const s=su.pop();if(s)plan.sur[k*7+d]=s})}
-  S={name:nm,ch:+f.ch.value,goal:g,weeks:w,day:0,acts:3,bal:0,led:[],score:0,happy:50,st:{},did:{},needs:[],q:[],res:0,chores:[],npc:null,plan};
-  el.hidden=true;newDay();S.q.unshift(['msg',['🗺️','가고 싶은 곳을 누르세요','지도에서 건물을 누르거나 방향키로 걸어가요. 미션은 하루에 '+CONFIG.actsPerDay+'번 할 수 있고, 오른쪽 휴대폰에 용돈 기입장이 바로 적혀요.']]);next()}}
-start();if(new URLSearchParams(location.search).has('teacher'))teacher();requestAnimationFrame(tick);
+  S={name:nm,school:sc,cls:cl,num:no,sid,started:Date.now(),act:{k:'walk'},ch:+f.ch.value,goal:g,weeks:w,day:0,acts:3,bal:0,led:[],score:0,happy:50,st:{},did:{},needs:[],q:[],res:0,chores:[],npc:null,plan};
+  el.hidden=true;newDay();S.q.unshift(['msg',['🗺️','가고 싶은 곳을 누르세요','지도에서 건물을 누르거나 방향키로 걸어가요. 미션은 하루에 '+CONFIG.actsPerDay+'번 할 수 있고, 오른쪽 휴대폰 기록을 보며 용돈기입장 활동지에 수입인지 지출인지 직접 판단해 적으세요.']]);next()}}
+start();if(location.hash==='#teacher')dash();setInterval(()=>{if(S&&S.sid&&!document.hidden)push()},60000);requestAnimationFrame(tick);
 </script>
 </body>
 </html>
