@@ -19,12 +19,13 @@ button{cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
 #app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:12px}
 #left{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;gap:10px}
-#hud{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:8px 10px 8px 16px}
-#date{font-family:var(--sign);font-size:23px;line-height:1.2}
+#hud{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:8px 10px 8px 16px}
+#date{font-family:var(--sign);font-size:21px;line-height:1.2;white-space:nowrap}#hud .stat{font-size:14px;white-space:nowrap}#hud .bar{width:60px}#hud .btn{padding:10px 14px}
 .stat{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:500}
 .pips{display:flex;gap:4px}.pips i{width:18px;height:18px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}.pips i.off{background:#e6e9f0;border-color:#aab2c6}
 .bar{width:84px;height:12px;border-radius:6px;background:#e6e9f0;overflow:hidden}.bar i{display:block;height:100%;background:#ef6c8f;transition:width .4s}
 #hud .sp{flex:1}
+#stp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:6px 12px;font-size:14px;font-weight:500}#stp b{margin-right:4px}#stp span{border:2px dashed #b4bccd;color:#78819a;border-radius:20px;padding:1px 11px}#stp span.on{border:2px solid var(--out);color:var(--out);background:#fff1ee}
 .btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;background:var(--ink);color:#fff;min-height:44px}
 .btn:hover{background:#2b3f72}.btn.y{background:var(--sun);color:var(--ink)}.btn.y:hover{background:#ffd75f}
 .btn.g{background:#e8ecf5;color:var(--ink)}.btn.g:hover{background:#d9dfed}
@@ -47,7 +48,7 @@ button{cursor:pointer;touch-action:manipulation}
 #goalbar{margin-top:6px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px}#peek{border:0;border-radius:8px;background:#ffffff2e;color:#fff;font-size:12.5px;padding:4px 9px;min-height:30px}#peek:hover{background:#ffffff45}#bal.hid{font-size:17px;opacity:.85}
 #goalbar div{height:8px;border-radius:4px;background:#ffffff3d;margin-top:3px;overflow:hidden}#goalbar i{display:block;height:100%;background:var(--sun);transition:width .5s}
 #pv{background:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);flex:1;overflow-y:auto;min-height:0}
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);background:#fff}
+#tabs{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--rule);background:#fff}
 #tabs button{border:0;background:none;padding:11px 0 14px;font-weight:500;font-size:14.5px;color:var(--soft)}
 #tabs button[aria-selected=true]{color:var(--green);font-weight:700;box-shadow:inset 0 3px var(--green)}
 #tabs b{display:inline-block;min-width:19px;border-radius:10px;background:var(--out);color:#fff;font-size:12px;line-height:19px;margin-left:4px}
@@ -67,7 +68,7 @@ table.led{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var
 .lst{list-style:none;padding:0;margin:0;font-family:var(--hand);font-weight:700;font-size:18px;line-height:1.2}
 .lst li{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:center;padding:8px 12px 8px 8px;border-bottom:1px solid var(--rule);background:var(--paper)}
 .lst li.dh2{display:block;background:#e3f2e8;font:500 12.5px var(--body);color:var(--green);padding:5px 12px;position:sticky;top:0}
-.lst .no{font:500 12px var(--body);color:var(--soft);text-align:center}.lst .am{font-variant-numeric:tabular-nums}
+.lst .am.i{color:var(--in)}.lst .am.o{color:var(--out)}.lst .no{font:500 12px var(--body);color:var(--soft);text-align:center}.lst .am{font-variant-numeric:tabular-nums}
 .lst li.new{animation:nw 2.2s}
 /* modal */
 #modal{position:absolute;inset:0;background:#1d2b4f80;display:grid;place-items:center;padding:14px;z-index:5;border-radius:18px}
@@ -83,6 +84,7 @@ table.led{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var
 .ch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .ch button{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:14px;text-align:left;min-height:104px;font-weight:700;font-size:17px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .ch button:hover:not(:disabled){background:#fff7d9}.ch button:disabled{opacity:.5;cursor:not-allowed}.ch .amt{font-size:22px;font-weight:400}
+.hap{display:block;font:700 13px var(--body);color:#c2185b;margin-top:2px}.amt.i .hap,.amt.o .hap{color:#c2185b}
 .big{font-size:56px;line-height:1.1;text-align:center}
 .act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .gm{position:relative;height:min(330px,46vh);border-radius:14px;margin-top:12px;overflow:hidden;background:var(--sky);touch-action:none;user-select:none}
@@ -114,6 +116,7 @@ fieldset{border:0;padding:0;margin-top:16px}legend,.lb{font-weight:700;margin-bo
 .send{border:3px solid var(--ink);border-radius:16px;padding:18px 20px;margin-top:22px}.send h2{margin-top:0!important}.frm{display:grid;grid-template-columns:90px 90px 1fr auto;gap:10px;align-items:end;margin-top:8px}.frm.c{grid-template-columns:80px 80px 1fr 1fr auto}
 .note{margin-top:12px;font-weight:700}.note.ok{color:#14603a}.note.no{color:var(--out)}
 .steps{padding-left:24px}.steps>li{margin-top:18px}.steps pre{max-height:190px;overflow:auto;background:#f1f4f9;border-radius:10px;padding:12px;font:13px/1.45 Consolas,monospace;white-space:pre;margin-top:8px}.steps .in{margin-top:6px}
+table.rec{width:100%;border-collapse:collapse;font-size:16px}.rec th{background:#e3f2e8;font-weight:500;padding:7px;border-bottom:2px solid var(--green)}.rec td{padding:7px 8px;border-bottom:1px solid var(--rule)}.rec td:nth-child(1),.rec td:nth-child(2){text-align:center}.rec td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.rec td.i{color:var(--in)}.rec td.o{color:var(--out)}
 /* report */
 #rep{position:fixed;inset:0;z-index:25;background:#e9f3ec;overflow:auto;padding:24px}
 #rep .sh{background:#fff;max-width:900px;margin:auto;border-radius:16px;padding:30px 36px}
@@ -123,7 +126,7 @@ fieldset{border:0;padding:0;margin-top:16px}legend,.lb{font-weight:700;margin-bo
 #rep textarea{height:74px;resize:vertical;font-size:16px;margin-bottom:12px}
 @media(max-width:820px){html,body{overflow:auto;height:auto}#app{grid-template-columns:minmax(0,1fr);height:auto}#stage{aspect-ratio:1200/860;flex:none}#modal{position:fixed;border-radius:0}#phone{max-width:none;width:min(390px,100%);height:700px;aspect-ratio:auto;margin:auto}.sum{grid-template-columns:1fr 1fr}.frm,.frm.c{grid-template-columns:1fr 1fr}#rep .sh{padding:20px}.dlg{padding:16px}.cards{grid-template-columns:repeat(4,1fr)}.opt,.ch{grid-template-columns:1fr}.it{grid-template-columns:1fr auto}.it .btn{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{html,body{overflow:visible;height:auto;background:#fff}#app,#start,.np{display:none!important}#rep{position:static;padding:0;background:#fff}#rep .sh{padding:0;max-width:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{#rep textarea{border:1px solid #999;height:auto;min-height:60px}html,body{overflow:visible;height:auto;background:#fff}#app,#start,.np{display:none!important}#rep{position:static;padding:0;background:#fff}#rep .sh{padding:0;max-width:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -131,13 +134,14 @@ fieldset{border:0;padding:0;margin-top:16px}legend,.lb{font-weight:700;margin-bo
   <main id="left">
     <div id="hud">
       <span id="date"></span>
-      <span class="stat">남은 활동 <span class="pips" id="pips"></span></span>
-      <span class="stat">행복 <span class="bar"><i id="hp"></i></span></span>
+      <span class="stat">활동 <span class="pips" id="pips"></span></span>
+      <span class="stat">행복 <b><span id="hpn">50</span>점</b><span class="bar"><i id="hp"></i></span></span>
       <span class="stat">현명 점수 <b id="sc">0</b></span>
-      <span class="sp"></span>
+      <span class="stat" id="ghud" style="background:#fff3c4;border-radius:8px;padding:3px 10px"></span><span class="sp"></span>
       <button class="btn g" id="snd" aria-label="소리 켜고 끄기">🔊</button>
       <button class="btn y" id="endday">하루 마치기</button>
     </div>
+    <div id="stp" aria-label="체험 도장"></div>
     <div id="stage">
       <svg id="map" viewBox="0 0 1200 860" aria-label="우리 동네 지도"></svg>
       <button id="hint" hidden></button>
@@ -146,9 +150,9 @@ fieldset{border:0;padding:0;margin-top:16px}legend,.lb{font-weight:700;margin-bo
   </main>
   <aside id="phone" aria-label="나의 용돈 기입장">
     <div id="scr">
-      <div id="ph"><div class="t" id="pname">나의 용돈 기입장</div><div class="b"><span>남은 돈</span><span id="bal"></span></div><div id="goalbar"><span></span><button id="peek" type="button">남은 돈 확인</button></div></div>
+      <div id="ph"><div class="t" id="pname">나의 용돈 기입장</div><div class="b"><span>남은 돈</span><span id="bal"></span></div><div id="goalbar"><span></span></div></div>
       <div id="pv"></div>
-      <div id="tabs" role="tablist"><button role="tab" data-t="led">기입장</button><button role="tab" data-t="todo">할 일</button><button role="tab" data-t="ana">도장</button></div>
+      <div id="tabs" role="tablist"><button role="tab" data-t="led">기입장</button><button role="tab" data-t="todo">할 일</button></div>
     </div>
   </aside>
 </div>
@@ -164,7 +168,8 @@ const CONFIG={
   contestPrize:1000,     // 도전 미션 상금
   practicePerQ:100,      // 학습 연습장: 한 문제 맞힐 때마다 받는 돈
   startDate:[2026,4,6],  // 게임 속 첫날 (월요일로 맞추기)
-  goal:['축구공',6000]   // 일주일 동안 남겨야 할 목표 (물건, 금액)
+  goal:['',6000],        // 일주일 뒤 남겨야 할 목표 금액 (두 번째 값만 바꾸세요)
+  happyGoal:50           // 일주일 뒤 지켜야 할 행복 점수
 };
 /* 집안일·심부름·자기관리 미션. area: 영역, pay: 보상, g: 미니게임 종류 */
 const MISSIONS={
@@ -369,7 +374,7 @@ $('#hint').onclick=()=>{const n=near();if(n)enter(n)};
 $('#map').addEventListener('click',e=>{if(!S||busy||!$('#modal').hidden)return;if(e.target.closest('#npc'))return walkTo('npc');const p=e.target.closest('.pl');if(p)return walkTo(p.dataset.id);const m=$('#map').getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);me.go=null;me.path=route(Math.max(20,Math.min(1180,q.x)),Math.max(30,Math.min(845,q.y)))});
 
 /* ===================== 화면 갱신 ===================== */
-function hud(){$('#date').textContent=dstr(S.day);$('#pips').innerHTML=Array.from({length:CONFIG.actsPerDay},(_,i)=>`<i class="${i<S.acts?'':'off'}"></i>`).join('');$('#pips').setAttribute('aria-label',S.acts+'번');$('#hp').style.width=S.happy+'%';$('#sc').textContent=S.score;$('#endday').classList.toggle('pulse',!S.acts);
+function hud(){$('#date').textContent=dstr(S.day);$('#pips').innerHTML=Array.from({length:CONFIG.actsPerDay},(_,i)=>`<i class="${i<S.acts?'':'off'}"></i>`).join('');$('#pips').setAttribute('aria-label',S.acts+'번');$('#hp').style.width=S.happy+'%';$('#hpn').textContent=S.happy;$('#ghud').innerHTML=`🎯 <b>${won(S.goal[1])}</b> 남기기, 행복 <b>${CONFIG.happyGoal}점</b> 이상`;$('#hp').style.background=S.happy<CONFIG.happyGoal?'#f0a3b6':'#ef6c8f';$('#stp').innerHTML=`<b>체험 도장 ${AREAS.filter(a=>S.st[a]).length}/6</b>`+AREAS.map(a=>`<span class="${S.st[a]?'on':''}">${S.st[a]?'✔ ':''}${a}</span>`).join('')+'<small style="color:var(--soft)">모두 모으면 현명 점수 +10</small>';$('#sc').textContent=S.score;$('#endday').classList.toggle('pulse',!S.acts);
  const mk={};S.needs.filter(n=>!n.done).forEach(n=>mk[NEEDS[n.id].at]=1);
  $('#marks').innerHTML=Object.keys(mk).map(id=>{const[x,y,w]=PLACES[id].box;return `<g transform="translate(${x+w-14} ${y+20})"><circle r="17" fill="#cf3324" stroke="#fff" stroke-width="4"/><text y="9" font-size="25" fill="#fff" text-anchor="middle">!</text></g>`}).join('');
  $('#npc').innerHTML=S.npc?`<g transform="translate(${S.npc.at}) scale(1.05)">${person((S.ch+1)%4)}<g transform="translate(0 -92)"><path d="M-24-17h48a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H8L0 21-8 11h-16a8 8 0 0 1-8-8V-9a8 8 0 0 1 8-8z" fill="#fff" stroke="#1d2b4f" stroke-width="3"/><text y="5" font-size="20" text-anchor="middle">저기!</text></g></g>`:'';
@@ -377,16 +382,16 @@ function hud(){$('#date').textContent=dstr(S.day);$('#pips').innerHTML=Array.fro
 const sums=()=>{const r={in:0,out:0,need:0,want:0,give:0,fee:0};S.led.forEach(l=>{if(l.a>0)r.in+=l.a;else{r.out-=l.a;r[l.k]-=l.a}});return r};
 const ledTable=(rows,nw)=>`<table class="led"><colgroup><col style="width:12%"><col style="width:35%"><col style="width:17.5%"><col style="width:17.5%"><col style="width:18%"></colgroup><thead><tr><th>날짜</th><th>내용</th><th>수입</th><th>지출</th><th>남은 돈</th></tr></thead><tbody>${rows.map((l,i)=>`<tr class="${nw&&i===rows.length-1?'new':''}"><td>${dsh(l.d)}</td><td>${esc(l.t)}</td><td class="i">${l.a>0?l.a.toLocaleString():''}</td><td class="o">${l.a<0?(-l.a).toLocaleString():''}</td><td>${l.b.toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
 const kbars=r=>['need','want','give','fee'].map(k=>`<div class="row"><span>${KN[k]}</span><b>${won(r[k])}</b></div><div class="mb"><i style="width:${r.out?r[k]/r.out*100:0}%;background:${KC[k]}"></i></div>`).join('');
-const listView=nw=>S.led.length?`<ul class="lst">${S.led.map((l,i)=>`${!i||S.led[i-1].d!==l.d?`<li class="dh2">${dstr(l.d)}</li>`:''}<li class="${nw&&i===S.led.length-1?'new':''}"><span class="no">${i+1}</span><span>${esc(l.t)}</span><span class="am">${Math.abs(l.a).toLocaleString()}원</span></li>`).join('')}</ul>`:'<div class="pp"><p>아직 기록이 없어요.</p></div>';
+const recTable=()=>`<table class="rec"><thead><tr><th style="width:9%">번호</th><th style="width:14%">날짜</th><th>내용</th><th style="width:20%">금액</th></tr></thead><tbody>${S.led.map((l,i)=>`<tr><td>${i+1}</td><td>${dsh(l.d)}</td><td>${esc(l.t)}</td><td class="${l.a>0?'i':'o'}">${Math.abs(l.a).toLocaleString()}원</td></tr>`).join('')}</tbody></table>`;
+const listView=nw=>S.led.length?`<ul class="lst">${S.led.map((l,i)=>`${!i||S.led[i-1].d!==l.d?`<li class="dh2">${dstr(l.d)}</li>`:''}<li class="${nw&&i===S.led.length-1?'new':''}"><span class="no">${i+1}</span><span>${esc(l.t)}</span><span class="am ${l.a>0?'i':'o'}">${Math.abs(l.a).toLocaleString()}원</span></li>`).join('')}</ul>`:'<div class="pp"><p>아직 기록이 없어요.</p></div>';
 let peekT=0;
 const stamps=()=>`<div class="st">${AREAS.map(a=>`<div class="${S.st[a]?'on':''}">${a}</div>`).join('')}</div>`;
-function phone(nw){$('#pname').textContent=S.name+'의 기록';const pk=Date.now()<peekT;$('#bal').textContent=pk?won(S.bal):'활동지에서 계산해요';$('#bal').classList.toggle('hid',!pk);$('#goalbar span').textContent=`목표: ${S.goal[0]} 값 ${won(S.goal[1])} 남기기`;
+function phone(nw){$('#pname').textContent=S.name+'의 돈 기록';$('#bal').textContent=won(S.bal);$('#goalbar span').innerHTML='<span style="color:#bcd7ff">■</span> 들어온 돈 &nbsp; <span style="color:#ffb3a8">■</span> 나간 돈';
  const open=S.needs.filter(n=>!n.done).length;document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===tab);if(b.dataset.t==='todo')b.innerHTML='할 일'+(open?`<b>${open}</b>`:'')});
  const v=$('#pv');
  if(tab==='led'){v.innerHTML=listView(nw);v.scrollTop=1e6}
  else if(v.scrollTop=0,tab==='todo')v.innerHTML=`<div class="pp"><h3>꼭 사야 할 것</h3>${S.needs.length?[...S.needs].reverse().map(n=>{const N=NEEDS[n.id];return `<div class="todo ${n.done?'ok':''}"><b>${N.n} ${won(N.p)}</b>${n.done?(n.done===1?'샀어요':'기한이 지났어요'):`${N.t} ${PLACES[N.at].n}에서 ${WD[dateOf(n.due).getDay()]}요일까지`}</div>`}).join(''):'<p>아직 없어요. 알림장이 오면 여기에 적혀요.</p>'}</div>`;
  else v.innerHTML=`<div class="pp"><h3>체험한 영역</h3>${stamps()}<p style="margin-top:14px;font-size:14px;color:var(--soft)">여섯 영역을 모두 체험하면 현명 점수 +10</p></div>`}
-$('#peek').onclick=()=>{if(!S)return;peekT=Date.now()+3000;phone();setTimeout(()=>S&&phone(),3100)};
 function money(a,t,k){S.bal+=a;S.led.push({d:S.day,t,a,b:S.bal,k});tab='led';phone(true);save();a>0?coin():beep(520,390)}
 const feel=(h=0,s=0)=>{S.happy=Math.max(0,Math.min(100,S.happy+h));S.score=Math.max(0,S.score+s);hud();save()};
 const stamp=a=>{if(a&&!S.st[a]){S.st[a]=1;if(AREAS.every(x=>S.st[x]))S.score+=10}};
@@ -399,22 +404,22 @@ function msg(e,t,d,btn='확인',cb=shut){const x=dlg(`<div class="big">${e}</div
 function next(){if(!S.q.length)return save();const[t,id]=S.q[0];const pop=()=>{S.q.shift();save()};
  if(t==='msg'){pop();return msg(...id)}
  if(t==='need'){pop();const N=NEEDS[id];return msg('📒','알림장이 왔어요',`${N.t}<br><b>${N.n}</b>(${won(N.p)})을 <b>${WD[dateOf(S.day+2).getDay()]}요일까지</b> ${PLACES[N.at].n}에서 사세요.`.replace(/\(([^)]*)\)을/,'($1)을'),'알겠어요')}
- if(t==='sur'){const E=SURPRISES[id],[al,p,nm]=E.a,[bl,bm,bs,ac]=E.b;const x=dlg(`<div class="big">${E.e}</div><h2 style="margin-top:8px">${E.t}</h2><p>${E.d} 어떻게 할까요?</p>${S.bal<p?`<p><b>가진 돈이 모자라서 살 수 없어요.</b></p>`:''}<div class="ch"><button ${S.bal<p?'disabled':''}>${al}<span class="amt o">−${won(p)}</span></button><button>${bl}<span class="amt">0원</span></button></div>`);const[a,b]=x.querySelectorAll('.ch button');
+ if(t==='sur'){const E=SURPRISES[id],[al,p,nm]=E.a,[bl,bm,bs,ac]=E.b;const x=dlg(`<div class="big">${E.e}</div><h2 style="margin-top:8px">${E.t}</h2><p>${E.d} 어떻게 할까요?</p>${S.bal<p?`<p><b>가진 돈이 모자라서 살 수 없어요.</b></p>`:''}<div class="ch"><button ${S.bal<p?'disabled':''}>${al}<span class="amt o">−${won(p)}</span></button><button>${bl}<span class="amt">0원<small class="hap">현명 점수 +${bs}점</small></span></button></div>`);const[a,b]=x.querySelectorAll('.ch button');
   a.onclick=()=>{pop();money(-p,nm,'need');msg('🛍️','문제를 해결했어요',`예상하지 못한 지출로 ${won(p)}을 썼어요. 이런 날을 위해 비상금을 조금 남겨 두면 든든해요.`)};b.onclick=()=>{pop();if(ac)S.acts=Math.max(0,S.acts-ac);feel(0,bs);good();msg('👍','돈을 쓰지 않고 해결했어요',bm+`<br><b>현명 점수 +${bs}</b>`)}}}
 
 function enter(id){if(id==='npc')return tempt();const P=PLACES[id];S.act={k:'place',p:id};save();if(P.wd&&weekend())return msg('🏫','오늘은 쉬는 날','학교는 월요일에 다시 열려요.');
  const ms=(id==='home'?S.chores:P.m||[]).filter(m=>!(MISSIONS[m].wk&&!weekend())),nd=S.needs.filter(n=>!n.done&&NEEDS[n.id].at===id);
  const used=(k,f)=>f==='week'?S.did[k]!==undefined&&Math.floor(S.did[k]/7)===wk():S.did[k]===S.day;
  const pay=M=>M.contest?`<span class="amt i">+${won(CONFIG.contestPrize)}</span>`:M.practice?`<span class="amt i">문제당 ${won(CONFIG.practicePerQ)}</span>`:`<span class="amt ${M.pay?'i':''}">${M.pay?'+'+won(M.pay):'0원'}</span>`;
- const mr=m=>{const M=MISSIONS[m],u=used(m,M.freq||'day'),poor=M.contest&&S.bal<CONFIG.contestFee;return `<div class="it"><div><b>${M.n}</b><span class="tag">${M.area}</span><small>${M.contest?`${M.note}, 실패하면 참가비 ${won(CONFIG.contestFee)}`:M.note||''}</small></div>${pay(M)}<button class="btn" data-m="${m}" ${u||!S.acts||poor?'disabled':''}>${u?'완료':poor?'돈 부족':'하기'}</button></div>`};
- const br=(k,G,d,u)=>`<div class="it"><div><b>${G.e||'🎒'} ${G.n}</b><span class="tag ${G.k||'need'}">${KN[G.k||'need']}</span><small>${S.bal>=G.p?'':'가진 돈이 모자라요'}</small></div><span class="amt o">−${won(G.p)}</span><button class="btn" ${d}="${k}" ${S.bal<G.p||u?'disabled':''}>${u?'완료':G.k==='give'?'참여하기':G.area?'체험하기':'사기'}</button></div>`;
+ const mr=m=>{const M=MISSIONS[m],u=used(m,M.freq||'day'),poor=M.contest&&S.bal<CONFIG.contestFee;return `<div class="it"><div><b>${M.n}</b><span class="tag">${M.area}</span><small>${M.contest?`${M.note}, 실패하면 참가비 ${won(CONFIG.contestFee)}`:M.note||''}</small></div>${pay(M).replace('</span>',`<small class="hap">행복 +${M.happy||1}점</small></span>`)}<button class="btn" data-m="${m}" ${u||!S.acts||poor?'disabled':''}>${u?'완료':poor?'돈 부족':'하기'}</button></div>`};
+ const br=(k,G,d,u)=>`<div class="it"><div><b>${G.e||'🎒'} ${G.n}</b><span class="tag ${G.k||'need'}">${KN[G.k||'need']}</span><small>${S.bal>=G.p?'':'가진 돈이 모자라요'}</small></div><span class="amt o">−${won(G.p)}${G.h?`<small class="hap">행복 +${G.h}점</small>`:''}</span><button class="btn" ${d}="${k}" ${S.bal<G.p||u?'disabled':''}>${u?'완료':G.k==='give'?'참여하기':G.area?'체험하기':'사기'}</button></div>`;
  const x=dlg(`<div class="dh"><div><h2>${P.n}</h2><p>${P.d}</p></div><button class="btn g x">나가기</button></div>${ms.length?`<h3>미션</h3>${S.acts?'':'<p>오늘 활동을 모두 썼어요. 하루를 마치면 다시 할 수 있어요.</p>'}${ms.map(mr).join('')}`:''}${nd.length||P.b?`<h3>돈 쓰기</h3>${nd.map(n=>br(n.id,NEEDS[n.id],'data-n')).join('')}${(P.b||[]).map(b=>br(b,GOODS[b],'data-b',GOODS[b].freq&&used(b,'week'))).join('')}`:''}`);
  x.querySelector('.x').onclick=shut;
  x.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>play(b.dataset.m));
  x.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=S.needs.find(v=>v.id===b.dataset.n&&!v.done),N=NEEDS[n.id];n.done=1;money(-N.p,N.n,'need');feel(0,5);msg('🎒','꼭 필요한 것을 샀어요',`기한 안에 준비했어요. <b>현명 점수 +5</b>`)});
  x.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>buy(b.dataset.b))}
 function buy(k,after){const G=GOODS[k];S.did[k]=S.day;money(-G.p,G.n,G.k);stamp(G.area);feel(G.h,G.s||0);msg(G.e,G.k==='give'?'마음을 나누었어요':'하고 싶던 것을 했어요',`${G.m||''} 행복 +${G.h}${G.s>0?`, <b>현명 점수 +${G.s}</b>`:''}`,'확인',after||shut)}
-function tempt(){const[k,say,no,res]=TEMPT[S.npc.i],G=GOODS[k];me.path=[];S.act={k:'tempt'};save();const fr=pick(['지우','서준','하윤','도윤']);const x=dlg(`<div class="big">${G.e}</div><h2 style="margin-top:8px">친구 ${fr}: “${say}”</h2><p>사야 할까요, 참아야 할까요?</p><div class="ch"><button ${S.bal<G.p?'disabled':''}>${k==='song'?'같이 간다':'같이 산다'}<span class="amt o">−${won(G.p)}</span></button><button>${no}<span class="amt">0원</span></button></div>`);const[a,b]=x.querySelectorAll('.ch button');
+function tempt(){const[k,say,no,res]=TEMPT[S.npc.i],G=GOODS[k];me.path=[];S.act={k:'tempt'};save();const fr=pick(['지우','서준','하윤','도윤']);const x=dlg(`<div class="big">${G.e}</div><h2 style="margin-top:8px">친구 ${fr}: “${say}”</h2><p>사야 할까요, 참아야 할까요?</p><div class="ch"><button ${S.bal<G.p?'disabled':''}>${k==='song'?'같이 간다':'같이 산다'}<span class="amt o">−${won(G.p)}<small class="hap">행복 +${G.h}점</small></span></button><button>${no}<span class="amt">0원<small class="hap">현명 점수 +5점</small></span></button></div>`);const[a,b]=x.querySelectorAll('.ch button');
  a.onclick=()=>{S.npc=null;S.gave=(S.gave||0)+1;buy(k)};b.onclick=()=>{S.npc=null;S.res++;feel(0,5);good();msg('💪','잘 참았어요',res+'<br><b>저축 성공! 현명 점수 +5</b>')}}
 
 /* ===================== 미션 ===================== */
@@ -423,7 +428,7 @@ function play(m){const M=MISSIONS[m];S.act={k:'mission',p:S.act&&S.act.p,m:M.n};
  const fin=(pay,txt,e='🎉',t='미션 성공')=>{S.did[m]=S.day;S.acts--;stamp(M.area);if(pay)money(pay,pay<0?M.n+' 참가비':M.n,pay<0?'fee':undefined);feel(M.happy||1,pay>0?1:0);msg(e,t,txt)};
  if(M.contest)return quiz(frame(`3문제 중 2문제 이상 맞히면 ${won(CONFIG.contestPrize)}, 아니면 참가비 ${won(CONFIG.contestFee)}을 내요.`,false),M.contest==='math'?mathSet(3):bellSet(3),c=>(S.ct=(S.ct||[]).concat([[M.n,c,3]]),c>1)?fin(CONFIG.contestPrize,`3문제 중 ${c}문제를 맞혀 상금을 받았어요.`,'🏆'):fin(-CONFIG.contestFee,`3문제 중 ${c}문제를 맞혔어요. 도서관 학습 연습장에서 연습하고 다시 도전해요.`,'😅','아쉬워요'));
  if(M.practice)return quiz(frame('한 문제를 맞힐 때마다 돈을 받아요. 틀려도 풀이를 보고 배우면 돼요.'),mathSet(5),c=>(S.ct=(S.ct||[]).concat([[M.n,c,5]]),fin(c*CONFIG.practicePerQ,`5문제 중 ${c}문제를 맞혔어요.${c?'':' 풀이를 떠올리며 다시 도전해 봐요.'}`,'📖','연습을 마쳤어요')));
- const ok=(p=M.pay,t)=>fin(p,t||(p?`${won(p)}을 받았어요. 활동지에 적어 보세요.`:`신나게 놀았어요. 행복 +${M.happy}`));
+ const ok=(p=M.pay,t)=>fin(p,t||(p?`${won(p)}을 받았어요. 오른쪽 기록을 확인해 보세요.`:`신나게 놀았어요. 행복 +${M.happy}`));
  GAMES[M.g[0]](frame,ok,...M.g.slice(1))}
 function quiz(bd,qs,end){let i=0,c=0;const show=()=>{const[sj,q,o,why]=qs[i],or=shuf(o.map((t,k)=>[t,k===0]));bd.innerHTML=`<p class="pg">${i+1} / ${qs.length} (${sj})</p><p class="q">${q}</p><div class="opt">${or.map(v=>`<button>${v[0]}</button>`).join('')}</div><div class="rs"></div>`;
   const bs=[...bd.querySelectorAll('.opt button')];bs.forEach((b,k)=>b.onclick=()=>{bs.forEach((z,j)=>{z.disabled=true;if(or[j][1])z.classList.add('ok')});const r=or[k][1];if(r){c++;good()}else{b.classList.add('no');bad()}
@@ -465,8 +470,8 @@ function newDay(){S.acts=CONFIG.actsPerDay;const d=S.day%7;
  const s=S.plan.sur[S.day];if(s)S.q.push(['sur',s]);
  S.npc={i:S.plan.tempt[S.day%S.plan.tempt.length],at:pick(SPOTS)};me.x=190;me.y=290;me.path=[];me.go=null;hud();phone(true);save()}
 function endDay(){const t=S.led.filter(l=>l.d===S.day),i=t.filter(l=>l.a>0).reduce((s,l)=>s+l.a,0),o=-t.filter(l=>l.a<0).reduce((s,l)=>s+l.a,0),due=S.needs.filter(n=>!n.done&&n.due===S.day);
- const x=dlg(`<h2>${dstr(S.day)}을 마칠까요?</h2><p class="q">${t.length?`오늘 생긴 일 ${t.length}가지를 활동지에 모두 적었나요? 수입인지 지출인지, 남은 돈이 맞는지도 확인하세요.`:'오늘은 돈이 오간 일이 없어요.'}</p>${S.acts?`<p style="margin-top:14px">아직 활동을 ${S.acts}번 더 할 수 있어요.</p>`:''}${due.map(n=>`<p style="margin-top:14px;color:var(--out)"><b>오늘까지 사야 해요: ${NEEDS[n.id].n} (${PLACES[NEEDS[n.id].at].n})</b></p>`).join('')}<div class="act"><button class="btn g x">더 돌아다니기</button><button class="btn y">잠자기</button></div>`);
- x.querySelector('.x').onclick=shut;x.querySelector('.y').onclick=()=>{if(S.day%7===6)settle();else pass()}}
+ const x=dlg(`<h2>${dstr(S.day)}을 마칠까요?</h2><p class="q">${t.length?`오늘 돈이 오간 일 ${t.length}가지가 오른쪽에 기록됐어요.`:'오늘은 돈이 오간 일이 없어요.'} 잠을 자면 행복 점수가 4점 줄어요.</p>${S.happy<CONFIG.happyGoal?`<p style="margin-top:10px;color:var(--out)"><b>지금 행복 점수는 ${S.happy}점이에요. 돈이 들지 않는 놀이나 꼭 하고 싶던 작은 소비로 기분을 챙겨 보세요.</b></p>`:''}${S.acts?`<p style="margin-top:14px">아직 활동을 ${S.acts}번 더 할 수 있어요.</p>`:''}${due.map(n=>`<p style="margin-top:14px;color:var(--out)"><b>오늘까지 사야 해요: ${NEEDS[n.id].n} (${PLACES[NEEDS[n.id].at].n})</b></p>`).join('')}<div class="act"><button class="btn g x">더 돌아다니기</button><button class="btn y">잠자기</button></div>`);
+ x.querySelector('.x').onclick=shut;x.querySelector('.y').onclick=()=>pass()}
 function settle(){const l=S.led.filter(l=>Math.floor(l.d/7)===wk()),i=l.filter(v=>v.a>0).reduce((s,v)=>s+v.a,0),o=-l.filter(v=>v.a<0).reduce((s,v)=>s+v.a,0),c=S.bal-i+o;
  const x=dlg(`<h2>${wk()+1}주 결산</h2><p class="q">활동지에 계산한 마지막 남은 돈을 적어 보세요.</p><form class="act" style="justify-content:flex-start"><input class="in" style="width:200px" inputmode="numeric" aria-label="남은 돈" autocomplete="off"><button class="btn y">확인</button></form><p class="pg"></p>`);S.act={k:'settle'};save();$('#phone').style.visibility='hidden';cleanups.push(()=>$('#phone').style.visibility='');
  const n=x.querySelector('input');n.focus();let tr=0;x.querySelector('form').onsubmit=e=>{e.preventDefault();const r=n.value&&+n.value.replace(/[^\d]/g,'')===S.bal;if(r||tr++){r?good():bad();if(r)feel(0,5);msg(r?'🧮':'📒',r?'계산이 딱 맞아요':'함께 확인해요',`${c?won(c)+' + ':''}수입 ${won(i)} − 지출 ${won(o)} = <b>남은 돈 ${won(S.bal)}</b>${r?'<br>현명 점수 +5':''}`,'다음',pass)}else{bad();shake(n);x.querySelector('.pg').textContent='다시 확인해 보세요. 수입은 더하고 지출은 뺐나요?'}}}
@@ -478,8 +483,8 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{if(S){tab=b.
 
 /* ===================== 결과 보고서 ===================== */
 function report(){const r=sums(),hit=S.bal>=S.goal[1],wr=r.out?r.want/r.out:0,miss=S.needs.filter(n=>n.done===2).length;
- const c=[];c.push(hit?`목표인 ${esc(S.goal[0])} 값 ${won(S.goal[1])}을 남겼어요.`:`목표까지 ${won(S.goal[1]-S.bal)}이 남았어요. 다음에는 어떤 지출을 줄이면 좋을까요?`);c.push(miss?`기한을 놓친 준비물이 ${miss}개 있어요. 필요한 돈부터 따로 떼어 두면 놓치지 않아요.`:'꼭 필요한 준비물을 모두 제때 마련했어요.');c.push(S.happy<30?'돈은 아꼈지만 행복이 많이 줄었어요. 돈이 들지 않는 놀이도 함께 즐겨 보세요.':wr>.5?'원하는 것에 쓴 돈이 절반을 넘어요. 사기 전에 하루만 더 생각해 보세요.':'아끼는 것과 즐기는 것을 균형 있게 했어요.');if(S.res)c.push(`친구의 유혹을 ${S.res}번 이겨 냈어요.`);
- const el=$('#rep');el.hidden=false;el.innerHTML=`<div class="sh"><h1>${esc(S.name)}의 용돈 탐험 보고서</h1><div class="sum"><div>수입 합계<b style="color:var(--in)">${won(r.in)}</b></div><div>지출 합계<b style="color:var(--out)">${won(r.out)}</b></div><div>남은 돈<b>${won(S.bal)}</b></div><div>현명 점수<b>${S.score+(hit&&!S.rew?20:0)}점</b></div></div><h2>돌아보기</h2>${c.map(t=>`<p>${t}</p>`).join('')}<h2>어디에 썼을까?</h2>${kbars(r)}<h2>체험한 영역</h2>${stamps()}<h2>정답 확인: 내 활동지와 비교해 보세요</h2>${ledTable(S.led)}<h2>생각 쓰기</h2><label class="lb" for="r1">가장 잘 쓴 돈은 무엇이고, 그 까닭은 무엇인가요?</label><textarea class="in" id="r1"></textarea><label class="lb" for="r2">다시 한다면 쓰지 않을 돈은 무엇인가요?</label><textarea class="in" id="r2"></textarea><label class="lb" for="r3">진짜 내 용돈은 앞으로 어떻게 관리하고 싶나요?</label><textarea class="in" id="r3"></textarea><div class="act np"><button class="btn g" id="again">처음부터 다시 하기</button><button class="btn y" id="prt">인쇄하기</button></div></div>`;
+const hh=S.happy>=CONFIG.happyGoal,c=[];c.push(hh?`행복 점수 ${S.happy}점으로 목표(${CONFIG.happyGoal}점 이상)를 지켰어요.`:`행복 점수가 ${S.happy}점이에요. 돈은 모았어도 생활이 즐겁지 않았을 수 있어요. 꼭 필요한 곳과 나를 즐겁게 하는 곳에 알맞게 써 보세요.`);c.push(`돈 목표(${won(S.goal[1])} 남기기)를 이루었는지는 기록표를 보고 용돈기입장을 쓴 뒤 확인해요.`);c.push(miss?`기한을 놓친 준비물이 ${miss}개 있어요. 필요한 돈부터 따로 떼어 두면 놓치지 않아요.`:'꼭 필요한 준비물을 모두 제때 마련했어요.');if(S.res)c.push(`친구의 유혹을 ${S.res}번 이겨 냈어요.`);
+ const el=$('#rep');el.hidden=false;el.innerHTML=`<div class="sh"><h1>${esc(S.name)}의 용돈 탐험 보고서</h1><p>${esc(S.school||'')} ${esc(S.cls||'')} ${S.num?esc(S.num)+'번':''}</p><div class="sum" style="grid-template-columns:repeat(3,1fr)"><div>행복 점수<b style="color:#c2185b">${S.happy}점</b></div><div>현명 점수<b>${S.score}점</b></div><div>체험 도장<b>${AREAS.filter(a=>S.st[a]).length}/6</b></div></div><h2>돌아보기</h2>${c.map(t=>`<p>${t}</p>`).join('')}<h2>체험한 영역</h2>${stamps()}<h2>나의 돈 기록표</h2><p class="np" style="color:var(--soft)">파란색은 들어온 돈, 빨간색은 나간 돈이에요. 이 기록표를 보고 용돈기입장 활동지를 써요.</p>${recTable()}<h2>생각 쓰기</h2><label class="lb" for="r1">1. 가장 보람 있게 쓴 돈은 무엇이고, 그 까닭은 무엇인가요?</label><textarea class="in" id="r1"></textarea><label class="lb" for="r2">2. 다시 게임을 한다면, 사용하고 싶지 않은 돈은 무엇이고, 그 까닭은 무엇인가요?</label><textarea class="in" id="r2"></textarea><label class="lb" for="r3">3. 앞으로 내 용돈을 사용할 때 어떻게 사용하고 싶은지 다짐 두 가지를 적어 봅시다.</label><textarea class="in" id="r3"></textarea><p class="np" style="margin-top:14px;color:var(--soft)">PDF로 저장하기를 누른 뒤 인쇄 창의 대상에서 <b>PDF로 저장</b>을 고르세요.</p><div class="act np"><button class="btn g" id="again">처음부터 다시 하기</button><button class="btn y" id="prt">PDF로 저장하기</button></div></div>`;
  ['r1','r2','r3'].forEach(k=>{const t=$('#'+k);t.value=(S.ref||{})[k]||'';t.oninput=()=>{(S.ref=S.ref||{})[k]=t.value;save()}});
  S.act={k:'report'};save();$('#prt').onclick=()=>print();let sure=0;$('#again').onclick=e=>{if(!sure++)return e.target.textContent='기록을 지우고 다시 할까요? 한 번 더 누르세요';try{localStorage.removeItem(KEY)}catch(x){}location.reload()}}
 
@@ -519,13 +524,14 @@ table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:12px
 .stk{display:flex;height:14px;border-radius:5px;overflow:hidden;background:#eef0f4;min-width:120px}.stk i{display:block;height:100%}.lg{display:flex;gap:14px;font-size:13.5px;margin:6px 0}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .refs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.refs section{background:#fff;border-radius:12px;padding:12px 14px}.refs h3{font-size:15px;margin-bottom:6px}.refs p{border-top:1px solid #e3e8e4;padding:6px 0;font-size:14.5px;margin:0}.refs p b{margin-right:6px}
 #dmod{position:fixed;inset:0;background:#1d2b4f80;display:grid;place-items:center;padding:16px;z-index:40}#dmod .dlg{width:min(760px,100%)}#dmod table.led th{position:static}
+#dprint{display:none}@media print{body.tmode #dash,body.tmode #dmod{display:none!important}body.tmode #dprint{display:block!important}}.pst{break-after:page;page-break-after:always;font-size:12pt}.pst:last-child{break-after:auto}.pst h1{font-family:var(--sign);font-weight:400;font-size:22pt;margin-bottom:4px}.pst .who2{margin-bottom:10px}.pst table{width:100%;border-collapse:collapse}.pst th,.pst td{border:1px solid #333;padding:4px 6px;font-size:11pt}.pst th{background:#dcefe3}.pst td{text-align:right}.pst td:nth-child(2),.pst td:nth-child(3){text-align:left}.pst td:nth-child(1){text-align:center}.pst tr.tot td{background:#fff4c9;font-weight:700}
 @media(max-width:820px){.refs{grid-template-columns:1fr}.ctl{margin-left:0}}`;document.head.append(c)}
  let ok=false;try{ok=sessionStorage.getItem('ae_t')===TEACHER_PW}catch(e){}
  if(!ok){el.innerHTML=`<form class="dlg" style="max-width:420px;margin:12vh auto"><h2>교사 현황판</h2><p>비밀번호를 입력하세요.</p><input class="in" id="dpw" type="password" inputmode="numeric" autocomplete="off" aria-label="비밀번호" style="margin-top:10px"><p class="note no" id="dpe" role="status"></p><div class="act"><button type="button" class="btn g" id="dbk">게임으로</button><button class="btn y">들어가기</button></div></form>`;
   $('#dpw').focus();$('#dbk').onclick=back;el.firstChild.onsubmit=e=>{e.preventDefault();if($('#dpw').value===TEACHER_PW){try{sessionStorage.setItem('ae_t',TEACHER_PW)}catch(x){}dash()}else{$('#dpe').textContent='비밀번호가 맞지 않아요.';shake($('#dpw'))}};return}
  let sc='',cl='';try{const w=JSON.parse(localStorage.getItem('ae_dash')||'{}');sc=w.sc||'';cl=w.cl||''}catch(e){}
  let unsub=null,D=[],now=Date.now();
- el.innerHTML=`<div class="dhd"><h1>용돈 탐험대 교사 현황판</h1><span class="conn" id="dc">연결 중</span><form class="ctl" id="df"><input class="in" id="dsc" placeholder="학교" value="${esc(sc)}" aria-label="학교"><input class="in" id="dcl" placeholder="반 (예: 5-3)" value="${esc(cl)}" aria-label="반" style="width:120px"><button class="btn">보기</button><button type="button" class="btn g" id="dclr">현황 지우기</button><button type="button" class="btn g" id="dbk">게임으로</button></form></div>
+ el.innerHTML=`<div class="dhd"><h1>용돈 탐험대 교사 현황판</h1><span class="conn" id="dc">연결 중</span><form class="ctl" id="df"><input class="in" id="dsc" placeholder="학교" value="${esc(sc)}" aria-label="학교"><input class="in" id="dcl" placeholder="반 (예: 5-3)" value="${esc(cl)}" aria-label="반" style="width:120px"><button class="btn">보기</button><button type="button" class="btn y" id="dpdf">용돈기입장 PDF 일괄 저장</button><button type="button" class="btn g" id="dclr">현황 지우기</button><button type="button" class="btn g" id="dbk">게임으로</button></form></div>
  <div class="chips" id="dsum"></div><div class="grid" id="dgrid"></div>
  <h2>돈 쓰기 비교</h2><div id="dcmp"></div><h2>생각 쓰기 모아 보기</h2><div id="dref"></div>`;
  $('#dbk').onclick=back;
@@ -544,7 +550,7 @@ table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:12px
    return`<button class="sc ${off?'off':''}" data-i="${D.indexOf(d)}"><span class="nm">${esc(d.num)}번 ${esc(d.name)}</span><span class="chip" style="background:${ACT[k][1]}">${ACT[k][0]}</span><span class="dt">${det(d)}</span><span class="pbar"><i style="width:${Math.min(100,pr*100)}%"></i></span><span class="ft"><span>💰 ${won(d.bal||0)}</span><span>🎯 ${d.goal?Math.max(0,Math.min(100,Math.round(d.bal/d.goal[1]*100))):0}%</span><span>⭐ ${d.score||0}점</span><span>📒 ${(d.led||[]).length}건</span><span>⏱ ${off?'연결 끊김? ':''}${ago(d.updated||0)}</span></span></button>`}).join(''):`<div class="empty">아직 들어온 학생이 없어요. 학생들이 시작 화면에 <b>${esc(sc)}</b>, <b>${esc(cl)}</b>를 똑같이 적으면 여기에 나타나요.</div>`;
   document.querySelectorAll('#dgrid .sc').forEach(b=>b.onclick=()=>card(D[+b.dataset.i]));
   $('#dcmp').innerHTML=L.length?`<div class="lg">${['need','want','give','fee'].map(k=>`<span><i style="background:${KC[k]}"></i>${KN[k]}</span>`).join('')}</div><table class="cmp"><tr><th>번호</th><th>이름</th><th>수입</th><th>지출</th><th>남은 돈</th><th>목표</th><th style="width:28%">지출 나누어 보기</th><th>유혹 참음/삼</th><th>도전 미션</th></tr>${L.map(d=>{const o=d.out||0,ct=(d.ct||[]).map(x=>x.split('|'));return`<tr><td>${esc(d.num)}</td><td>${esc(d.name)}</td><td>${(d.in||0).toLocaleString()}</td><td>${o.toLocaleString()}</td><td><b>${(d.bal||0).toLocaleString()}</b></td><td>${d.goal&&d.bal>=d.goal[1]?'달성':'-'}</td><td><div class="stk" title="필요 ${d.need||0}, 원함 ${d.want||0}, 나눔 ${d.give||0}, 참가비 ${d.fee||0}">${o?['need','want','give','fee'].map(k=>`<i style="width:${(d[k]||0)/o*100}%;background:${KC[k]}"></i>`).join(''):''}</div></td><td>${d.res||0} / ${d.gave||0}</td><td>${ct.length?ct.map(c=>`${esc(c[0]).replace('수학 도전왕','수학').replace('교과 골든벨','골든벨').replace('학습 연습장','연습')} ${c[1]}/${c[2]}`).join(', '):'-'}</td></tr>`}).join('')}</table>`:'<div class="empty">학생 기록이 쌓이면 비교표가 나와요.</div>';
-  const Q=[['r1','가장 잘 쓴 돈과 까닭'],['r2','다시 한다면 쓰지 않을 돈'],['r3','앞으로의 용돈 관리']];
+  const Q=[['r1','가장 보람 있게 쓴 돈과 까닭'],['r2','다시 한다면 쓰고 싶지 않은 돈과 까닭'],['r3','앞으로의 용돈 사용 다짐']];
   $('#dref').innerHTML=L.some(d=>d.ref&&Q.some(q=>(d.ref[q[0]]||'').trim()))?`<div class="refs">${Q.map(q=>`<section><h3>${q[1]}</h3>${L.filter(d=>d.ref&&(d.ref[q[0]]||'').trim()).map(d=>`<p><b>${esc(d.num)}번 ${esc(d.name)}</b>${esc(d.ref[q[0]])}</p>`).join('')||'<p>아직 없어요.</p>'}</section>`).join('')}</div>`:'<div class="empty">보고서에서 생각 쓰기를 한 학생이 아직 없어요.</div>'};
  const card=d=>{const L=led(d),m=document.createElement('div');m.id='dmod';const rows=L.map(l=>`<tr><td>${dsh(l.d)}</td><td>${esc(l.t)}</td><td class="i">${l.a>0?l.a.toLocaleString():''}</td><td class="o">${l.a<0?(-l.a).toLocaleString():''}</td><td>${l.b.toLocaleString()}</td></tr>`).join('');
   m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div class="dh"><div><h2>${esc(d.num)}번 ${esc(d.name)}</h2><p>활동지 확인용 정답입니다. 수입·지출 칸과 남은 돈을 비교해 보세요.</p></div><button class="btn g">닫기</button></div><table class="led" style="margin-top:12px"><colgroup><col style="width:11%"><col style="width:38%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup><thead><tr><th>날짜</th><th>내용</th><th>수입</th><th>지출</th><th>남은 돈</th></tr></thead><tbody>${rows||'<tr><td colspan="5">아직 기록이 없어요.</td></tr>'}</tbody></table><p style="margin-top:12px">현명 점수 ${d.score||0}점, 행복 ${d.happy||0}, 체험한 영역 ${(d.areas||[]).join(', ')||'없음'}${d.miss?`, 기한 놓친 준비물 ${d.miss}개`:''}</p></div>`;
@@ -552,13 +558,17 @@ table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:12px
  const go=async()=>{sc=$('#dsc').value.trim();cl=$('#dcl').value.trim();if(unsub){unsub();unsub=null}D=[];draw();if(!sc||!cl)return;try{localStorage.setItem('ae_dash',JSON.stringify({sc,cl}))}catch(e){}
   unsub=await syncListen(classKey(sc,cl),a=>{if(!a){$('#dc').textContent='연결 오류: Firebase 규칙을 확인하세요';$('#dc').style.background='#cf3324';return}D=a;draw()})};
  $('#df').onsubmit=e=>{e.preventDefault();go()};
+ $('#dpdf').onclick=()=>{if(!sc||!cl)return alert('학교와 반을 적고 보기를 먼저 누르세요.');const L=D.slice().sort((a,b)=>(a.num||0)-(b.num||0));if(!L.length)return alert('아직 들어온 학생이 없어요.');
+  let pr=$('#dprint');if(!pr){pr=document.createElement('div');pr.id='dprint';document.body.append(pr)}
+  pr.innerHTML=L.map(d=>{const R=led(d),ti=R.reduce((s,l)=>s+(l.a>0?l.a:0),0),to=R.reduce((s,l)=>s+(l.a<0?-l.a:0),0);return`<section class="pst"><h1>용돈기입장</h1><p class="who2">${esc(sc)} ${esc(cl)} ${esc(d.num)}번 ${esc(d.name)} · 목표: ${d.goal?won(d.goal[1])+' 남기기':''} · 행복 ${d.happy||0}점 · 현명 점수 ${d.score||0}점</p><table><thead><tr><th style="width:7%">번호</th><th style="width:11%">날짜</th><th>내용</th><th style="width:15%">수입(원)</th><th style="width:15%">지출(원)</th><th style="width:16%">남은 돈(원)</th></tr></thead><tbody>${R.map((l,i)=>`<tr><td>${i+1}</td><td>${dsh(l.d)}</td><td>${esc(l.t)}</td><td>${l.a>0?l.a.toLocaleString():''}</td><td>${l.a<0?(-l.a).toLocaleString():''}</td><td>${l.b.toLocaleString()}</td></tr>`).join('')}<tr class="tot"><td colspan="3">합계</td><td>${ti.toLocaleString()}</td><td>${to.toLocaleString()}</td><td>${(d.bal||0).toLocaleString()}</td></tr></tbody></table></section>`}).join('');
+  setTimeout(()=>print(),100)};
  let sure=0;$('#dclr').onclick=async e=>{if(!sc||!cl)return;if(!sure++){e.currentTarget.textContent=`${cl} 기록을 모두 지울까요? 한 번 더 누르세요`;return setTimeout(()=>{sure=0;const b=$('#dclr');if(b)b.textContent='현황 지우기'},4000)}await syncClear(classKey(sc,cl));sure=0;$('#dclr').textContent='현황 지우기';D=[];draw()};
  setInterval(()=>{if(sc&&cl&&!$('#dmod'))draw()},5000);go()}
 function back(){location.hash='';location.reload()}
 
 /* ===================== 시작 화면 ===================== */
 function start(){drawMap();const sv=load(),el=$('#start');
- el.innerHTML=`<form class="dlg"><h1>용돈 탐험대</h1><p>일주일 용돈은 ${won(CONFIG.allowance)}이에요. 동네를 돌아다니며 미션으로 돈을 벌고 꼭 필요한 곳에 쓰면서, 일주일 뒤에 <b>${CONFIG.goal[0]} 값 ${won(CONFIG.goal[1])}</b>을 남겨 보세요.</p>${sv?`<div class="why"><b>${esc(sv.name)}</b>의 ${sv.over?'끝난 탐험이':dstr(sv.day)+' 기록이'} 있어요. <button type="button" class="btn" id="cont" style="margin-left:8px">${sv.over?'보고서 보기':'이어서 하기'}</button></div>`:''}
+ el.innerHTML=`<form class="dlg"><h1>용돈 탐험대</h1><p><b>게임 속 1주일(월요일~일요일)</b> 동안 체험해요. 일주일 용돈은 ${won(CONFIG.allowance)}이에요. 동네를 돌아다니며 미션으로 돈을 벌고 꼭 필요한 곳에 쓰면서, 일주일 뒤에 <b>${won(CONFIG.goal[1])}</b>을 남기고, 행복 점수도 ${CONFIG.happyGoal}점 이상 지켜 보세요.</p>${sv?`<div class="why"><b>${esc(sv.name)}</b>의 ${sv.over?'끝난 탐험이':dstr(sv.day)+' 기록이'} 있어요. <button type="button" class="btn" id="cont" style="margin-left:8px">${sv.over?'보고서 보기':'이어서 하기'}</button></div>`:''}
  <fieldset><legend>나는 누구인가요?</legend><div class="who"><label><span>학교</span><input class="in" id="sSc" maxlength="15" placeholder="예: 백학초" required autocomplete="off"></label><label><span>반</span><input class="in" id="sCl" maxlength="6" placeholder="예: 5-3" required autocomplete="off"></label><label><span>번호</span><input class="in" id="sNo" inputmode="numeric" maxlength="2" required autocomplete="off"></label><label><span>이름</span><input class="in" id="nm" maxlength="10" required autocomplete="off"></label></div><small class="tip">학교와 반은 선생님이 알려 준 대로 똑같이 적으세요.</small></fieldset>
  <fieldset><legend>캐릭터</legend><div class="rd">${CH.map((_,i)=>`<label style="min-width:70px"><input type="radio" name="ch" value="${i}" ${i?'':'checked'} aria-label="캐릭터 ${i+1}"><svg width="54" height="76" viewBox="-24 -72 48 78">${person(i)}</svg></label>`).join('')}</div></fieldset>
  <div class="act"><button class="btn y" style="font-size:19px;padding:12px 30px">탐험 시작하기</button></div><p style="text-align:center;font-size:14px"><a href="#teacher" id="tset">교사 현황판</a></p></form>`;
@@ -567,7 +577,7 @@ function start(){drawMap();const sv=load(),el=$('#start');
  f.onsubmit=e=>{e.preventDefault();const sc=$('#sSc').value.trim(),cl=$('#sCl').value.trim(),no=+$('#sNo').value.replace(/[^\d]/g,''),nm=$('#nm').value.trim();if(!sc)return $('#sSc').focus();if(!cl)return $('#sCl').focus();if(!no)return $('#sNo').focus();if(!nm)return $('#nm').focus();const w=1,g=CONFIG.goal;try{localStorage.setItem('ae_who',JSON.stringify({sc,cl}))}catch(x){}const sk='ae_sid_'+classKey(sc,cl)+'_'+no+'_'+nm;let sid;try{sid=localStorage.getItem(sk)}catch(x){}if(!sid){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{localStorage.setItem(sk,sid)}catch(x){}}
   const nd=shuf(Object.keys(NEEDS));if(nd[nd.length-1]==='gift')nd.unshift(nd.pop());const su=shuf(Object.keys(SURPRISES)),plan={needs:{},sur:{},tempt:shuf(TEMPT.map((_,i)=>i))};for(let k=0;k<w;k++){[0,2,3].forEach(d=>plan.needs[k*7+d]=nd.pop());[1,4].forEach(d=>{const s=su.pop();if(s)plan.sur[k*7+d]=s})}
   S={name:nm,school:sc,cls:cl,num:no,sid,started:Date.now(),act:{k:'walk'},ch:+f.ch.value,goal:g,weeks:w,day:0,acts:3,bal:0,led:[],score:0,happy:50,st:{},did:{},needs:[],q:[],res:0,chores:[],npc:null,plan};
-  el.hidden=true;newDay();S.q.unshift(['msg',['🗺️','가고 싶은 곳을 누르세요','지도에서 건물을 누르거나 방향키로 걸어가요. 미션은 하루에 '+CONFIG.actsPerDay+'번 할 수 있고, 오른쪽 휴대폰 기록을 보며 용돈기입장 활동지에 수입인지 지출인지 직접 판단해 적으세요.']]);next()}}
+  el.hidden=true;newDay();S.q.unshift(['msg',['🗺️','가고 싶은 곳을 누르세요','지도에서 건물을 누르거나 방향키로 걸어가요. 미션은 하루에 '+CONFIG.actsPerDay+'번 할 수 있고, 오른쪽 휴대폰에 들어온 돈은 파란색, 나간 돈은 빨간색으로 기록돼요. 돈을 모으는 것도 중요하지만 행복 점수도 '+CONFIG.happyGoal+'점 이상 지켜야 해요.']]);next()}}
 start();if(location.hash==='#teacher')dash();setInterval(()=>{if(S&&S.sid&&!document.hidden)push()},60000);requestAnimationFrame(tick);
 </script>
 </body>
