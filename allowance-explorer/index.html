@@ -485,7 +485,7 @@ function report(){const r=sums(),hit=S.bal>=S.goal[1],wr=r.out?r.want/r.out:0,mi
 
 /* ===================== 교사 현황판 연결 (Firebase) ===================== */
 /* ▼ 선생님 Firebase 프로젝트 설정. 비워 두면 같은 기기 안에서만 현황판이 동작합니다. */
-const FIREBASE_CONFIG={apiKey:'',authDomain:'',projectId:'',appId:''};
+const FIREBASE_CONFIG={apiKey:'AIzaSyCuGqNSIWvF4B56MoUHPa9CS6qBe-31_gc',authDomain:'allowance-explorer.firebaseapp.com',projectId:'allowance-explorer',storageBucket:'allowance-explorer.firebasestorage.app',messagingSenderId:'847161071891',appId:'1:847161071891:web:faab9d1e11a2cd782962e6'};
 const TEACHER_PW='0503',COLL='allowanceExplorer';
 const SYNC={mode:'local',db:null,ready:null};
 const classKey=(sc,c)=>(String(sc)+'__'+String(c)).replace(/\s+/g,'').replace(/[\/.#$\[\]]/g,'-');
